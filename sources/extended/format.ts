@@ -63,6 +63,12 @@ export type ExtendedFrame = {
   points?: Record<string, Point>;
   /** Named events fired when the frame starts (e.g. `fire`). */
   events?: string[];
+  /**
+   * Definitions only (the fall, death and blast generators write it): how far the body has
+   * gone over, 0 upright (or in the air) to 90 lying on the floor, in degrees. The export
+   * turns it into the file frame's `groundY` and does not write it.
+   */
+  tilt?: number;
 };
 
 /** Where the soles of LPC's standing frames touch the floor, by direction (cell px). */
@@ -276,7 +282,9 @@ export type ExtendedDocument = {
     /**
      * Every frame is drawn with LPC's fixed 3/4 camera, and inside a cell the distance
      * above the action's `ground` point is height above the floor (bodies lying on the
-     * floor are drawn sideways, so it always holds). The game picks its own projection.
+     * floor are drawn sideways, so it always holds). A lying body's rows are depth on the
+     * floor, though: a file frame's `groundY` says where the floor line is for its pose.
+     * The game picks its own projection.
      */
     camera?: { view: "lpc"; yIsHeight: true };
   };
@@ -308,6 +316,13 @@ export type ExtendedDocument = {
 export type ExtendedFileFrame = {
   layers: ExtendedLayer[];
   points?: Record<string, Point>;
+  /**
+   * The floor's cell row for this pose (decimals allowed): pixels below it lie on the floor,
+   * pixels above it stand on that line. The feet upright and in the air the floor row, the
+   * top of the body lying, in between going over. Written on every frame by this exporter
+   * (older files lack it).
+   */
+  groundY?: number;
 };
 
 /** A step of an action: the frame it shows, for how long, and the events it fires. */

@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { toFileDocument } from "../../../sources/extended/document.ts";
+import { frameTop, groundYOf } from "../../../sources/extended/ground.ts";
 import {
   EXTENDED_FORMAT_VERSION,
   resolveExtendedDocument,
@@ -82,6 +83,7 @@ test("version 3: frames once, LPC names first, actions as steps", () => {
   assert.deepEqual(file.frames.shoot_down_1, {
     layers: [{ p: "gun", x: 2, y: 1 }],
     points: { muzzle: [50, 30] },
+    groundY: 62,
   });
   assert.deepEqual(file.actions.shoot.directions.down, [
     { f: "walk_down_1", t: 60 },
@@ -134,4 +136,50 @@ test("the Pixi reader resolves version 3 the same way", () => {
     JSON.parse(JSON.stringify(resolveDocument(file))),
     JSON.parse(JSON.stringify(resolveExtendedDocument(file))),
   );
+});
+
+test("groundY: the feet upright, the body's top lying, in between going over", () => {
+  // a 4x2 piece whose top row is transparent: drawn at y 50, its top pixel is row 51
+  const data = new Uint8ClampedArray(4 * 2 * 4);
+  for (let i = 4; i < 8; i++) data[i * 4 + 3] = 255;
+  const image = { width: 4, height: 2, data };
+  const pieces = {
+    bar: { rect: [0, 0, 4, 2], at: [30, 50], pivot: [2, 1] },
+  } as unknown as ExtendedDocument["pieces"];
+  assert.equal(frameTop([{ p: "bar" }], pieces, image), 51);
+  // without pixels the rect counts; moved, and turned a quarter turn around its pivot
+  assert.equal(frameTop([{ p: "bar", y: -2 }], pieces), 48);
+  assert.ok(Math.abs(frameTop([{ p: "bar", r: 90 }], pieces)! - 49) < 1e-9);
+  assert.equal(frameTop([{ p: "nope" }], pieces), null);
+  assert.equal(groundYOf(62, 0, 30), 62);
+  assert.equal(groundYOf(62, 90, 30), 30);
+  assert.equal(groundYOf(62, 30, 30), 46);
+  const lying = {
+    ...doc,
+    pieces,
+    frames: { hurt_5: [{ p: "bar" }] },
+    actions: {
+      fall: {
+        label: "Fall",
+        loop: false,
+        source: "extended",
+        directions: {
+          ...none,
+          down: [
+            { t: 1, layers: [{ p: "bar", y: -10 }], tilt: 30 },
+            { t: 1, layers: [{ p: "bar" }], tilt: 90 },
+          ],
+          // the same drawing upright elsewhere: a conflict, the first value kept
+          up: [{ t: 1, layers: [{ p: "bar" }], tilt: 0 }],
+        },
+      },
+    },
+  } as unknown as ExtendedDocument;
+  const conflicts: string[] = [];
+  const file = toFileDocument(lying, { image, conflicts });
+  // LPC's hurt_5 lies (LPC_TILT): its top; the tilt itself is not written
+  assert.deepEqual(file.frames.hurt_5, { layers: [{ p: "bar" }], groundY: 51 });
+  assert.equal(file.frames.fall_down_0.groundY, 51.5);
+  assert.equal("tilt" in file.frames.fall_down_0, false);
+  assert.deepEqual(conflicts, ["hurt_5: groundY 51, fall_up_0 wants 62"]);
 });

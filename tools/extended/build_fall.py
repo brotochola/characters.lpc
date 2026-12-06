@@ -125,6 +125,30 @@ UP_LANDING = [("shoot", 2, -55, 0), ("shoot", 2, -80, 0), ("shoot", 11, -90, -1)
 # falling backwards facing the camera or away from it: how far the arms-flung frame leans
 # towards the side it falls to (degrees)
 SIDE_LEAN = 30
+# how far LPC's hurt frames have gone over from upright (0) towards lying (90), in degrees, by
+# frame: buckling and kneeling stay upright, 4 (on all fours, the head down) is half way over,
+# 5 lies face down. sources/extended/ground.ts has the same table (LPC_TILT).
+HURT_TILT = [0, 0, 0, 0, 45, 90]
+
+
+def tilt_of(layers):
+    """How far a fall's frame (one whole standard frame, turned) has gone over, upright 0 to
+    lying 90 degrees: the turn, or HURT_TILT for LPC's hurt frames (drawn falling). Written as
+    the frame's `tilt`, which the export turns into its `groundY` (not written itself)."""
+    layer = layers[0]
+    if layer["p"].startswith("hurt_"):
+        return HURT_TILT[int(layer["p"][len("hurt_"):])]
+    return min(90, abs(layer.get("r", 0)))
+
+
+def with_tilt(frame):
+    """The frame with its `tilt` (see tilt_of), when it is not upright."""
+    tilt = tilt_of(frame["layers"])
+    if tilt:
+        frame["tilt"] = tilt
+    return frame
+
+
 # the eye band's brows: rows above the neutral expression patch (other tools move the eyes)
 BROWS = 2
 
@@ -208,7 +232,8 @@ def build(bt):
         return out
 
     def timed(layer_lists):
-        frames = [{"t": T, "layers": [l] if isinstance(l, dict) else l} for l in layer_lists]
+        frames = [with_tilt({"t": T, "layers": [l] if isinstance(l, dict) else l})
+                  for l in layer_lists]
         frames[-1]["t"] = T_LAST
         frames[-1]["events"] = ["down"]
         return frames

@@ -600,15 +600,18 @@ Two things keep transparent pixels from showing between pieces:
   // every frame once: LPC's standard frames by name (also those no action plays),
   // the extended ones as <action>_<dir>_<i>; identical frames are one entry
   "frames": {
-    "walk_down_0": { "layers": [ { "p": "walk_down_0.body" }, { "p": "walk_down_0.head" } ] },
-    "walk_down_1": { "layers": [ { "p": "walk_down_1.body" }, { "p": "walk_down_1.head" } ] },
+    "walk_down_0": { "layers": [ { "p": "walk_down_0.body" }, { "p": "walk_down_0.head" } ],
+                     "groundY": 62 },
+    "walk_down_1": { "layers": [ { "p": "walk_down_1.body" }, { "p": "walk_down_1.head" } ],
+                     "groundY": 62 },
     "shotgun_shoot_right_0": {
       "layers": [                                      // draw order
         { "p": "shoot_right_4.body", "x": -2 },
         { "p": "shotgun", "x": 27, "y": 30, "r": -8 },
         { "p": "shoot_right_4.reararm", "sx": -1 }
       ],
-      "points": { "muzzle": [52, 30] }                 // geometry, for game logic
+      "points": { "muzzle": [52, 30] },                // geometry, for game logic
+      "groundY": 62                                    // the floor's row for this pose
     }
   },
 
@@ -703,6 +706,16 @@ single Pixi `ParticleContainer` (one `Particle` per layer).
   is in the air or lying. Game movement (a knock-back, a flight) is done in code.
 - `points.ground` on a frame would override it where a body slides along the floor
   inside the cell; no action does now.
+- `groundY` on every frame: the floor's cell row for that pose (decimals allowed). Pixels
+  below it lie on the floor, pixels above it stand on that line (for shadows). Upright
+  (and in the air: jumps, the blast's launch and flight) it is the action's ground row,
+  62; lying (the falls' and deaths' last frames, LPC's `hurt_5`, the end of
+  `blast_land`) it is the top of the drawn body, its highest opaque pixel with the
+  layers transformed; going over, `feet − (feet − top) × sin(tilt)`, tilt 0° upright to
+  90° lying. The fall, death and blast generators write that tilt as an internal `tilt`
+  on their frames (the export reads it and does not write it); LPC's hurt frames have
+  their own (`LPC_TILT` in [`ground.ts`](../../sources/extended/ground.ts): 45° on all
+  fours, 90° lying, the buckling and kneeling frames upright).
 
 **Lighting maps.** The ZIP and the `.lpc` carry two more PNGs with exactly the size and
 rects of the atlas (`meta.maps`), so a piece's UVs read them too:

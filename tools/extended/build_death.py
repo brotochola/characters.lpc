@@ -194,7 +194,7 @@ def shot_deaths(bt, pieces):
         return out
 
     def timed(steps):
-        frames = [{"t": t, "layers": layers if isinstance(layers, list) else [layers]}
+        frames = [fall.with_tilt({"t": t, "layers": layers if isinstance(layers, list) else [layers]})
                   for layers, t in steps]
         frames[1]["events"] = ["hit"]
         frames[-1]["t"] = T_LAST

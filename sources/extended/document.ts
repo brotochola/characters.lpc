@@ -12,7 +12,8 @@ import {
   type ExtendedLayer,
   type ExtendedMaps,
 } from "./format.ts";
-import { CELL } from "./pixels.ts";
+import { frameTop, groundYOf, LPC_TILT } from "./ground.ts";
+import { CELL, type Rgba } from "./pixels.ts";
 import type { ExtendedRenderState } from "./state.ts";
 
 export const EXTENDED_GENERATOR = "characters.lpc";
@@ -77,15 +78,47 @@ function canonicalLayer(l: ExtendedLayer): ExtendedLayer {
   return out;
 }
 
+export type FileDocumentOptions = {
+  /** The atlas pixels: a lying body's top is its highest opaque pixel (else its rects'). */
+  image?: Rgba;
+  /**
+   * Filled with a line per frame two of its uses would give a different `groundY` (the
+   * first one is kept): not really the same pose.
+   */
+  conflicts?: string[];
+};
+
+const DIRECTION_IN_NAME = /_(up|left|down|right)_\d+$/;
+
 /**
  * The document as the file stores it (version 3): every frame once in `frames` (LPC's
  * standard frames by name, then the extended ones as `<action>_<dir>_<i>`; identical
- * frames shared, the first name kept), and actions as steps `{ f, t, events }`.
+ * frames shared, the first name kept), and actions as steps `{ f, t, events }`. Every
+ * frame gets its `groundY` (see `ground.ts`): from the action's ground row and the frame's
+ * `tilt` (LPC's frames: `LPC_TILT`), which is not written.
  */
-export function toFileDocument(doc: ExtendedDocument): ExtendedFileDocument {
+export function toFileDocument(
+  doc: ExtendedDocument,
+  options: FileDocumentOptions = {},
+): ExtendedFileDocument {
   const frames: Record<string, ExtendedFileFrame> = {};
   const byKey = new Map<string, string>();
-  const add = (base: string, frame: ExtendedFileFrame): string => {
+  const groundY = (
+    frame: ExtendedFileFrame,
+    feetY: number,
+    tilt: number,
+  ): number =>
+    groundYOf(
+      frame.points?.ground?.[1] ?? feetY,
+      tilt,
+      tilt ? frameTop(frame.layers, doc.pieces, options.image) : null,
+    );
+  /** `ground` (feet row, tilt) of the frame; undefined: an LPC frame's own (`LPC_TILT`). */
+  const add = (
+    base: string,
+    frame: ExtendedFileFrame,
+    ground: [number, number | undefined],
+  ): string => {
     const layers = frame.layers.map(canonicalLayer);
     const points = frame.points
       ? Object.fromEntries(
@@ -93,16 +126,31 @@ export function toFileDocument(doc: ExtendedDocument): ExtendedFileDocument {
         )
       : undefined;
     const key = JSON.stringify([layers, points ?? null]);
+    const [feetY, tilt] = ground;
     const known = byKey.get(key);
-    if (known) return known;
+    if (known) {
+      if (tilt !== undefined) {
+        const y = groundY(frames[known], feetY, tilt);
+        if (y !== frames[known].groundY)
+          options.conflicts?.push(
+            `${known}: groundY ${frames[known].groundY}, ${base} wants ${y}`,
+          );
+      }
+      return known;
+    }
     let id = base;
     for (let k = 2; frames[id]; k++) id = `${base}#${k}`;
-    frames[id] = { layers, ...(points && { points }) };
+    const file: ExtendedFileFrame = { layers, ...(points && { points }) };
+    file.groundY = groundY(file, feetY, tilt ?? LPC_TILT[base] ?? 0);
+    frames[id] = file;
     byKey.set(key, id);
     return id;
   };
-  for (const [name, layers] of Object.entries(doc.frames))
-    add(name, { layers });
+  for (const [name, layers] of Object.entries(doc.frames)) {
+    const dir = (DIRECTION_IN_NAME.exec(name)?.[1] ??
+      "down") as (typeof EXTENDED_DIRECTIONS)[number];
+    add(name, { layers }, [groundPoint(doc.meta.bodyType, dir)[1], undefined]);
+  }
   const actions: ExtendedFileDocument["actions"] = {};
   for (const [id, action] of Object.entries(doc.actions)) {
     const directions = {} as Record<
@@ -110,8 +158,10 @@ export function toFileDocument(doc: ExtendedDocument): ExtendedFileDocument {
       ExtendedFileStep[]
     >;
     for (const dir of EXTENDED_DIRECTIONS) {
+      const feetY =
+        action.ground?.[dir]?.[1] ?? groundPoint(doc.meta.bodyType, dir)[1];
       directions[dir] = (action.directions[dir] ?? []).map((frame, i) => ({
-        f: add(`${id}_${dir}_${i}`, frame),
+        f: add(`${id}_${dir}_${i}`, frame, [feetY, frame.tilt]),
         t: frame.t,
         ...(frame.events?.length && { events: frame.events }),
       }));
