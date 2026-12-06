@@ -12,7 +12,7 @@ import {
   type ExtendedLayer,
   type ExtendedMaps,
 } from "./format.ts";
-import { frameTop, groundYOf, LPC_TILT } from "./ground.ts";
+import { frameTop, groundYOf, LPC_TILT, sharedTurn } from "./ground.ts";
 import { CELL, type Rgba } from "./pixels.ts";
 import type { ExtendedRenderState } from "./state.ts";
 
@@ -94,9 +94,10 @@ const DIRECTION_IN_NAME = /_(up|left|down|right)_\d+$/;
  * The document as the file stores it (version 3): every frame once in `frames` (LPC's
  * standard frames by name, then the extended ones as `<action>_<dir>_<i>`; identical
  * frames shared, the first name kept), and actions as steps `{ f, t, events }`. Every
- * frame gets its `groundY` (see `ground.ts`): from the action's ground row, the frame's
- * `tilt` (LPC's frames: `LPC_TILT`; not written) and the top of the pose the action ends
- * lying in (its last frame), so a fall moves steadily from the feet to that top.
+ * frame gets its `groundY` (see `ground.ts`): the action's ground row when it is upright or
+ * turned as one image (`sharedTurn`); otherwise from that row, the frame's `tilt` (LPC's
+ * frames: `LPC_TILT`; not written) and the top of the pose the action ends lying in (its
+ * last frame), so drawn lying art moves steadily from the feet to that top.
  */
 export function toFileDocument(
   doc: ExtendedDocument,
@@ -116,12 +117,13 @@ export function toFileDocument(
     lying: () => number | null;
     said: boolean;
   };
-  const groundY = (frame: ExtendedFileFrame, g: Ground): number =>
-    groundYOf(
-      frame.points?.ground?.[1] ?? g.feetY,
-      g.tilt,
-      g.tilt ? g.lying() : null,
-    );
+  const groundY = (frame: ExtendedFileFrame, g: Ground): number => {
+    const feetY = frame.points?.ground?.[1] ?? g.feetY;
+    // turned as one image around the feet: the floor stays the action's, and the reader
+    // finds where the turned pose meets it (at the layers' pivot); its tilt does not count
+    if (sharedTurn(frame.layers) !== null) return feetY;
+    return groundYOf(feetY, g.tilt, g.tilt ? g.lying() : null);
+  };
   const add = (
     base: string,
     frame: ExtendedFileFrame,

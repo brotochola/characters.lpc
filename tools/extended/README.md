@@ -709,14 +709,20 @@ single Pixi `ParticleContainer` (one `Particle` per layer).
 - `groundY` on every frame: the floor's cell row for that pose (decimals allowed). Pixels
   below it lie on the floor, pixels above it stand on that line (for shadows). Upright
   (and in the air: jumps, the blast's launch and flight) it is the action's ground row,
-  62; lying (the falls' and deaths' last frames, LPC's `hurt_5`, the end of
-  `blast_land`) it is the top of the drawn body, its highest opaque pixel with the
-  layers transformed; going over, `feet − (feet − top) × sin(tilt)`, tilt 0° upright to
-  90° lying and `top` that of the pose the action ends lying in (its last frame), so a
-  fall moves steadily from the feet to it. The fall, death and blast generators write that tilt as an internal `tilt`
-  on their frames (the export reads it and does not write it); LPC's hurt frames have
-  their own (`LPC_TILT` in [`ground.ts`](../../sources/extended/ground.ts): 45° on all
-  fours, 90° lying, the buckling and kneeling frames upright).
+  62. A drawing turned as one image keeps that row too: every layer the same `r`, not a
+  whole turn (`sharedTurn` in [`ground.ts`](../../sources/extended/ground.ts)), as the
+  generated falls, deaths and blasts going over and lying. Their layers turn around one
+  pivot (`at + xy + pivot`, the same for every layer), at the feet, lift included; a
+  reader finds where the turned pose meets the floor there. Drawn lying art (LPC's
+  `hurt_4` and `hurt_5`, the blast landing facing the camera, which is `hurt_5` with its
+  legs swung) has the top of the drawn body when lying, its highest opaque pixel with
+  the layers transformed; going over, `feet − (feet − top) × sin(tilt)`, tilt 0° upright
+  to 90° lying and `top` that of the pose the action ends lying in (its last frame). The
+  fall, death and blast generators write that tilt as an internal `tilt` on their frames
+  (the export reads it and does not write it; frames turned as one image ignore it);
+  LPC's hurt frames have their own (`LPC_TILT` in
+  [`ground.ts`](../../sources/extended/ground.ts): 45° on all fours, 90° lying, the
+  buckling and kneeling frames upright).
 
 **Lighting maps.** The ZIP and the `.lpc` carry two more PNGs with exactly the size and
 rects of the atlas (`meta.maps`), so a piece's UVs read them too:

@@ -1,8 +1,11 @@
 // The floor line of a frame (`groundY` in the file): the cell row where the body meets the
-// floor. Upright it is the feet (the action's ground point); lying it is the top of the drawn
-// body (its depth on the floor is the rows below); a body going over sits in between by how
-// far it has gone (`tilt`, 0 upright to 90 lying, which the definitions give per frame),
-// towards the top of the pose it ends lying in.
+// floor. Upright it is the feet (the action's ground point). A drawing turned as one image
+// (every layer the same turn, not a whole one: the generated falls, deaths and blasts) keeps
+// the feet too: its layers turn around one pivot at the feet, and the reader finds where the
+// turned pose meets the floor there. Drawn lying art (LPC's hurt) has the top of the drawn
+// body (its depth on the floor is the rows below); going over, it sits in between by how far
+// it has gone (`tilt`, 0 upright to 90 lying, which the definitions give per frame), towards
+// the top of the pose it ends lying in.
 
 import type { ExportedPiece, ExtendedLayer } from "./format.ts";
 import type { Rgba } from "./pixels.ts";
@@ -19,6 +22,18 @@ export const LPC_TILT: Readonly<
   hurt_4: { tilt: 45, lying: "hurt_5" },
   hurt_5: { tilt: 90, lying: "hurt_5" },
 };
+
+/**
+ * The turn (degrees) every layer of a frame shares, when it is not a whole turn: the frame
+ * is a drawing turned in the screen plane as one image, and its `groundY` is the action's
+ * floor row. Null when the layers turn differently, or not at all (a multiple of 360).
+ */
+export function sharedTurn(layers: readonly ExtendedLayer[]): number | null {
+  if (layers.length === 0) return null;
+  const r = layers[0].r ?? 0;
+  if (layers.some((l) => (l.r ?? 0) !== r)) return null;
+  return r % 360 === 0 ? null : r;
+}
 
 /**
  * The highest drawn row of a frame (the top edge of its highest opaque pixel, cell px),
@@ -63,7 +78,8 @@ export function frameTop(
 }
 
 /**
- * `groundY` of a frame: `feet − (feet − top) × sin(tilt)`, two decimals. `feetY` is the
+ * `groundY` of a frame not turned as one image (`sharedTurn` null; one that is turned keeps
+ * `feetY`): `feet − (feet − top) × sin(tilt)`, two decimals. `feetY` is the
  * action's ground row (where the feet are, or stood while the body is in the air), `top`
  * the highest drawn row (`frameTop`) of the pose the body ends lying in; 0 tilt (or nothing
  * drawn) is the feet.

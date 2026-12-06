@@ -66,7 +66,8 @@ export type ExtendedFrame = {
   /**
    * Definitions only (the fall, death and blast generators write it): how far the body has
    * gone over, 0 upright (or in the air) to 90 lying on the floor, in degrees. The export
-   * turns it into the file frame's `groundY` and does not write it.
+   * turns it into the file frame's `groundY` and does not write it; a frame turned as one
+   * image (every layer the same `r`, not a whole turn) keeps the action's floor row instead.
    */
   tilt?: number;
 };
@@ -318,9 +319,11 @@ export type ExtendedFileFrame = {
   points?: Record<string, Point>;
   /**
    * The floor's cell row for this pose (decimals allowed): pixels below it lie on the floor,
-   * pixels above it stand on that line. The feet upright and in the air the floor row, the
-   * top of the body lying, in between going over. Written on every frame by this exporter
-   * (older files lack it).
+   * pixels above it stand on that line. The action's floor row upright, in the air and in
+   * a drawing turned as one image (every layer the same `r`, not a whole turn, around one
+   * pivot at the feet: the reader finds where the turned pose meets the floor there); in
+   * drawn lying art (LPC's hurt) the top of the body lying, in between going over. Written
+   * on every frame by this exporter (older files lack it).
    */
   groundY?: number;
 };

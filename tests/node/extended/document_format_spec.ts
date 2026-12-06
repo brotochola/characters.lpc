@@ -2,7 +2,11 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { toFileDocument } from "../../../sources/extended/document.ts";
-import { frameTop, groundYOf } from "../../../sources/extended/ground.ts";
+import {
+  frameTop,
+  groundYOf,
+  sharedTurn,
+} from "../../../sources/extended/ground.ts";
 import {
   EXTENDED_FORMAT_VERSION,
   resolveExtendedDocument,
@@ -183,4 +187,81 @@ test("groundY: the feet upright, the body's top lying, in between going over", (
   assert.equal(file.frames.fall_down_0.groundY, 56.5);
   assert.equal("tilt" in file.frames.fall_down_0, false);
   assert.deepEqual(conflicts, ["hurt_5: groundY 51, fall_up_0 wants 62"]);
+});
+
+test("groundY: a drawing turned as one image stands on the action's floor row", () => {
+  assert.equal(sharedTurn([]), null);
+  assert.equal(sharedTurn([{ p: "a" }, { p: "b" }]), null);
+  assert.equal(
+    sharedTurn([
+      { p: "a", r: 30 },
+      { p: "b", r: 30 },
+    ]),
+    30,
+  );
+  assert.equal(sharedTurn([{ p: "a", r: -90, sx: -1 }]), -90);
+  // one layer turned on its own (a swung limb) is not the whole drawing turned
+  assert.equal(sharedTurn([{ p: "a", r: 20 }, { p: "b" }]), null);
+  assert.equal(
+    sharedTurn([
+      { p: "a", r: 360 },
+      { p: "b", r: 360 },
+    ]),
+    null,
+  );
+  assert.equal(sharedTurn([{ p: "a", r: -720 }]), null);
+
+  const data = new Uint8ClampedArray(4 * 2 * 4).fill(255);
+  const image = { width: 4, height: 2, data };
+  const pieces = {
+    bar: { rect: [0, 0, 4, 2], at: [30, 50], pivot: [2, 1] },
+  } as unknown as ExtendedDocument["pieces"];
+  const turned = {
+    ...doc,
+    pieces,
+    frames: {},
+    actions: {
+      fall: {
+        label: "Fall",
+        loop: false,
+        source: "extended",
+        ground: { down: [32, 60] },
+        directions: {
+          ...none,
+          down: [
+            // going over and lying, the whole drawing turned: the action's row (60), not
+            // the tilt's
+            {
+              t: 1,
+              layers: [
+                { p: "bar", r: 45 },
+                { p: "bar", r: 45, x: 1 },
+              ],
+              tilt: 45,
+            },
+            { t: 1, layers: [{ p: "bar", r: 90 }], tilt: 90 },
+            // a frame's own ground point overrides the action's
+            {
+              t: 1,
+              layers: [{ p: "bar", r: 80 }],
+              points: { ground: [32, 61] },
+              tilt: 80,
+            },
+            // drawn lying art (a limb swung, the rest unturned) keeps its top
+            {
+              t: 1,
+              layers: [{ p: "bar" }, { p: "bar", r: 20, x: 1 }],
+              tilt: 90,
+            },
+          ],
+        },
+      },
+    },
+  } as unknown as ExtendedDocument;
+  const file = toFileDocument(turned, { image });
+  assert.equal(file.frames.fall_down_0.groundY, 60);
+  assert.equal(file.frames.fall_down_1.groundY, 60);
+  assert.equal(file.frames.fall_down_2.groundY, 61);
+  // the top of the drawing: the swung bar's corner, above the unturned bar's row 50
+  assert.equal(file.frames.fall_down_3.groundY, 49.38);
 });
