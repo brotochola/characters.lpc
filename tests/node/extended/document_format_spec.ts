@@ -179,7 +179,8 @@ test("groundY: the feet upright, the body's top lying, in between going over", (
   const file = toFileDocument(lying, { image, conflicts });
   // LPC's hurt_5 lies (LPC_TILT): its top; the tilt itself is not written
   assert.deepEqual(file.frames.hurt_5, { layers: [{ p: "bar" }], groundY: 51 });
-  assert.equal(file.frames.fall_down_0.groundY, 51.5);
+  // going over: towards the top of the pose the action ends lying in (its last frame)
+  assert.equal(file.frames.fall_down_0.groundY, 56.5);
   assert.equal("tilt" in file.frames.fall_down_0, false);
   assert.deepEqual(conflicts, ["hurt_5: groundY 51, fall_up_0 wants 62"]);
 });

@@ -94,8 +94,9 @@ const DIRECTION_IN_NAME = /_(up|left|down|right)_\d+$/;
  * The document as the file stores it (version 3): every frame once in `frames` (LPC's
  * standard frames by name, then the extended ones as `<action>_<dir>_<i>`; identical
  * frames shared, the first name kept), and actions as steps `{ f, t, events }`. Every
- * frame gets its `groundY` (see `ground.ts`): from the action's ground row and the frame's
- * `tilt` (LPC's frames: `LPC_TILT`), which is not written.
+ * frame gets its `groundY` (see `ground.ts`): from the action's ground row, the frame's
+ * `tilt` (LPC's frames: `LPC_TILT`; not written) and the top of the pose the action ends
+ * lying in (its last frame), so a fall moves steadily from the feet to that top.
  */
 export function toFileDocument(
   doc: ExtendedDocument,
@@ -103,21 +104,28 @@ export function toFileDocument(
 ): ExtendedFileDocument {
   const frames: Record<string, ExtendedFileFrame> = {};
   const byKey = new Map<string, string>();
-  const groundY = (
-    frame: ExtendedFileFrame,
-    feetY: number,
-    tilt: number,
-  ): number =>
+  const top = (layers: readonly ExtendedLayer[] | undefined): number | null =>
+    layers ? frameTop(layers, doc.pieces, options.image) : null;
+  /**
+   * A frame's ground: the feet row, its tilt and the top of the lying pose it goes to.
+   * `said`: the tilt was given (a use that gives none, LPC's, takes the known frame's).
+   */
+  type Ground = {
+    feetY: number;
+    tilt: number;
+    lying: () => number | null;
+    said: boolean;
+  };
+  const groundY = (frame: ExtendedFileFrame, g: Ground): number =>
     groundYOf(
-      frame.points?.ground?.[1] ?? feetY,
-      tilt,
-      tilt ? frameTop(frame.layers, doc.pieces, options.image) : null,
+      frame.points?.ground?.[1] ?? g.feetY,
+      g.tilt,
+      g.tilt ? g.lying() : null,
     );
-  /** `ground` (feet row, tilt) of the frame; undefined: an LPC frame's own (`LPC_TILT`). */
   const add = (
     base: string,
     frame: ExtendedFileFrame,
-    ground: [number, number | undefined],
+    ground: Ground,
   ): string => {
     const layers = frame.layers.map(canonicalLayer);
     const points = frame.points
@@ -126,11 +134,10 @@ export function toFileDocument(
         )
       : undefined;
     const key = JSON.stringify([layers, points ?? null]);
-    const [feetY, tilt] = ground;
     const known = byKey.get(key);
     if (known) {
-      if (tilt !== undefined) {
-        const y = groundY(frames[known], feetY, tilt);
+      if (ground.said) {
+        const y = groundY(frames[known], ground);
         if (y !== frames[known].groundY)
           options.conflicts?.push(
             `${known}: groundY ${frames[known].groundY}, ${base} wants ${y}`,
@@ -141,7 +148,7 @@ export function toFileDocument(
     let id = base;
     for (let k = 2; frames[id]; k++) id = `${base}#${k}`;
     const file: ExtendedFileFrame = { layers, ...(points && { points }) };
-    file.groundY = groundY(file, feetY, tilt ?? LPC_TILT[base] ?? 0);
+    file.groundY = groundY(file, ground);
     frames[id] = file;
     byKey.set(key, id);
     return id;
@@ -149,7 +156,17 @@ export function toFileDocument(
   for (const [name, layers] of Object.entries(doc.frames)) {
     const dir = (DIRECTION_IN_NAME.exec(name)?.[1] ??
       "down") as (typeof EXTENDED_DIRECTIONS)[number];
-    add(name, { layers }, [groundPoint(doc.meta.bodyType, dir)[1], undefined]);
+    const lpc = LPC_TILT[name];
+    add(
+      name,
+      { layers },
+      {
+        feetY: groundPoint(doc.meta.bodyType, dir)[1],
+        tilt: lpc?.tilt ?? 0,
+        lying: () => top(lpc && doc.frames[lpc.lying]),
+        said: true,
+      },
+    );
   }
   const actions: ExtendedFileDocument["actions"] = {};
   for (const [id, action] of Object.entries(doc.actions)) {
@@ -160,8 +177,17 @@ export function toFileDocument(
     for (const dir of EXTENDED_DIRECTIONS) {
       const feetY =
         action.ground?.[dir]?.[1] ?? groundPoint(doc.meta.bodyType, dir)[1];
-      directions[dir] = (action.directions[dir] ?? []).map((frame, i) => ({
-        f: add(`${id}_${dir}_${i}`, frame, [feetY, frame.tilt]),
+      const steps = action.directions[dir] ?? [];
+      let lying: number | null | undefined;
+      const lyingTop = (): number | null =>
+        lying === undefined ? (lying = top(steps.at(-1)?.layers)) : lying;
+      directions[dir] = steps.map((frame, i) => ({
+        f: add(`${id}_${dir}_${i}`, frame, {
+          feetY,
+          tilt: frame.tilt ?? 0,
+          lying: lyingTop,
+          said: frame.tilt !== undefined,
+        }),
         t: frame.t,
         ...(frame.events?.length && { events: frame.events }),
       }));

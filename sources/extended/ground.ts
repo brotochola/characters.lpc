@@ -1,19 +1,23 @@
 // The floor line of a frame (`groundY` in the file): the cell row where the body meets the
 // floor. Upright it is the feet (the action's ground point); lying it is the top of the drawn
 // body (its depth on the floor is the rows below); a body going over sits in between by how
-// far it has gone (`tilt`, 0 upright to 90 lying, which the definitions give per frame).
+// far it has gone (`tilt`, 0 upright to 90 lying, which the definitions give per frame),
+// towards the top of the pose it ends lying in.
 
 import type { ExportedPiece, ExtendedLayer } from "./format.ts";
 import type { Rgba } from "./pixels.ts";
 
 /**
- * How far LPC's standard frames are from upright (degrees), by name: only hurt goes over
- * (4 on all fours with the head down, 5 lying face down); buckling and kneeling stay upright.
- * tools/extended/build_fall.py has the same table (HURT_TILT).
+ * How far LPC's standard frames are from upright (degrees), by name, and the frame they go
+ * to lying: only hurt goes over (4 on all fours with the head down, 5 lying face down);
+ * buckling and kneeling stay upright. tools/extended/build_fall.py has the same table
+ * (HURT_TILT).
  */
-export const LPC_TILT: Readonly<Record<string, number>> = {
-  hurt_4: 45,
-  hurt_5: 90,
+export const LPC_TILT: Readonly<
+  Record<string, { tilt: number; lying: string } | undefined>
+> = {
+  hurt_4: { tilt: 45, lying: "hurt_5" },
+  hurt_5: { tilt: 90, lying: "hurt_5" },
 };
 
 /**
@@ -61,7 +65,8 @@ export function frameTop(
 /**
  * `groundY` of a frame: `feet − (feet − top) × sin(tilt)`, two decimals. `feetY` is the
  * action's ground row (where the feet are, or stood while the body is in the air), `top`
- * the frame's highest drawn row (`frameTop`); 0 tilt (or nothing drawn) is the feet.
+ * the highest drawn row (`frameTop`) of the pose the body ends lying in; 0 tilt (or nothing
+ * drawn) is the feet.
  */
 export function groundYOf(
   feetY: number,

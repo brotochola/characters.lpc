@@ -712,7 +712,8 @@ single Pixi `ParticleContainer` (one `Particle` per layer).
   62; lying (the falls' and deaths' last frames, LPC's `hurt_5`, the end of
   `blast_land`) it is the top of the drawn body, its highest opaque pixel with the
   layers transformed; going over, `feet − (feet − top) × sin(tilt)`, tilt 0° upright to
-  90° lying. The fall, death and blast generators write that tilt as an internal `tilt`
+  90° lying and `top` that of the pose the action ends lying in (its last frame), so a
+  fall moves steadily from the feet to it. The fall, death and blast generators write that tilt as an internal `tilt`
   on their frames (the export reads it and does not write it); LPC's hurt frames have
   their own (`LPC_TILT` in [`ground.ts`](../../sources/extended/ground.ts): 45° on all
   fours, 90° lying, the buckling and kneeling frames upright).
