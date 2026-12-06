@@ -4,6 +4,7 @@ import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 import {
   buildPiece,
+  CELL,
   computeArmMask,
   cropRgba,
   despeckle,
@@ -24,6 +25,7 @@ import {
 } from "../../../sources/extended/atlas.ts";
 import { ANIMATION_OFFSETS } from "../../../sources/state/constants.ts";
 import type { ExportedPiece } from "../../../sources/extended/format.ts";
+import { sharedTurn } from "../../../sources/extended/ground.ts";
 import {
   extendedGroupFor,
   headPartFor,
@@ -363,6 +365,44 @@ test("pieces with the same name are cut the same way in every definition", () =>
     }
   }
   assert.ok(seen.size > 0);
+});
+
+test("a frame turned as one image turns every layer around one pivot", () => {
+  // its groundY is the action's floor row: a reader tips the pose under that pivot (the
+  // feet), so a layer turning around another point would tip apart from the rest
+  const dir = fileURLToPath(
+    new URL("../../../sources/extended/definitions/", import.meta.url),
+  );
+  let turned = 0;
+  for (const file of fs.readdirSync(dir).filter((f) => f.endsWith(".json"))) {
+    const def = JSON.parse(
+      fs.readFileSync(`${dir}${file}`, "utf8"),
+    ) as ExtendedDefinition;
+    for (const [bt, btDef] of Object.entries(def.bodyTypes)) {
+      for (const [id, action] of Object.entries(btDef.actions)) {
+        for (const [d, frames] of Object.entries(action.directions)) {
+          frames.forEach((frame, i) => {
+            if (sharedTurn(frame.layers) === null) return;
+            turned++;
+            const pivots = new Set(
+              frame.layers.map((l) => {
+                const recipe = btDef.pieces[l.p];
+                assert.ok(recipe, `${file}: ${bt} ${id} ${d} ${i}: ${l.p}`);
+                const [px, py] = recipe.pivot ?? [CELL / 2, CELL / 2];
+                return `${px + (l.x ?? 0)},${py + (l.y ?? 0)}`;
+              }),
+            );
+            assert.equal(
+              pivots.size,
+              1,
+              `${file}: ${bt} ${id} ${d} ${i}: ${[...pivots].join(" | ")}`,
+            );
+          });
+        }
+      }
+    }
+  }
+  assert.ok(turned > 0);
 });
 
 for (const weapon of ["shotgun", "m16", "ak47"]) {

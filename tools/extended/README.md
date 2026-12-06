@@ -1517,8 +1517,10 @@ side the jolt and the whip are `spellcast_*_4` and `_5` with the head and back h
 `idle_*_0` (`standing`), turning around the feet; then LPC's own jump frames
 (`side_actions`, `jumped`: the jump's body and gear with `idle_*_0`'s head and back hair
 glued at the jump's head, all turning around the jump's feet and kept on the ground as
-the falls do, `ground_offset`, before they are lifted), moved so that lying flat they
-would have their head on *fall forward*'s last frame's. `JUMP_FLY` (jump frame, turn,
+the falls do, `ground_offset`, before they are lifted; the head is glued upright, moved
+by the difference of the two head anchors with its pivot moved back as much, so every
+layer has the same pivot, `at + xy + pivot`, and the frame turns as one image), moved
+so that lying flat they would have their head on *fall forward*'s last frame's. `JUMP_FLY` (jump frame, turn,
 height) is the flight from the side, `JUMP_DROP` and `JUMP_HIT` the landing's first two
 frames before *fall forward*'s last three (its twist lifted for the bounce). Facing
 away from the camera the third step hangs the legs of `HANG_LEGS` (`jump_up_4`, cut at

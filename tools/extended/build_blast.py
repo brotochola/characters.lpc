@@ -460,15 +460,19 @@ def side_actions(a, d, final, frame):
             hx, _ = head_top_at(L("", 0, lie(90 * s), 90 * s), rec, bt)
             dx = round(fhx - hx)
         x, y, r = dx, lie(deg * s) - h, deg * s
+        # the head glued upright (moved g, the jump's head anchor from the standing one's),
+        # its pivot moved back as much: every layer turns around the same cell point (the
+        # jump's feet), so the frame turns as one image (a reader tips it under one pivot)
         jx, jy = guns.head_anchor(bt, *J)
-        ox, oy = rot(r, (jx - hx0, jy - hy0))
+        gx, gy = jx - hx0, jy - hy0
+        hpiv = [piv[0] - gx, piv[1] - gy]
         tag = f"j{f}"
-        head = [a.cut(f"{tag}headback", "headback", *H, fill=FILL, pivot=piv),
-                a.cut(f"{tag}head", "head", *H, pivot=piv)]
-        return ([L(head[0], x + round(ox), y + round(oy), r)]
+        head = [a.cut(f"{tag}headback", "headback", *H, fill=FILL, pivot=hpiv),
+                a.cut(f"{tag}head", "head", *H, pivot=hpiv)]
+        return ([L(head[0], x + gx, y + gy, r)]
                 + [L(a.cut(k, k, *J, **({"fill": FILL} if k != "body" else {}), pivot=piv), x, y, r)
                    for k in ("gearback", "body", "gear")]
-                + [L(head[1], x + round(ox), y + round(oy), r)])
+                + [L(head[1], x + gx, y + gy, r)])
 
     # how far the flying body moves to lie where the last frame lies (the jump frames' heads)
     shift = jumped(JUMP_FLY[0][0], 90, 0)[1].get("x", 0)
