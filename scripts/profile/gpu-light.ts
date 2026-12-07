@@ -1,17 +1,18 @@
 /**
  * Lighting mode of the GPU crowd renderer (gpu-crowd.ts): the same tables, the same frame
  * lookup from the clock, plus the lighting maps of the export (`meta.maps`: card-space
- * normals and relief, same layout as the atlas) and each frame's floor point (the pack's
- * `frameGround` table). The model is the "Luz 2.5D" scene's:
+ * normals and relief, same layout as the atlas) and each frame's floor point and tilt (the
+ * pack's `frameGround` table). The model is the "Luz 2.5D" scene's:
  *
  * - world: X east, Y south (on the floor), Z up; screen_x = X, screen_y = A·Y − B·Z;
- * - every frame is an upright card on its floor point (`meta.camera.yIsHeight`: lying
- *   bodies are drawn sideways): a pixel `up` px above the ground row is `up / B` above the
- *   floor, then `relief` px towards the camera along the view ray (its screen position
- *   does not change);
+ * - every frame is a card on its floor point, upright or gone over away from the camera by
+ *   its `tilt` (bodies lying sideways are upright cards): a pixel `up` px above the ground
+ *   row is `h = up·cos(tilt)` px high, `h / B` above the floor, standing on the floor point
+ *   drawn `up − h` px above the ground point, then `relief` px towards the camera along the
+ *   view ray (its screen position does not change);
  * - normals: card space (x right, y up the sprite, z out), through the layer's
  *   `rotate(r)·scale(sx, sy)` (inverse transpose), then onto the card, which faces the
- *   camera from `elevation` (28°);
+ *   camera from `elevation` (28°) standing and that much more up gone over (`tilt`);
  * - light: Lambert, a flashlight cone with a soft edge, (1 − d/range)² attenuation,
  *   Blinn-Phong specular, ambient colour.
  *
@@ -106,7 +107,7 @@ uniform sampler2D uGround;
 uniform uint uTime;
 uniform int uL;
 ivec2 at(uint i) { return ivec2(int(i & ${TABLE_WIDTH - 1}u), int(i >> ${Math.log2(TABLE_WIDTH)}u)); }
-struct Layer { bool ok; vec2 pos; uvec4 L; vec2 size; vec2 o; vec2 u; vec2 w; vec2 ground; };
+struct Layer { bool ok; vec2 pos; uvec4 L; vec2 size; vec2 o; vec2 u; vec2 w; vec4 ground; };
 Layer findLayer(int c, int k) {
   Layer y;
   y.pos = texelFetch(uPosTex, at(uint(c)), 0).xy;
@@ -122,7 +123,7 @@ Layer findLayer(int c, int k) {
   y.L = texelFetch(uLayers, at(row), 0);
   y.size = vec2(float(y.L.y & 0xfffu), float((y.L.y >> 12) & 0xfffu));
   y.ok = uint(k) < (word >> 24) && y.size.x > 0.0;
-  y.ground = texelFetch(uGround, at(row), 0).xy;
+  y.ground = texelFetch(uGround, at(row), 0);
   if ((y.L.w & 0x100u) == 0u) {
     y.o = vec2(float(int(y.L.z << 16) >> 16), float(int(y.L.z) >> 16)) * 0.0625;
     y.u = vec2(float(y.L.w & 3u), float((y.L.w >> 2) & 3u)) - 1.0;
@@ -143,19 +144,25 @@ Layer findLayer(int c, int k) {
 /** World position and normal of a sprite pixel on its card. */
 const CARD = /* glsl */ `
 uniform float uElev;
-// every card stands upright on its floor point: a pixel "up" px above the ground row is
-// up / B above the floor, then the relief moves it towards the camera along the view ray
-// ground: the floor point in the cell; cell: the pixel in the cell; pos: the cell's top-left
-vec3 cardPoint(vec2 ground, vec2 pos, vec2 cell, float relief) {
+// every card stands on its floor point, gone over away from the camera by its tilt (upright:
+// 0): a pixel "up" px above the ground row is h = up·cos(tilt) px high, h / B above the floor,
+// on the floor point drawn up − h px above the ground point; then the relief moves it towards
+// the camera along the view ray. ground: the floor point in the cell, then cos and sin of the
+// tilt; cell: the pixel in the cell; pos: the cell's top-left
+vec3 cardPoint(vec4 ground, vec2 pos, vec2 cell, float relief) {
   float up = ground.y - cell.y;
-  return vec3(pos.x + cell.x, (pos.y + ground.y) / A, up / B) + relief * VIEW;
+  float h = up * ground.z;
+  return vec3(pos.x + cell.x, (pos.y + ground.y - (up - h)) / A, h / B) + relief * VIEW;
 }
-// the card faces the camera from uElev up (the scene's elevation for characters)
-vec3 cardNormal(mat2 M, vec3 nc) {
+// the card faces the camera from uElev up (the scene's elevation for characters), and the
+// tilt (cos, sin) more up when it has gone over
+vec3 cardNormal(mat2 M, vec3 nc, vec2 tilt) {
   vec2 s = transpose(inverse(M)) * vec2(nc.x, -nc.y);
   vec3 n = normalize(vec3(s.x, -s.y, nc.z));
-  vec3 outv = vec3(0.0, cos(uElev), sin(uElev));
-  vec3 upv = vec3(0.0, -sin(uElev), cos(uElev));
+  float ce = cos(uElev) * tilt.x - sin(uElev) * tilt.y;
+  float se = sin(uElev) * tilt.x + cos(uElev) * tilt.y;
+  vec3 outv = vec3(0.0, ce, se);
+  vec3 upv = vec3(0.0, -se, ce);
   return normalize(vec3(n.x, 0.0, 0.0) + n.y * upv + n.z * outv);
 }
 `;
@@ -235,7 +242,7 @@ uniform vec2 uInvAtlas;
 out vec2 vUV;
 out vec2 vCell;
 flat out vec2 vPos;
-flat out vec2 vGround;
+flat out vec4 vGround;
 flat out vec4 vM;
 flat out float vAlpha;
 flat out float vId;
@@ -274,7 +281,7 @@ uniform float uReliefScale;
 in vec2 vUV;
 in vec2 vCell;
 flat in vec2 vPos;
-flat in vec2 vGround;
+flat in vec4 vGround;
 flat in vec4 vM;
 flat in float vAlpha;
 flat in float vId;
@@ -285,7 +292,7 @@ void main() {
   vec3 nc = texture(uNormal, vUV).rgb * 2.0 - 1.0;
   float relief = texture(uHeight, vUV).r * 255.0 / uReliefScale;
   vec3 P = cardPoint(vGround, vPos, vCell, relief);
-  vec3 n = cardNormal(mat2(vM.xy, vM.zw), nc);
+  vec3 n = cardNormal(mat2(vM.xy, vM.zw), nc, vGround.zw);
   vec3 rgb;
   if (uView == 1) rgb = vec3(n.x * 0.5 + 0.5, -n.y * 0.5 + 0.5, n.z * 0.5 + 0.5) * c.a;
   else if (uView == 2) {
@@ -538,12 +545,12 @@ export class LitCharacter {
       dataTexture(
         gl,
         LIT_UNITS.light,
-        gl.RG32F,
-        gl.RG,
+        gl.RGBA32F,
+        gl.RGBA,
         gl.FLOAT,
         light,
-        light.length / 2,
-        2,
+        light.length / 4,
+        4,
       ),
       imageTexture(gl, LIT_UNITS.normal, maps.normal),
       imageTexture(gl, LIT_UNITS.height, maps.height),

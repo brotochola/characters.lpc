@@ -5,8 +5,9 @@ Authoring tool for the falls: `fall_forward` (ends face down) and `fall_backward
 
 Everything is made of drawings that are already in the standard sheet: whole
 frames (`frame` pieces) and, for one fall, a body and a head from different
-frames. Frames are moved, rotated and mirrored, never stretched, and nothing is
-baked: the falls only exist as compositions in the JSON.
+frames. Frames are moved, rotated and mirrored; only a frame tipping over away
+from the camera is drawn shorter (`away_scale`). Nothing is baked: the falls only
+exist as compositions in the JSON.
 
 fall_forward
   down   LPC's own hurt: the character collapses towards the camera.
@@ -14,9 +15,10 @@ fall_forward
          (1h_slash right 2) and lands seen from behind (shoot up 2 / 11, then
          thrust up 5), so the face never shows: those back views turned 90 degrees.
   left   the same frames mirrored (sx = -1) and turned the other way.
-  up     from behind leans over to its left (idle up 0 turned 25 degrees) and twists
-         down onto the ground through the same back views as falling left (shoot up 2,
-         11, thrust up 5, mirrored), ending in that fall's pose.
+  up     from behind tips over forward, away from the camera, around the feet
+         (idle up 0, then the arms flung out: spellcast up 4, 5), each frame drawn
+         shorter by how far it has gone over, and lies face down as LPC's hurt 5
+         turned half a turn: the head away from the camera, the back up.
 
 fall_backward
   right  tips over backwards around the feet with the arms flying up (spellcast
@@ -27,10 +29,14 @@ fall_backward
          frames: it lies sideways on its back, the head to the left.
   up     facing away: the knees bend (jump up 1), the arms flung out (spellcast up 4)
          leaning to its right (screen right), then falling left's last frames: it
-         lies sideways on its back, the head to the right. Lying poses are always
-         sideways: a body lying along the screen's vertical does not match the
-         projection (in a sideways pose the image height is the height above the
-         floor).
+         lies sideways on its back, the head to the right. LPC has no drawing of a
+         body lying face up along the screen's vertical (the front view drawn
+         shorter reads as a short body standing), so these two lie sideways.
+
+`tilt` on a frame: how far the pose has gone over away from the camera, 0 upright to 90
+lying (its rows above the floor point are then floor behind it). Only LPC's hurt frames
+and the frames tipping away (fall_forward up) have one; a frame turned in the screen plane
+lies sideways, its image height its height above the floor (no tilt).
 
 Writes sources/extended/definitions/fall.json. Run from the repo root:
     python3 tools/extended/build_fall.py
@@ -118,10 +124,13 @@ def ground_offset(mask, pivot, deg):
 
 # the ground line: where the feet of a standing frame end
 GROUND = 62
-# falling forward facing away from the camera: after leaning left (idle up 0 turned 25°),
-# these back views, mirrored as when falling left, (anim, frame, degrees, bounce)
-UP_LANDING = [("shoot", 2, -55, 0), ("shoot", 2, -80, 0), ("shoot", 11, -90, -1),
-              ("thrust", 5, -90, 0)]
+# falling forward facing away from the camera, tipping over away from it around the feet:
+# (anim, frame, tilt) per step, before it lies as hurt 5 turned half a turn
+UP_TIPPING = [("idle", 0, 0), ("idle", 0, 25), ("spellcast", 4, 55), ("spellcast", 5, 80)]
+# how much shorter LPC draws a body lying along the screen's vertical than standing (hurt 5
+# lies 35 px tall, the standing body is 47): a frame tipping over away from the camera is
+# drawn away_scale(tilt) of its height, around its feet
+LYING_SCALE = 0.75
 # falling backwards facing the camera or away from it: how far the arms-flung frame leans
 # towards the side it falls to (degrees)
 SIDE_LEAN = 30
@@ -131,19 +140,26 @@ SIDE_LEAN = 30
 HURT_TILT = [0, 0, 0, 0, 45, 90]
 
 
+def away_scale(tilt):
+    """The height a frame tipped `tilt` degrees away from the camera is drawn at: from 1
+    upright down to LYING_SCALE lying, 1 - (1 - LYING_SCALE) sin²(tilt), three decimals."""
+    return round(1 - (1 - LYING_SCALE) * math.sin(math.radians(tilt)) ** 2, 3)
+
+
 def tilt_of(layers):
-    """How far a fall's frame (one whole standard frame, turned) has gone over, upright 0 to
-    lying 90 degrees: the turn, or HURT_TILT for LPC's hurt frames (drawn falling). Written as
-    the frame's `tilt`, which the export turns into its `groundY` (not written itself)."""
+    """How far a fall's frame has gone over away from the camera, upright 0 to lying 90
+    degrees: HURT_TILT for LPC's hurt frames (drawn falling), whatever turn they are drawn at;
+    0 for the others (a frame turned in the screen plane lies sideways: its image height is
+    its height above the floor). Frames tipping away give theirs (see with_tilt)."""
     layer = layers[0]
     if layer["p"].startswith("hurt_"):
         return HURT_TILT[int(layer["p"][len("hurt_"):])]
-    return min(90, abs(layer.get("r", 0)))
+    return 0
 
 
-def with_tilt(frame):
-    """The frame with its `tilt` (see tilt_of), when it is not upright."""
-    tilt = tilt_of(frame["layers"])
+def with_tilt(frame, tilt=None):
+    """The frame with its `tilt` (given, else tilt_of), when it is not upright."""
+    tilt = tilt_of(frame["layers"]) if tilt is None else tilt
     if tilt:
         frame["tilt"] = tilt
     return frame
@@ -231,9 +247,18 @@ def build(bt):
             out.append(layer)
         return out
 
+    def away(steps, d):
+        """Frames tipping over away from the camera around their feet, (anim, frame, tilt)
+        per step, each drawn away_scale(tilt) of its height: (layer, tilt) pairs."""
+        return [(L(frame(anim, d, f), sy=away_scale(tilt)), tilt) for anim, f, tilt in steps]
+
     def timed(layer_lists):
-        frames = [with_tilt({"t": T, "layers": [l] if isinstance(l, dict) else l})
-                  for l in layer_lists]
+        """One frame per item: a layer, a list of layers, or (layer, tilt)."""
+        frames = []
+        for item in layer_lists:
+            item, tilt = item if isinstance(item, tuple) else (item, None)
+            frames.append(with_tilt({"t": T, "layers": [item] if isinstance(item, dict) else item},
+                                    tilt))
         frames[-1]["t"] = T_LAST
         frames[-1]["events"] = ["down"]
         return frames
@@ -241,8 +266,8 @@ def build(bt):
     forward, backward = {}, {}
 
     # ---- fall_forward ----------------------------------------------------------------
-    # hurt 5 turns around the feet (other definitions turn it half a turn); first, so it keeps
-    # that pivot (down draws it unturned)
+    # hurt 5 turns around the feet (facing away it lies turned half a turn, here and in other
+    # definitions); first, so it keeps that pivot (down draws it unturned)
     hurt5 = frame("hurt", "down", 5, (32, 62))
     assert pieces[hurt5]["pivot"] == [32, 62]
     forward["down"] = timed([L(frame("hurt", "down", i, (32, 32))) for i in range(6)])
@@ -254,13 +279,12 @@ def build(bt):
         for anim, src, f, deg, bounce in landing:
             seq += tipping([(anim, f, deg * sign, bounce)], src, mirrored=sign < 0)
         forward[d] = timed(seq)
-    # up: seen from behind it leans over to its left and twists down onto the ground, ending
-    # in the same pose as falling left (the back views of that fall, mirrored)
-    seq = tipping([("idle", 0, 0, 0), ("idle", 0, -25, 0)], "up")
-    for anim, f, deg, bounce in UP_LANDING:
-        seq += tipping([(anim, f, deg, bounce)], "up", mirrored=True)
-    forward["up"] = timed(seq)
-    assert forward["up"][-1]["layers"] == forward["left"][-1]["layers"]
+    # up: seen from behind it tips over forward, away from the camera, and lies face down as
+    # hurt 5 turned half a turn around the feet (the head away), resting on the ground line,
+    # bouncing a pixel when it lands
+    flat = ground_offset(base(bt, "hurt", "down", 5), (32, 62), 180)
+    forward["up"] = timed(away(UP_TIPPING, "up")
+                          + [L(hurt5, y=flat - 1, r=180), L(hurt5, y=flat, r=180)])
 
     # ---- fall_backward ---------------------------------------------------------------
     # right / left: tip over backwards with the arms flying up, and stay like that

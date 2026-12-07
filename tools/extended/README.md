@@ -139,24 +139,27 @@ So far, for the `male` and `female` body types:
   the dark one.
 - **Fall forward / fall backward**, each in the 4 directions the character can
   be facing, ending face down or face up. Made only of drawings the sheet already
-  has, moved, rotated and mirrored (never stretched):
+  has, moved, rotated and mirrored; only a pose tipping over away from the camera is
+  drawn shorter:
   - forward, `down`: LPC's own `hurt`; `right`: tips over around the feet,
     twists while falling (`1h_slash_right_2`) and lands **seen from behind**
     (`shoot_up_2`, `shoot_up_11`, `thrust_up_5` turned 90°), so the face never
     shows; `left`: the same drawings mirrored (`sx: -1`) and turned the other
-    way; `up`: from behind it leans over to its left (`idle_up_0` turned 25°) and
-    twists down through the left fall's back views (`shoot_up_2`, `shoot_up_11`,
-    `thrust_up_5`, mirrored), ending in the same pose as falling left;
+    way; `up`: from behind it tips over forward, **away from the camera**, around
+    the feet (`idle_up_0`, then the arms flung out, `spellcast_up_4`, `_5`: `tilt`
+    25°, 55°, 80°), each frame drawn `1 − 0.25 sin²(tilt)` of its height (`sy`; LPC
+    draws a body lying along the screen's vertical 0.75 as tall as standing: `hurt_5`
+    is 35 px, the standing body 47), and lies face down as LPC's `hurt_5` turned half
+    a turn around the feet (the head away from the camera, the back up; `tilt` 90);
   - backward, `right`/`left`: tips over backwards with the arms flying up
     (`spellcast_*_4`, `_5`) and stays on the ground like that, face up. Turned
     around the feet the lying body would stick out of the cell, so every frame
     moves along x as it turns (up to 26 px, by how far it has turned) until the
     lying body is in the middle of the cell, never past its edges (the base
     body; long back hair can hang a few pixels below it). `down`
-    and `up` end lying sideways on the back too, as the side falls do: a body
-    lying along the screen's vertical (feet towards or away from the camera)
-    does not match the projection, while in a sideways lying pose the image
-    height is the height above the floor. They fall over their right shoulder:
+    and `up` end lying sideways on the back too, as the side falls do: LPC has
+    no drawing of a body lying face up along the screen's vertical (the front view
+    drawn shorter reads as a short body standing). They fall over their right shoulder:
     `down` is jolted (`hurt_1`), flings the arms out leaning 30° to screen left
     (`spellcast_down_4`), then ends as falling right does (the head to the
     left); `up` bends the knees (`jump_up_1`), flings the arms out leaning 30° to
@@ -177,15 +180,15 @@ So far, for the `male` and `female` body types:
   - `die_shot_gut`: clutches the wound (`spellcast_*_2`, hands on the belly),
     doubles over and goes down: on the knees then face down towards the camera
     (LPC's `hurt`), or tipping forward onto the face (the end of *fall forward*;
-    facing away from the camera leaning to its left first, so it ends lying as when
-    falling left);
+    facing away from the camera doubling over away from it first, `spellcast_up_2`
+    tipped 15° and drawn shorter, then as *fall forward* goes on);
   - `die_shot_knockback`: hit hard, thrown off the feet onto the back: *fall
     backward*, in place (the feet stay at the action's `ground` point). The game
     carries the character away from the shot (see *Shot, thrown back in a game*);
   - `die_shot_spin`: hit in the shoulder, jerked a quarter turn round with the arms
     flung out (`spellcast_*_4` of the next direction clockwise seen from above) and
     back, then drops (LPC's `hurt` facing the camera, *fall forward* otherwise, from
-    its 55° frame; facing away from the camera it ends lying as when falling left).
+    its 55° frame).
 - **Looking to one side** (`walk_look_<t>`, `run_look_<t>`, `idle_look_<t>`,
   no weapon): walking, running or standing in any of the 4 directions while the
   head turns towards `t`, a **screen** direction (`up` is towards the top of the
@@ -456,11 +459,13 @@ So far, for the `male` and `female` body types:
     *fall forward*'s last frame. Away from the camera it turns over towards its left
     around its feet as it drops (15°, then 50°), hits the ground on the left fall's twist
     (`shoot_up_2` mirrored, 80°), bounces on it and ends as falling left does (*fall
-    forward* facing away from the camera ends that way too). The last frame is held 600
-    ms (event `down`).
+    forward* facing away from the camera lies as `hurt_5` turned half a turn instead,
+    which does not follow a drop turning sideways). The last frame is held 600 ms (event
+    `down`).
 
   The frames carry no points: the floor is the action's `ground` and the body's height
-  is its height in the cell (`meta.camera`; see the game section). From the
+  is its height in the cell (`meta.camera`; see the game section), but lying flat as
+  `hurt_5` facing the camera (`tilt` 90 from the hit on). From the
   side the jump frames are LPC's body and gear with the standing frame's head and hair
   glued where the jump's head is (the jump's long hair has thin wind strands that float
   beside a turned body), all turning around the jump's feet. Facing the camera or away
@@ -600,18 +605,16 @@ Two things keep transparent pixels from showing between pieces:
   // every frame once: LPC's standard frames by name (also those no action plays),
   // the extended ones as <action>_<dir>_<i>; identical frames are one entry
   "frames": {
-    "walk_down_0": { "layers": [ { "p": "walk_down_0.body" }, { "p": "walk_down_0.head" } ],
-                     "groundY": 62 },
-    "walk_down_1": { "layers": [ { "p": "walk_down_1.body" }, { "p": "walk_down_1.head" } ],
-                     "groundY": 62 },
+    "walk_down_0": { "layers": [ { "p": "walk_down_0.body" }, { "p": "walk_down_0.head" } ] },
+    "walk_down_1": { "layers": [ { "p": "walk_down_1.body" }, { "p": "walk_down_1.head" } ] },
+    "hurt_5":      { "layers": [ { "p": "hurt_5" } ], "tilt": 90 },  // lying flat
     "shotgun_shoot_right_0": {
       "layers": [                                      // draw order
         { "p": "shoot_right_4.body", "x": -2 },
         { "p": "shotgun", "x": 27, "y": 30, "r": -8 },
         { "p": "shoot_right_4.reararm", "sx": -1 }
       ],
-      "points": { "muzzle": [52, 30] },                // geometry, for game logic
-      "groundY": 62                                    // the floor's row for this pose
+      "points": { "muzzle": [52, 30] }                 // geometry, for game logic
     }
   },
 
@@ -692,11 +695,13 @@ single Pixi `ParticleContainer` (one `Particle` per layer).
 
 **Camera and floor (for lighting and games).**
 
-- `meta.camera = { "view": "lpc", "yIsHeight": true }`: every frame of every action is
-  drawn with LPC's fixed 3/4 camera, and inside a cell the distance a pixel is above
-  the action's `ground` point is its height above the floor. Bodies lying on the floor
-  are drawn sideways (from the side, or as when falling left), so the rule holds in
-  every frame, lying ones included. The game engine picks its own projection.
+- `meta.camera = { "view": "lpc" }`: every frame of every action is drawn with LPC's
+  fixed 3/4 camera, and inside a cell the distance a pixel is above the action's
+  `ground` point is its height above the floor, but in a pose gone over away from the
+  camera (`tilt`, below), whose rows are partly floor behind it. Bodies lying sideways
+  (the side falls, and the backward falls facing the camera or away from it) are upright
+  in that sense: their image height is their height above the floor. The game engine
+  picks its own projection.
 - `ground` on an action, `{ up: [x, y], left: …, down: …, right: … }`: the cell point
   the character stands on in each direction, the soles of the standing frame. The
   export writes it on every action (`groundPoint()` in
@@ -706,23 +711,25 @@ single Pixi `ParticleContainer` (one `Particle` per layer).
   is in the air or lying. Game movement (a knock-back, a flight) is done in code.
 - `points.ground` on a frame would override it where a body slides along the floor
   inside the cell; no action does now.
-- `groundY` on every frame: the floor's cell row for that pose (decimals allowed). Pixels
-  below it lie on the floor, pixels above it stand on that line (for shadows). Upright
-  (and in the air: jumps, the blast's launch and flight) it is the action's ground row,
-  62. A drawing turned as one image keeps that row too: every layer the same `r`, not a
-  whole turn (`sharedTurn` in [`ground.ts`](../../sources/extended/ground.ts)), as the
-  generated falls, deaths and blasts going over and lying. Their layers turn around one
-  pivot (`at + xy + pivot`, the same for every layer), at the feet, lift included; a
-  reader finds where the turned pose meets the floor there. Drawn lying art (LPC's
-  `hurt_4` and `hurt_5`, the blast landing facing the camera, which is `hurt_5` with its
-  legs swung) has the top of the drawn body when lying, its highest opaque pixel with
-  the layers transformed; going over, `feet − (feet − top) × sin(tilt)`, tilt 0° upright
-  to 90° lying and `top` that of the pose the action ends lying in (its last frame). The
-  fall, death and blast generators write that tilt as an internal `tilt` on their frames
-  (the export reads it and does not write it; frames turned as one image ignore it);
-  LPC's hurt frames have their own (`LPC_TILT` in
-  [`ground.ts`](../../sources/extended/ground.ts): 45° on all fours, 90° lying, the
-  buckling and kneeling frames upright).
+- `tilt` on a frame (degrees; absent when 0): how far the pose has gone over **away
+  from the camera**, 90 lying flat on the floor. The pose is a card hinged on the floor
+  line through the frame's `ground` point and tipped that far back: a pixel `up` px
+  above the ground row is `h = up × cos(tilt)` px above the floor, standing on the floor
+  point drawn `up − h` px above the ground point (so it is drawn where it was; the rest
+  of `up` is floor depth behind the ground point). Frames with one: LPC's `hurt_4` (45°,
+  on all fours) and `hurt_5` (90°, lying face down; `LPC_TILT` in
+  [`ground.ts`](../../sources/extended/ground.ts), the buckling and kneeling frames
+  upright), the blast landing facing the camera (90°, `hurt_5` with its legs swung),
+  and *fall forward* facing away from the camera with the deaths that go on as it does
+  (`die_shot_gut` and `die_shot_spin` facing away: 15° to 90°, drawn shorter as they
+  go). A pose falling towards the camera is drawn as LPC's `hurt` is, the body behind
+  its `ground` point (the feet slide back), so it tips away too. A pose turned in the
+  screen plane has none: every layer the same `r`, not a whole turn (`sharedTurn` in
+  [`ground.ts`](../../sources/extended/ground.ts)), around one pivot (`at + xy +
+  pivot`, the same for every layer) at the feet, lift included; it lies sideways, its
+  image height its height above the floor, and a reader finds where the turned pose
+  meets the floor at that pivot. The fall, death and blast generators write `tilt` on
+  their frames; the export writes LPC's own frames' from `LPC_TILT`.
 
 **Lighting maps.** The ZIP and the `.lpc` carry two more PNGs with exactly the size and
 rects of the atlas (`meta.maps`), so a piece's UVs read them too:
@@ -838,11 +845,12 @@ read a grid. The select next to it picks what is baked: **LPC + all extended act
   ```jsonc
   { "meta": { "format": "lpc-classic-sheet", "version": 1, "image": "spritesheet.png",
               "size": { "w": …, "h": … }, "cell": 64, "baked": "all",
-              "camera": { "view": "lpc", "yIsHeight": true },
+              "camera": { "view": "lpc" },
               "maps": { "normal": "spritesheet_n.png", "height": "spritesheet_h.png",
                         "heightScale": 16, "space": "card" } },
     "frames": { "walk_down_1": { "frame": { "x": 64, "y": 0, "w": 64, "h": 64 },
-                                 "duration": 125, "events": […], "points": {…} } },
+                                 "duration": 125, "events": […], "points": {…} },
+                "hurt_down_5": { "frame": { … }, "duration": …, "tilt": 90 } },
     "animations": { "walk": { "label": "Walk", "source": "lpc", "loop": true,
                               "loopFrom": 0, "cell": 64,
                               "ground": { "down": [32, 62], … },
@@ -852,7 +860,8 @@ read a grid. The select next to it picks what is baked: **LPC + all extended act
   ```
 
   `ground` and `points` are in the row's cell (offset by (32, 48) in 128 px cells);
-  `meta.camera` means the same as in the layered export: Y above `ground` is height.
+  `meta.camera` and a frame's `tilt` mean the same as in the layered export: Y above
+  `ground` is height, but in a pose gone over away from the camera.
 - `spritesheet_n.png` and `spritesheet_h.png`: the lighting maps, made with the `.lpc`'s
   relief generator ([`relief.ts`](../../sources/extended/relief.ts)) on each drawn frame
   (identical frames once), with the same encodings (card-space normal, relief × 16, A =
@@ -1078,13 +1087,14 @@ set the light and ambient colours; checkboxes turn the floor and body shadows on
 B up), the height above the floor, or the light alone.
 
 The renderer ([`gpu-light.ts`](../../scripts/profile/gpu-light.ts)) is the GPU crowd
-renderer with one more table, `frameGround` (the frame's floor point per layer row),
-and the two maps. Per pixel: the world point is on the frame's upright card, `up / B`
-above the floor for a pixel `up` px above the ground row (`meta.camera.yIsHeight`), plus
-the relief along the camera ray; the
+renderer with one more table, `frameGround` (the frame's floor point per layer row, and
+the cosine and sine of its `tilt`), and the two maps. Per pixel: the world point is on
+the frame's card, `h = up × cos(tilt)` px high (`h / B` above the floor) for a pixel
+`up` px above the ground row, on the floor point drawn `up − h` px above the ground point
+(upright: `up / B` above the ground point), plus the relief along the camera ray; the
 normal goes through the layer's `rotate(r)·scale(sx, sy)` (inverse transpose), then
 onto the card, which faces the camera from 28° up standing (the scene's `personaje`
-elevation). Shading is the scene's: Lambert, a cone with a soft edge,
+elevation) and `tilt` more up gone over (lying: from the sky). Shading is the scene's: Lambert, a cone with a soft edge,
 `(1 − d/range)²`, Blinn-Phong specular, ambient colour.
 
 **Shadows** (the scene's GPU engine). Every frame the characters are drawn into a floor
@@ -1146,8 +1156,8 @@ The frames carry no points: the character's anchor (for sorting and physics) is 
 action's `ground` (`[32, 62]` facing the camera or away from it; from the side
 `[34, 62]` / `[30, 62]` facing left / right for the male body, `[35, 62]` / `[29, 62]`
 for the female one), and a pixel's height above the floor is how far it is above that
-point (`meta.camera.yIsHeight`), so a shadow can be placed under the body from the
-frame itself.
+point (`meta.camera`; lying flat facing the camera, `tilt` 90), so a shadow can be
+placed under the body from the frame itself.
 
 The body is drawn above its place on the ground by its height: 0 standing and lying,
 8, 12 and 14 px in the launch, 13-16 px flying (from the side), 12-16 (facing the

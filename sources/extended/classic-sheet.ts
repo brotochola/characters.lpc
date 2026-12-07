@@ -14,6 +14,7 @@ import {
   type ExtendedFrame,
   type Point,
 } from "./format.ts";
+import { LPC_TILT } from "./ground.ts";
 import { makeRgba, type Rgba } from "./pixels.ts";
 import { encodeRelief, encodeUnit, relief, RELIEF_SCALE } from "./relief.ts";
 
@@ -151,6 +152,10 @@ export function classicJson(
     const def = doc.actions[row.action];
     const names = row.frames.map((f, i) => {
       const name = frameName(row, i);
+      // LPC's own frames that have gone over (hurt 4 and 5) by their sheet names
+      const tilt =
+        f.tilt ??
+        (def.source === "lpc" ? LPC_TILT[`${row.action}_${i}`] : undefined);
       frames[name] = {
         frame: { x: row.x + i * row.cell, y: row.y, w: row.cell, h: row.cell },
         duration: Math.round(f.t),
@@ -160,6 +165,7 @@ export function classicJson(
             Object.entries(f.points).map(([k, p]) => [k, shift(p, row.offset)]),
           ),
         }),
+        ...(tilt && { tilt }),
       };
       return name;
     });
@@ -194,7 +200,7 @@ export function classicJson(
       bodyType: doc.meta.bodyType,
       generator: doc.meta.generator,
       baked: choice,
-      camera: doc.meta.camera ?? { view: "lpc", yIsHeight: true },
+      camera: doc.meta.camera ?? { view: "lpc" },
       maps: {
         normal: CLASSIC_NORMAL,
         height: CLASSIC_HEIGHT,

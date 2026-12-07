@@ -202,6 +202,7 @@ test(".lpc keeps the maps; packCharacter carries the floor point", async () => {
               t: 100,
               layers: [{ p: "a" }, { p: "a" }],
               points: { ground: [30, 60] },
+              tilt: 90,
             },
           ],
           up: [],
@@ -211,5 +212,9 @@ test(".lpc keeps the maps; packCharacter carries the floor point", async () => {
       },
     },
   });
-  assert.deepEqual([...packed.frameGround], [32, 62, 30, 60, 30, 60]);
+  // the floor point, then cos and sin of the tilt (lying: 0 and 1)
+  assert.deepEqual(
+    [...packed.frameGround].map((v) => Math.round(v * 1e6) / 1e6),
+    [32, 62, 1, 0, 30, 60, 0, 1, 30, 60, 0, 1],
+  );
 });

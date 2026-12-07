@@ -20,7 +20,7 @@ const doc = {
     cell: 64,
     bodyType: "male",
     generator: "test",
-    camera: { view: "lpc", yIsHeight: true },
+    camera: { view: "lpc" },
   },
   pieces: {
     body: { rect: [0, 0, 20, 40], at: [22, 22], pivot: [10, 40] },
@@ -108,8 +108,54 @@ test("classic JSON: frames, animations, ground in the row's cell, camera and map
       frames: ["fall_forward_right_0", "fall_forward_right_1"],
     },
   });
-  assert.deepEqual(json.meta.camera, { view: "lpc", yIsHeight: true });
+  assert.deepEqual(json.meta.camera, { view: "lpc" });
   assert.equal((json.meta.maps as { heightScale: number }).heightScale, 16);
+});
+
+test("classic JSON: a pose gone over carries its tilt, LPC's hurt by its frame names", () => {
+  const tilted = {
+    ...doc,
+    actions: {
+      hurt: {
+        label: "Hurt",
+        loop: false,
+        source: "lpc",
+        directions: {
+          ...none,
+          down: [0, 1, 2, 3, 4, 5].map(() => ({
+            t: 100,
+            layers: [{ p: "body" }],
+          })),
+        },
+      },
+      fall_forward: {
+        label: "Fall forward",
+        loop: false,
+        source: "extended",
+        directions: {
+          ...none,
+          up: [
+            { t: 80, layers: [{ p: "body" }] },
+            { t: 80, layers: [{ p: "body", sy: 0.83 }], tilt: 55 },
+          ],
+        },
+      },
+    },
+  } as unknown as ExtendedDocument;
+  const json = classicJson(tilted, classicLayout(tilted, "all"), "all") as {
+    frames: Record<string, { tilt?: number }>;
+  };
+  // the hurt row's frames are LPC's hurt_0..5: 4 on all fours, 5 lying
+  assert.deepEqual(
+    Object.entries(json.frames)
+      .filter(([, f]) => f.tilt !== undefined)
+      .map(([k, f]) => [k, f.tilt]),
+    [
+      ["hurt_down_4", 45],
+      ["hurt_down_5", 90],
+      ["fall_forward_up_1", 55],
+    ],
+  );
 });
 
 test("cell maps: per cell, alpha kept, identical cells once", () => {

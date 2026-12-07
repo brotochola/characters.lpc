@@ -64,10 +64,9 @@ export type ExtendedFrame = {
   /** Named events fired when the frame starts (e.g. `fire`). */
   events?: string[];
   /**
-   * Definitions only (the fall, death and blast generators write it): how far the body has
-   * gone over, 0 upright (or in the air) to 90 lying on the floor, in degrees. The export
-   * turns it into the file frame's `groundY` and does not write it; a frame turned as one
-   * image (every layer the same `r`, not a whole turn) keeps the action's floor row instead.
+   * How far the pose has gone over away from the camera, in degrees (see
+   * `ExtendedFileFrame.tilt`): the fall, death and blast generators write it; LPC's own
+   * frames get theirs from `LPC_TILT` in the export.
    */
   tilt?: number;
 };
@@ -281,13 +280,12 @@ export type ExtendedDocument = {
     /** Lighting maps with the same layout as the atlas (optional; see `ExtendedMaps`). */
     maps?: ExtendedMaps;
     /**
-     * Every frame is drawn with LPC's fixed 3/4 camera, and inside a cell the distance
-     * above the action's `ground` point is height above the floor (bodies lying on the
-     * floor are drawn sideways, so it always holds). A lying body's rows are depth on the
-     * floor, though: a file frame's `groundY` says where the floor line is for its pose.
-     * The game picks its own projection.
+     * Every frame is drawn with LPC's fixed 3/4 camera: inside a cell the distance above the
+     * action's `ground` point is height above the floor, but in a pose gone over away from
+     * the camera, whose rows are partly floor behind it (a file frame's `tilt`). The game
+     * picks its own projection.
      */
-    camera?: { view: "lpc"; yIsHeight: true };
+    camera?: { view: "lpc" };
   };
   /** Every piece, by name: `walk_up_3.head`, `run_left_2.lower`, `shotgun`... */
   pieces: Record<string, ExportedPiece>;
@@ -313,19 +311,22 @@ export type ExtendedDocument = {
 
 // ---- the file (version 3): frames once, actions as sequences -----------------------
 
-/** A frame of the file: its layers and its geometry points (`muzzle`, `ground`...). */
+/** A frame of the file: its layers, its geometry points (`muzzle`, `ground`...), its tilt. */
 export type ExtendedFileFrame = {
   layers: ExtendedLayer[];
   points?: Record<string, Point>;
   /**
-   * The floor's cell row for this pose (decimals allowed): pixels below it lie on the floor,
-   * pixels above it stand on that line. The action's floor row upright, in the air and in
-   * a drawing turned as one image (every layer the same `r`, not a whole turn, around one
-   * pivot at the feet: the reader finds where the turned pose meets the floor there); in
-   * drawn lying art (LPC's hurt) the top of the body lying, in between going over. Written
-   * on every frame by this exporter (older files lack it).
+   * How far the pose has gone over away from the camera, in degrees: 90 lying flat on the
+   * floor; absent (0) upright, in the air, or turned in the screen plane (lying sideways:
+   * every layer the same `r`, around one pivot at the feet, its image height its height
+   * above the floor). The pose is a card hinged on the floor line through the frame's
+   * `ground` point and tipped that far back: a pixel `up` px above the ground row is
+   * `up × cos(tilt)` px above the floor (none below the row), standing on the floor point
+   * drawn that much lower. LPC's `hurt_4` (45, on all fours) and `hurt_5` (90), the blast
+   * landing facing the camera (90) and the fall forward facing away (25 to 90, drawn
+   * shorter as it goes) have one.
    */
-  groundY?: number;
+  tilt?: number;
 };
 
 /** A step of an action: the frame it shows, for how long, and the events it fires. */
@@ -388,6 +389,7 @@ export function resolveExtendedDocument(raw: unknown): ExtendedDocument {
           layers: frame.layers,
           ...(frame.points && { points: frame.points }),
           ...(step.events?.length && { events: step.events }),
+          ...(frame.tilt && { tilt: frame.tilt }),
         };
       });
     }

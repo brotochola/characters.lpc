@@ -159,9 +159,12 @@ test("blast: the actions join one step apart, never on a repeated frame", () => 
         assert.ok(step(f, land[0]) <= JOIN_STEP, `${bt} ${d} fly ${i} -> land`);
         assert.ok(turn(f, land[0]) <= 2 * JOIN_TURN, `${bt} ${d} fly ${i}`);
       }
-      // and it ends exactly as fall_forward does (facing away from the camera, as falling
-      // left), held so a game can stop there
-      const fallen = fall.bodyTypes[bt].actions.fall_forward.directions[d];
+      // and it ends exactly as fall_forward does (facing away from the camera as falling
+      // left: dropping it turns sideways), held so a game can stop there
+      const fallen =
+        fall.bodyTypes[bt].actions.fall_forward.directions[
+          d === "up" ? "left" : d
+        ];
       const end = land[land.length - 1];
       const fallenEnd = fallen[fallen.length - 1];
       assert.deepEqual(end.layers, fallenEnd.layers, `${bt} ${d}`);

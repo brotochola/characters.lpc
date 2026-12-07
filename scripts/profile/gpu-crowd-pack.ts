@@ -332,8 +332,9 @@ export type PackedCharacter = {
   /** 4 words per layer (RGBA32UI). */
   layers: Uint32Array;
   /**
-   * 2 floats per layer (RG32F), for lighting: its frame's floor point in the cell
-   * (`points.ground`, else the action's `ground`, else `DEFAULT_GROUND`).
+   * 4 floats per layer (RGBA32F), for lighting: its frame's floor point in the cell
+   * (`points.ground`, else the action's `ground`, else `DEFAULT_GROUND`), then the cosine
+   * and sine of the frame's `tilt` (how far the pose has gone over away from the camera).
    */
   frameGround: Float32Array;
   /** 8 floats per GENERAL layer (2 RGBA32F texels). */
@@ -409,6 +410,7 @@ export function packCharacter(
       frames.forEach((frame, i) => {
         const ground =
           frame.points?.ground ?? def.ground?.[dir] ?? DEFAULT_GROUND;
+        const tilt = ((frame.tilt ?? 0) * Math.PI) / 180;
         const first = layerWords.length / 4;
         let area = 0;
         for (const layer of frame.layers) {
@@ -419,7 +421,12 @@ export function packCharacter(
             partialAlpha(layer.p),
           );
           layerWords.push(...packed.words);
-          frameGround.push(ground[0], ground[1]);
+          frameGround.push(
+            ground[0],
+            ground[1],
+            Math.cos(tilt),
+            Math.sin(tilt),
+          );
           if (packed.side) {
             sideFloats.push(...packed.side);
             generalLayers++;

@@ -406,6 +406,7 @@
                 layers: f.layers,
                 ...(f.points && { points: f.points }),
                 ...(s.events?.length && { events: s.events }),
+                ...(f.tilt && { tilt: f.tilt }),
               };
             });
           actions[id] = { ...action, directions };

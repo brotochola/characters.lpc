@@ -56,13 +56,6 @@ export function isExtendedExportAvailable(bodyType: string): boolean {
   return render?.region.bodyType === bodyType && render.region.atlas !== null;
 }
 
-/** The atlas pixels, which `toFileDocument` reads for the lying bodies' `groundY`. */
-function atlasPixels(canvas: HTMLCanvasElement): Rgba | undefined {
-  const ctx = canvas.getContext("2d", { willReadFrequently: true });
-  const data = ctx?.getImageData(0, 0, canvas.width, canvas.height);
-  return data && { width: data.width, height: data.height, data: data.data };
-}
-
 /** The extended JSON for the current render, or null when there is none. */
 export function currentExtendedJson(withMaps = false): string | null {
   const render = getExtendedRender();
@@ -73,14 +66,7 @@ export function currentExtendedJson(withMaps = false): string | null {
       EXTENDED_IMAGE_NAME,
       withMaps ? EXTENDED_MAPS : undefined,
     );
-  const atlas = render?.region.atlas;
-  return doc && atlas
-    ? JSON.stringify(
-        toFileDocument(doc, { image: atlasPixels(atlas.canvas) }),
-        null,
-        1,
-      )
-    : null;
+  return doc ? JSON.stringify(toFileDocument(doc), null, 1) : null;
 }
 
 export function downloadExtendedJson(): void {
@@ -197,9 +183,7 @@ export async function currentLpcFile(
   delete character.layers;
   const credits = creditsWithExtended(catalog, state);
   return encodeLpc({
-    doc: toFileDocument(doc, {
-      image: atlasPixels(atlas.canvas),
-    }) as unknown as Record<string, unknown>,
+    doc: toFileDocument(doc) as unknown as Record<string, unknown>,
     png: await atlasPngBytes(atlas.canvas),
     character,
     maps,

@@ -12,8 +12,8 @@ import {
   type ExtendedLayer,
   type ExtendedMaps,
 } from "./format.ts";
-import { frameTop, groundYOf, LPC_TILT, sharedTurn } from "./ground.ts";
-import { CELL, type Rgba } from "./pixels.ts";
+import { LPC_TILT } from "./ground.ts";
+import { CELL } from "./pixels.ts";
 import type { ExtendedRenderState } from "./state.ts";
 
 export const EXTENDED_GENERATOR = "characters.lpc";
@@ -54,7 +54,7 @@ export function buildExtendedDocument(
       bodyType: region.bodyType,
       generator: EXTENDED_GENERATOR,
       rotation: region.rotation,
-      camera: { view: "lpc", yIsHeight: true },
+      camera: { view: "lpc" },
       ...(maps && { maps }),
     },
     pieces: atlas.pieces,
@@ -79,25 +79,19 @@ function canonicalLayer(l: ExtendedLayer): ExtendedLayer {
 }
 
 export type FileDocumentOptions = {
-  /** The atlas pixels: a lying body's top is its highest opaque pixel (else its rects'). */
-  image?: Rgba;
   /**
-   * Filled with a line per frame two of its uses would give a different `groundY` (the
-   * first one is kept): not really the same pose.
+   * Filled with a line per frame two of its uses give a different `tilt` (the first one is
+   * kept): not really the same pose.
    */
   conflicts?: string[];
 };
 
-const DIRECTION_IN_NAME = /_(up|left|down|right)_\d+$/;
-
 /**
  * The document as the file stores it (version 3): every frame once in `frames` (LPC's
  * standard frames by name, then the extended ones as `<action>_<dir>_<i>`; identical
- * frames shared, the first name kept), and actions as steps `{ f, t, events }`. Every
- * frame gets its `groundY` (see `ground.ts`): the action's ground row when it is upright or
- * turned as one image (`sharedTurn`); otherwise from that row, the frame's `tilt` (LPC's
- * frames: `LPC_TILT`; not written) and the top of the pose the action ends lying in (its
- * last frame), so drawn lying art moves steadily from the feet to that top.
+ * frames shared, the first name kept), and actions as steps `{ f, t, events }`. A frame
+ * gone over away from the camera carries its `tilt`: the definition frame's, or for LPC's
+ * standard frames `LPC_TILT` (a step that gives none takes the known frame's).
  */
 export function toFileDocument(
   doc: ExtendedDocument,
@@ -105,29 +99,11 @@ export function toFileDocument(
 ): ExtendedFileDocument {
   const frames: Record<string, ExtendedFileFrame> = {};
   const byKey = new Map<string, string>();
-  const top = (layers: readonly ExtendedLayer[] | undefined): number | null =>
-    layers ? frameTop(layers, doc.pieces, options.image) : null;
-  /**
-   * A frame's ground: the feet row, its tilt and the top of the lying pose it goes to.
-   * `said`: the tilt was given (a use that gives none, LPC's, takes the known frame's).
-   */
-  type Ground = {
-    feetY: number;
-    tilt: number;
-    lying: () => number | null;
-    said: boolean;
-  };
-  const groundY = (frame: ExtendedFileFrame, g: Ground): number => {
-    const feetY = frame.points?.ground?.[1] ?? g.feetY;
-    // turned as one image around the feet: the floor stays the action's, and the reader
-    // finds where the turned pose meets it (at the layers' pivot); its tilt does not count
-    if (sharedTurn(frame.layers) !== null) return feetY;
-    return groundYOf(feetY, g.tilt, g.tilt ? g.lying() : null);
-  };
+  /** `tilt`: the frame's, when its use gives one (`undefined`: a known frame's stays). */
   const add = (
     base: string,
     frame: ExtendedFileFrame,
-    ground: Ground,
+    tilt: number | undefined,
   ): string => {
     const layers = frame.layers.map(canonicalLayer);
     const points = frame.points
@@ -138,38 +114,23 @@ export function toFileDocument(
     const key = JSON.stringify([layers, points ?? null]);
     const known = byKey.get(key);
     if (known) {
-      if (ground.said) {
-        const y = groundY(frames[known], ground);
-        if (y !== frames[known].groundY)
-          options.conflicts?.push(
-            `${known}: groundY ${frames[known].groundY}, ${base} wants ${y}`,
-          );
-      }
+      const was = frames[known].tilt ?? 0;
+      if (tilt !== undefined && tilt !== was)
+        options.conflicts?.push(`${known}: tilt ${was}, ${base} wants ${tilt}`);
       return known;
     }
     let id = base;
     for (let k = 2; frames[id]; k++) id = `${base}#${k}`;
-    const file: ExtendedFileFrame = { layers, ...(points && { points }) };
-    file.groundY = groundY(file, ground);
-    frames[id] = file;
+    frames[id] = {
+      layers,
+      ...(points && { points }),
+      ...(tilt && { tilt }),
+    };
     byKey.set(key, id);
     return id;
   };
-  for (const [name, layers] of Object.entries(doc.frames)) {
-    const dir = (DIRECTION_IN_NAME.exec(name)?.[1] ??
-      "down") as (typeof EXTENDED_DIRECTIONS)[number];
-    const lpc = LPC_TILT[name];
-    add(
-      name,
-      { layers },
-      {
-        feetY: groundPoint(doc.meta.bodyType, dir)[1],
-        tilt: lpc?.tilt ?? 0,
-        lying: () => top(lpc && doc.frames[lpc.lying]),
-        said: true,
-      },
-    );
-  }
+  for (const [name, layers] of Object.entries(doc.frames))
+    add(name, { layers }, LPC_TILT[name] ?? 0);
   const actions: ExtendedFileDocument["actions"] = {};
   for (const [id, action] of Object.entries(doc.actions)) {
     const directions = {} as Record<
@@ -177,19 +138,9 @@ export function toFileDocument(
       ExtendedFileStep[]
     >;
     for (const dir of EXTENDED_DIRECTIONS) {
-      const feetY =
-        action.ground?.[dir]?.[1] ?? groundPoint(doc.meta.bodyType, dir)[1];
       const steps = action.directions[dir] ?? [];
-      let lying: number | null | undefined;
-      const lyingTop = (): number | null =>
-        lying === undefined ? (lying = top(steps.at(-1)?.layers)) : lying;
       directions[dir] = steps.map((frame, i) => ({
-        f: add(`${id}_${dir}_${i}`, frame, {
-          feetY,
-          tilt: frame.tilt ?? 0,
-          lying: lyingTop,
-          said: frame.tilt !== undefined,
-        }),
+        f: add(`${id}_${dir}_${i}`, frame, frame.tilt),
         t: frame.t,
         ...(frame.events?.length && { events: frame.events }),
       }));
