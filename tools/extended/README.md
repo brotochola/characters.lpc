@@ -760,17 +760,20 @@ without lighting ignore them.
 
 Most layers are drawn as cut, mirrored or turned by quarter turns, which are
 exact. Some are turned by other angles: the falls seen from the side (20°-80°)
-and some gun views. Nearest-neighbour turning breaks 1 px outlines into steps,
-so the **Rotation** select in the Download panel offers several ways to draw them:
+and some gun views. By default every turned layer keeps its `r` and the reader
+turns the piece while drawing, so the atlas holds no turned copies. Nearest-neighbour
+turning breaks 1 px outlines into steps, so the **Rotation** select in the Download
+panel can bake them instead:
 
 | Method | What the export holds | Look |
 | --- | --- | --- |
-| Nearest | the layer keeps its `r`; the canvas or the game turns it | crisp, broken outlines |
+| Nearest (default) | the layer keeps its `r`; the canvas or the game turns it | crisp, broken outlines |
 | Bilinear | pieces turned once with bilinear filtering | smooth, soft edges, new colours |
-| RotSprite (default) | pieces turned once with RotSprite: Scale2x three times (8x), sampled at the turned position | crisp, palette kept, continuous outlines |
+| RotSprite | pieces turned once with RotSprite: Scale2x three times (8x), sampled at the turned position | crisp, palette kept, continuous outlines |
 | cleanEdge | pieces turned once with torcado's cleanEdge ([`clean-edge.ts`](../../sources/extended/clean-edge.ts), a CPU port of the shader, dark outline colour first) | crisp, palette kept, solid outlines |
 
-Every method but nearest bakes the turn: the layer draws a pre-turned piece
+Every method but nearest bakes the turns that are not multiples of 45° (those
+always keep their `r`): the layer draws a pre-turned piece
 (`idle_right_0.body@rotsprite25`) without `r`, `sx` or `sy`, so every reader
 (the canvas preview, the baked rows, Pixi, a `.lpc` file in a game) shows it with
 no rotation at runtime and no filtering choice to make. The parts of one frame
@@ -949,9 +952,10 @@ textures, 2048 texels wide, read with `texelFetch`:
 | clips | RGBA32UI | action × direction (16 B) | first LUT slot; slot length `q` (ms), loop flag; duration; loop start (end of frame `loopFrom - 1`) |
 | LUT | R32UI | `q` ms of a clip (4 B) | the frame shown then, as a frame word: first layer row (24 bits) and layer count (8 bits); one more slot holds the last frame for `t >= duration` |
 
-Every layer the generator writes is turned by quarter turns and mirrored by ±1
-scales (other angles are pre-turned pieces), so its quad is `origin + U·cx·w +
-V·cy·h` with integer numbers: exact. Anything else goes to the side table. `q` is
+Most layers the generator writes are turned by quarter turns and mirrored by ±1
+scales, so their quad is `origin + U·cx·w + V·cy·h` with integer numbers: exact.
+Anything else (the turned layers of the falls and some gun views, which keep their
+`r` unless a baker pre-turned them) goes to the side table. `q` is
 the GCD of a clip's frame durations, so every frame boundary is a slot boundary
 and the frame lookup is one fetch, no search. A layer whose piece the JSON lacks
 has a 0x0 quad. For the male character of the table below (97 actions, 388 clips,

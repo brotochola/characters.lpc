@@ -1,6 +1,8 @@
-// Pre-turned pieces: every layer drawn at an angle that is not a quarter turn
+// Pre-turned pieces: every layer drawn at an angle that is not a multiple of 45°
 // becomes a piece already turned with the chosen method (rotate.ts), and the layer
-// loses its `r` (and its mirroring), so readers draw it as it is.
+// loses its `r` (and its mirroring), so readers draw it as it is. Layers turned by
+// multiples of 45° keep their `r`: the reader turns the same piece while drawing,
+// so the atlas holds no turned copy of it.
 //
 // The layers of one frame that turn together (same angle, mirroring and offset,
 // and the same pivot in the cell: the parts of one LPC frame in a fall) are turned
@@ -12,7 +14,7 @@
 import type { ExtendedAction, ExtendedLayer, Point } from "./format.ts";
 import { turnNormals, type PieceMaps } from "./piece-maps.ts";
 import { makeRgba, type Rgba } from "./pixels.ts";
-import { isQuarterTurn, rotateNearest, type Rotated } from "./rotate.ts";
+import { isEighthTurn, rotateNearest, type Rotated } from "./rotate.ts";
 
 /**
  * A piece as the atlas stores it: pixels, rest position in the cell, pivot, and its
@@ -31,7 +33,7 @@ type Turning = { layer: ExtendedLayer; index: number; piece: RestingPiece };
 
 const turns = (layer: ExtendedLayer): boolean =>
   !!layer.r &&
-  !isQuarterTurn(layer.r) &&
+  !isEighthTurn(layer.r) &&
   Math.abs(layer.sx ?? 1) === 1 &&
   Math.abs(layer.sy ?? 1) === 1;
 

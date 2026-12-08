@@ -18,13 +18,13 @@ import { seedCatalog } from "../browser-catalog-fixture.js";
 describe("rotation method", () => {
   afterEach(() => sinon.restore());
 
-  it("is RotSprite for a new character, and the model changes it", () => {
+  it("is nearest for a new character, and the model changes it", () => {
     const { reader: catalog, writer } = createCatalog();
     seedCatalog(writer, {});
     const state = createState();
-    expect(state.extendedRotation).to.equal("rotsprite");
+    expect(state.extendedRotation).to.equal("nearest");
     const model = downloadModelFactory.create(catalog, state);
-    expect(model.rotation).to.equal("rotsprite");
+    expect(model.rotation).to.equal("nearest");
     const values = model.rotationOptions.map((o) => o.value);
     for (const v of ["nearest", "bilinear", "rotsprite"]) {
       expect(values).to.include(v);
@@ -32,7 +32,7 @@ describe("rotation method", () => {
     model.setRotation("bilinear");
     expect(state.extendedRotation).to.equal("bilinear");
     model.setRotation("not-a-method");
-    expect(state.extendedRotation).to.equal("rotsprite");
+    expect(state.extendedRotation).to.equal("nearest");
   });
 
   it("travels with the character JSON (and so in .lpc files)", () => {
@@ -47,13 +47,14 @@ describe("rotation method", () => {
       importStateFromJSON(catalog, other, json)?.extendedRotation,
     ).to.equal("nearest");
     // an old file without it keeps the current choice; an unknown one falls back
+    other.extendedRotation = "bilinear";
     const old = JSON.stringify({
       version: 2,
       bodyType: "male",
       selections: {},
     });
     expect(importStateFromJSON(catalog, other, old)?.extendedRotation).to.equal(
-      "rotsprite",
+      "bilinear",
     );
     const odd = JSON.stringify({
       version: 2,
@@ -62,7 +63,7 @@ describe("rotation method", () => {
       extendedRotation: "photoshop",
     });
     expect(importStateFromJSON(catalog, other, odd)?.extendedRotation).to.equal(
-      "rotsprite",
+      "nearest",
     );
   });
 

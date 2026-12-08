@@ -78,15 +78,15 @@ const PANEL_CSS = `
 
 const ROTATION_HELP: Record<RotationMethod, [string, string]> = {
   nearest: [
-    "Nearest",
-    "Nítido, pero los contornos girados se rompen en escalones.",
+    "Nearest (default)",
+    "Se gira al dibujar: el atlas no guarda piezas giradas. Nítido, pero los contornos girados se rompen en escalones.",
   ],
   bilinear: [
     "Bilinear",
     "Suave, pero borroso: suaviza los bordes y agrega colores nuevos.",
   ],
   rotsprite: [
-    "RotSprite (default)",
+    "RotSprite",
     "Mantiene la paleta del pixel art y los contornos continuos. La mejor opción general.",
   ],
   cleanedge: [
@@ -302,14 +302,14 @@ const DownloadContent: m.Component<{
                   { id: "dl-rot-help", style: "margin: 8px 0 4px" },
                   [
                     m("b", { id: "dl-rot-label" }, "Rotation: "),
-                    "cómo se dibujan las piezas giradas en ángulos que no son de 90° (caídas, muertes, algunas vistas de armas). Solo afecta a esas piezas, en las dos familias.",
+                    "cómo se dibujan las piezas giradas en ángulos que no son múltiplos de 45° (caídas, muertes, algunas vistas de armas). Nearest (default) las gira al dibujar; los otros métodos guardan copias ya giradas en el atlas. Los múltiplos de 45° siempre se giran al dibujar.",
                   ],
                 ),
                 m(
                   "div.select.is-small",
                   {
                     title:
-                      "How turned pieces are drawn. RotSprite (default) and cleanEdge keep the pixel art crisp; bilinear smooths it; nearest leaves the turning to the canvas or the game",
+                      "How turned pieces are drawn. Nearest (default) leaves the turning to the canvas or the game; RotSprite and cleanEdge bake crisp turned copies; bilinear bakes smooth ones. Multiples of 45° are always turned while drawing",
                   },
                   m(
                     "select",

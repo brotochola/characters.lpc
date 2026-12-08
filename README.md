@@ -88,9 +88,9 @@ keeps every item and animation of the generator and adds:
   character's own configuration in one file, a plain ZIP renamed: the reader plays it
   (`ExtendedCharacter.fromLpc`), and **Open .lpc** brings the character back
   into the editor. **Rotation** picks how body parts turned by an angle (the
-  falls, some gun views) are drawn: RotSprite (default, crisp pixel art),
-  cleanEdge (crisp, solid outlines), bilinear (smooth) or nearest (turned while
-  drawing). See
+  falls, some gun views) are drawn: nearest (default: turned while drawing, no
+  turned copies in the atlas), RotSprite (crisp pixel art), cleanEdge (crisp, solid
+  outlines) or bilinear (smooth); multiples of 45° are always turned while drawing. See
   [tools/extended/README.md](tools/extended/README.md) for the formats.
 - **Urban characters only**: a checkbox above the item tree (on by default) hides
   fantasy and monster items (non-human heads, wings, tails, armour, medieval

@@ -105,12 +105,12 @@ function drawFlat(
   return out;
 }
 
-test("rotators: the app offers nearest plus every baker, RotSprite by default", () => {
+test("rotators: the app offers nearest plus every baker, nearest by default", () => {
   const methods = availableRotationMethods();
   assert.deepEqual(methods, ["nearest", "bilinear", "rotsprite", "cleanedge"]);
-  assert.equal(APP_DEFAULT_ROTATION, "rotsprite");
+  assert.equal(APP_DEFAULT_ROTATION, "nearest");
   assert.equal(usableRotation("bilinear"), "bilinear");
-  assert.equal(usableRotation("photoshop"), "rotsprite");
+  assert.equal(usableRotation("photoshop"), "nearest");
   for (const m of methods) assert.ok(ROTATION_LABELS[m].length > 0);
 });
 
@@ -156,8 +156,8 @@ test("the parts turn as one image: together they draw the turned whole", () => {
   const actions = {
     fall: action([
       [
-        { p: "body", r: 45 },
-        { p: "head", r: 45 },
+        { p: "body", r: 60 },
+        { p: "head", r: 60 },
       ],
     ]),
   };
@@ -176,7 +176,7 @@ test("the parts turn as one image: together they draw the turned whole", () => {
           ((p.at[1] - 2 + y) * 8 + p.at[0] - 4 + x) * 4,
         );
       }
-  const turned = rotSprite(whole, 45, [4, 18]);
+  const turned = rotSprite(whole, 60, [4, 18]);
   const expected = makeRgba(40, 40);
   for (let y = 0; y < turned.image.height; y++)
     for (let x = 0; x < turned.image.width; x++) {
@@ -189,6 +189,16 @@ test("the parts turn as one image: together they draw the turned whole", () => {
       );
     }
   assert.deepEqual([...drawn.data], [...expected.data]);
+});
+
+test("multiples of 45° are left to the reader: no turned copy in the atlas", () => {
+  const { get, add, added } = setup();
+  const layers = [45, 135, -45, 225, 315].map((r) => ({ p: "body", r }));
+  const actions = { fall: action([layers]) };
+  const groups = preRotateActions(actions, ["fall"], get, add, rotSprite, "rs");
+  assert.equal(groups, 0);
+  assert.deepEqual(added, []);
+  assert.deepEqual(actions.fall.directions.down[0].layers, layers);
 });
 
 test("mirrored layers are mirrored before turning, like a canvas", () => {

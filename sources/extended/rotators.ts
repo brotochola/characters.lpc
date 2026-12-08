@@ -18,8 +18,11 @@ export const ROTATORS: Partial<Record<RotationMethod, RotateFn>> = {
   cleanedge: (src, angle, pivot) => cleanEdge(src, angle, pivot),
 };
 
-/** What a new character uses: pixel-art rotation baked into the atlas. */
-export const APP_DEFAULT_ROTATION: RotationMethod = "rotsprite";
+/**
+ * What a new character uses: nothing baked, every layer keeps its angle and the canvas
+ * or the game turns it while drawing (the atlas holds no turned copies).
+ */
+export const APP_DEFAULT_ROTATION: RotationMethod = "nearest";
 
 /** Methods the app offers: nearest, then every one with a baker. */
 export const availableRotationMethods = (): RotationMethod[] =>

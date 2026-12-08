@@ -1,5 +1,6 @@
-// Rotating pixel art. A layer turned by an angle that is not a quarter turn can be
-// drawn three ways, and the generator offers them all:
+// Rotating pixel art. A layer turned by an angle that is not a multiple of 45° can be
+// drawn several ways, and the generator offers them all (multiples of 45° are always
+// turned while drawing):
 //   - "nearest": the layer keeps its `r` and the canvas or the game rotates it with
 //     nearest-neighbour sampling: crisp, but 1 px outlines break into steps;
 //   - "bilinear": the piece is turned once, here, with bilinear filtering: smooth
@@ -39,6 +40,10 @@ export type Rotated = { image: Rgba; pivot: Point };
 /** True when `angle` (degrees) is a whole number of quarter turns. */
 export const isQuarterTurn = (angle: number): boolean =>
   Math.abs(angle / 90 - Math.round(angle / 90)) < 1e-9;
+
+/** True when `angle` (degrees) is a whole number of eighth turns (0, 45, 90...). */
+export const isEighthTurn = (angle: number): boolean =>
+  Math.abs(angle / 45 - Math.round(angle / 45)) < 1e-9;
 
 /** The output frame: size, and the pivot inside it. */
 export function rotatedFrame(

@@ -152,8 +152,8 @@ split by group, each drawing stored once in a separate atlas canvas, and every
 action (LPC's own and the extended ones) as layers over it. The result is kept in
 [`sources/extended/state.ts`](sources/extended/state.ts); the preview draws
 extended actions from that atlas, and the exporters and "View in Pixi" ship it.
-Layers turned by other than quarter turns are baked into pre-turned atlas pieces
-with the method in `state.extendedRotation`
+Layers turned by other than multiples of 45° are baked into pre-turned atlas pieces
+when `state.extendedRotation` names a baker (the default, nearest, bakes nothing)
 ([`sources/extended/prerotate.ts`](sources/extended/prerotate.ts)), and the baked
 rows are redrawn from them.
 The `.lpc` download ([`sources/extended/lpc-file.ts`](sources/extended/lpc-file.ts))
