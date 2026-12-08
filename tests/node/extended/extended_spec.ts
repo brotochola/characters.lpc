@@ -1276,14 +1276,15 @@ test("fall definition: existing frames and pieces of them, no new art", () => {
       backward.directions.up[5].layers,
       backward.directions.left[5].layers,
     );
-    // getting up: for now LPC's hurt played backwards, from lying to standing, in every
-    // direction, each frame with its tilt and no hold
+    // getting up: for now LPC's hurt played backwards, from kneeling to standing (lying face
+    // down left out: the fall before it ends there), in every direction, each frame with its
+    // tilt and no hold
     const getUp = btDef.actions.get_up;
     assert.equal(getUp.loop, false);
     for (const dir of EXTENDED_DIRECTIONS)
       assert.deepEqual(
         getUp.directions[dir],
-        [...forward.directions.down].reverse().map((f) => ({
+        [...forward.directions.down].slice(0, -1).reverse().map((f) => ({
           t: 125,
           layers: f.layers,
           ...(f.tilt ? { tilt: f.tilt } : {}),

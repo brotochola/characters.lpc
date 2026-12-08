@@ -166,8 +166,9 @@ So far, for the `male` and `female` body types:
 
   No new art and no baked rows: they only exist in the JSON.
 - **Get up** (`get_up`), getting up from the floor: for now LPC's `hurt` played
-  backwards, from lying (`hurt_5`, `tilt` 90) through kneeling (`hurt_4`, 45) to
-  standing (`hurt_0`), 125 ms a frame, the same in the 4 directions (LPC draws
+  backwards, from kneeling (`hurt_4`, `tilt` 45) to standing (`hurt_0`), 125 ms a
+  frame; lying face down (`hurt_5`) is left out, since the fall or the landing
+  before it already ends there. The same in the 4 directions (LPC draws
   `hurt` facing the camera only, and its own `hurt` is exported in every direction
   too). Its frames are the hurt frames already in the atlas: no new drawings, no
   baked rows.

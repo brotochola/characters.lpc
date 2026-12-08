@@ -299,11 +299,12 @@ def build(bt):
         assert backward[d][-1]["layers"] == backward[side][-1]["layers"]
 
     # ---- get_up ----------------------------------------------------------------------
-    # for now LPC's hurt played backwards, from lying (hurt 5) to standing (hurt 0), the same
+    # for now LPC's hurt played backwards, from kneeling (hurt 4) to standing (hurt 0), the same
     # in every direction: LPC draws hurt facing the camera only, and its own hurt is exported
-    # in every direction too
+    # in every direction too. Lying face down (hurt 5) is left out: the fall or the landing
+    # before it already ends there
     rising = [with_tilt({"t": T, "layers": [L(frame("hurt", "down", i, (32, 32)))]})
-              for i in reversed(range(6))]
+              for i in reversed(range(5))]
     get_up = {d: rising for d in DIRS}
 
     order = lambda frames: {d: frames[d] for d in DIRS}
