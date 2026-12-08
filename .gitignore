@@ -17,3 +17,6 @@ computed-style-diff-output/
 /.nyc_output/
 /.claude/skills/*
 !/.claude/skills/README.md
+
+# generate.js output
+/output/
