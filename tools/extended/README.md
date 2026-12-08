@@ -165,6 +165,12 @@ So far, for the `male` and `female` body types:
     the right).
 
   No new art and no baked rows: they only exist in the JSON.
+- **Get up** (`get_up`), getting up from the floor: for now LPC's `hurt` played
+  backwards, from lying (`hurt_5`, `tilt` 90) through kneeling (`hurt_4`, 45) to
+  standing (`hurt_0`), 125 ms a frame, the same in the 4 directions (LPC draws
+  `hurt` facing the camera only, and its own `hurt` is exported in every direction
+  too). Its frames are the hurt frames already in the atlas: no new drawings, no
+  baked rows.
 - **Blown apart** is not an action: the game throws the pieces itself (a
   particle system). The export carries them in `parts.blown` (see *The exported
   JSON*): the standing character (`walk_*_0`) cut into a dozen pieces at build
@@ -486,8 +492,8 @@ For male/female characters:
    rows** of the shotgun's walk, run and shoot below it: ordinary 64x64 frames, one row per
    direction (`up`, `left`, `down`, `right`), so engines that only read a grid
    can use them as is. Actions with `"bake": false` (every other one: the
-   rifles, the handguns, every gun's aiming and melee actions, the falls, the
-   deaths, the looks, the phone, the gestures, talking, the melee, the
+   rifles, the handguns, every gun's aiming and melee actions, the falls and
+   getting up, the deaths, the looks, the phone, the gestures, talking, the melee, the
    bag and the panic actions, and the blast) get no rows, so the sheet does not
    grow 12 rows per weapon.
 2. **The extended export** (**Extended JSON**, **ZIP: PNG + extended JSON**,

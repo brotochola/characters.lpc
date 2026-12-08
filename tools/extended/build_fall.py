@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """
 Authoring tool for the falls: `fall_forward` (ends face down) and `fall_backward`
-(ends face up), each in the 4 directions the character can be facing.
+(ends face up), each in the 4 directions the character can be facing, and getting
+up from the floor (`get_up`: for now LPC's hurt played backwards, in every direction).
 
 Everything is made of drawings that are already in the standard sheet: whole
 frames (`frame` pieces) and, for one fall, a body and a head from different
@@ -297,10 +298,19 @@ def build(bt):
         backward[d] = timed(seq)
         assert backward[d][-1]["layers"] == backward[side][-1]["layers"]
 
+    # ---- get_up ----------------------------------------------------------------------
+    # for now LPC's hurt played backwards, from lying (hurt 5) to standing (hurt 0), the same
+    # in every direction: LPC draws hurt facing the camera only, and its own hurt is exported
+    # in every direction too
+    rising = [with_tilt({"t": T, "layers": [L(frame("hurt", "down", i, (32, 32)))]})
+              for i in reversed(range(6))]
+    get_up = {d: rising for d in DIRS}
+
     order = lambda frames: {d: frames[d] for d in DIRS}
     return {"pieces": pieces, "actions": {
         "fall_forward": {"label": "Fall forward", "loop": False, "directions": order(forward)},
         "fall_backward": {"label": "Fall backward", "loop": False, "directions": order(backward)},
+        "get_up": {"label": "Get up", "loop": False, "directions": order(get_up)},
     }}
 
 
@@ -311,7 +321,8 @@ def main():
         "props": {"image": "", "pieces": {}, "credits": []},
         "maskReference": {},
         "actions": [{"id": "fall_forward", "label": "Fall forward", "bake": False},
-                    {"id": "fall_backward", "label": "Fall backward", "bake": False}],
+                    {"id": "fall_backward", "label": "Fall backward", "bake": False},
+                    {"id": "get_up", "label": "Get up", "bake": False}],
         "bodyTypes": {bt: build(bt) for bt in BODY_TYPES},
     }
     with open(OUT_JSON, "w") as fh:

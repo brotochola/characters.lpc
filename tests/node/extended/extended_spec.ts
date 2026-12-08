@@ -1191,6 +1191,7 @@ test("fall definition: existing frames and pieces of them, no new art", () => {
   assert.deepEqual(def.actions, [
     { id: "fall_forward", label: "Fall forward", bake: false },
     { id: "fall_backward", label: "Fall backward", bake: false },
+    { id: "get_up", label: "Get up", bake: false },
   ]);
   for (const btDef of Object.values(def.bodyTypes)) {
     for (const recipe of Object.values(btDef.pieces)) {
@@ -1275,6 +1276,20 @@ test("fall definition: existing frames and pieces of them, no new art", () => {
       backward.directions.up[5].layers,
       backward.directions.left[5].layers,
     );
+    // getting up: for now LPC's hurt played backwards, from lying to standing, in every
+    // direction, each frame with its tilt and no hold
+    const getUp = btDef.actions.get_up;
+    assert.equal(getUp.loop, false);
+    for (const dir of EXTENDED_DIRECTIONS)
+      assert.deepEqual(
+        getUp.directions[dir],
+        [...forward.directions.down].reverse().map((f) => ({
+          t: 125,
+          layers: f.layers,
+          ...(f.tilt ? { tilt: f.tilt } : {}),
+        })),
+        dir,
+      );
   }
 });
 

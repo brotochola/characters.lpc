@@ -17,6 +17,11 @@
       "id": "fall_backward",
       "label": "Fall backward",
       "bake": false
+    },
+    {
+      "id": "get_up",
+      "label": "Get up",
+      "bake": false
     }
   ],
   "bodyTypes": {
@@ -684,6 +689,220 @@
               }
             ]
           }
+        },
+        "get_up": {
+          "label": "Get up",
+          "loop": false,
+          "directions": {
+            "up": [
+              {
+                "t": 125,
+                "layers": [
+                  {
+                    "p": "hurt_5"
+                  }
+                ],
+                "tilt": 90
+              },
+              {
+                "t": 125,
+                "layers": [
+                  {
+                    "p": "hurt_4"
+                  }
+                ],
+                "tilt": 45
+              },
+              {
+                "t": 125,
+                "layers": [
+                  {
+                    "p": "hurt_3"
+                  }
+                ]
+              },
+              {
+                "t": 125,
+                "layers": [
+                  {
+                    "p": "hurt_2"
+                  }
+                ]
+              },
+              {
+                "t": 125,
+                "layers": [
+                  {
+                    "p": "hurt_1"
+                  }
+                ]
+              },
+              {
+                "t": 125,
+                "layers": [
+                  {
+                    "p": "hurt_0"
+                  }
+                ]
+              }
+            ],
+            "left": [
+              {
+                "t": 125,
+                "layers": [
+                  {
+                    "p": "hurt_5"
+                  }
+                ],
+                "tilt": 90
+              },
+              {
+                "t": 125,
+                "layers": [
+                  {
+                    "p": "hurt_4"
+                  }
+                ],
+                "tilt": 45
+              },
+              {
+                "t": 125,
+                "layers": [
+                  {
+                    "p": "hurt_3"
+                  }
+                ]
+              },
+              {
+                "t": 125,
+                "layers": [
+                  {
+                    "p": "hurt_2"
+                  }
+                ]
+              },
+              {
+                "t": 125,
+                "layers": [
+                  {
+                    "p": "hurt_1"
+                  }
+                ]
+              },
+              {
+                "t": 125,
+                "layers": [
+                  {
+                    "p": "hurt_0"
+                  }
+                ]
+              }
+            ],
+            "down": [
+              {
+                "t": 125,
+                "layers": [
+                  {
+                    "p": "hurt_5"
+                  }
+                ],
+                "tilt": 90
+              },
+              {
+                "t": 125,
+                "layers": [
+                  {
+                    "p": "hurt_4"
+                  }
+                ],
+                "tilt": 45
+              },
+              {
+                "t": 125,
+                "layers": [
+                  {
+                    "p": "hurt_3"
+                  }
+                ]
+              },
+              {
+                "t": 125,
+                "layers": [
+                  {
+                    "p": "hurt_2"
+                  }
+                ]
+              },
+              {
+                "t": 125,
+                "layers": [
+                  {
+                    "p": "hurt_1"
+                  }
+                ]
+              },
+              {
+                "t": 125,
+                "layers": [
+                  {
+                    "p": "hurt_0"
+                  }
+                ]
+              }
+            ],
+            "right": [
+              {
+                "t": 125,
+                "layers": [
+                  {
+                    "p": "hurt_5"
+                  }
+                ],
+                "tilt": 90
+              },
+              {
+                "t": 125,
+                "layers": [
+                  {
+                    "p": "hurt_4"
+                  }
+                ],
+                "tilt": 45
+              },
+              {
+                "t": 125,
+                "layers": [
+                  {
+                    "p": "hurt_3"
+                  }
+                ]
+              },
+              {
+                "t": 125,
+                "layers": [
+                  {
+                    "p": "hurt_2"
+                  }
+                ]
+              },
+              {
+                "t": 125,
+                "layers": [
+                  {
+                    "p": "hurt_1"
+                  }
+                ]
+              },
+              {
+                "t": 125,
+                "layers": [
+                  {
+                    "p": "hurt_0"
+                  }
+                ]
+              }
+            ]
+          }
         }
       }
     },
@@ -1348,6 +1567,220 @@
                   }
                 ],
                 "events": ["down"]
+              }
+            ]
+          }
+        },
+        "get_up": {
+          "label": "Get up",
+          "loop": false,
+          "directions": {
+            "up": [
+              {
+                "t": 125,
+                "layers": [
+                  {
+                    "p": "hurt_5"
+                  }
+                ],
+                "tilt": 90
+              },
+              {
+                "t": 125,
+                "layers": [
+                  {
+                    "p": "hurt_4"
+                  }
+                ],
+                "tilt": 45
+              },
+              {
+                "t": 125,
+                "layers": [
+                  {
+                    "p": "hurt_3"
+                  }
+                ]
+              },
+              {
+                "t": 125,
+                "layers": [
+                  {
+                    "p": "hurt_2"
+                  }
+                ]
+              },
+              {
+                "t": 125,
+                "layers": [
+                  {
+                    "p": "hurt_1"
+                  }
+                ]
+              },
+              {
+                "t": 125,
+                "layers": [
+                  {
+                    "p": "hurt_0"
+                  }
+                ]
+              }
+            ],
+            "left": [
+              {
+                "t": 125,
+                "layers": [
+                  {
+                    "p": "hurt_5"
+                  }
+                ],
+                "tilt": 90
+              },
+              {
+                "t": 125,
+                "layers": [
+                  {
+                    "p": "hurt_4"
+                  }
+                ],
+                "tilt": 45
+              },
+              {
+                "t": 125,
+                "layers": [
+                  {
+                    "p": "hurt_3"
+                  }
+                ]
+              },
+              {
+                "t": 125,
+                "layers": [
+                  {
+                    "p": "hurt_2"
+                  }
+                ]
+              },
+              {
+                "t": 125,
+                "layers": [
+                  {
+                    "p": "hurt_1"
+                  }
+                ]
+              },
+              {
+                "t": 125,
+                "layers": [
+                  {
+                    "p": "hurt_0"
+                  }
+                ]
+              }
+            ],
+            "down": [
+              {
+                "t": 125,
+                "layers": [
+                  {
+                    "p": "hurt_5"
+                  }
+                ],
+                "tilt": 90
+              },
+              {
+                "t": 125,
+                "layers": [
+                  {
+                    "p": "hurt_4"
+                  }
+                ],
+                "tilt": 45
+              },
+              {
+                "t": 125,
+                "layers": [
+                  {
+                    "p": "hurt_3"
+                  }
+                ]
+              },
+              {
+                "t": 125,
+                "layers": [
+                  {
+                    "p": "hurt_2"
+                  }
+                ]
+              },
+              {
+                "t": 125,
+                "layers": [
+                  {
+                    "p": "hurt_1"
+                  }
+                ]
+              },
+              {
+                "t": 125,
+                "layers": [
+                  {
+                    "p": "hurt_0"
+                  }
+                ]
+              }
+            ],
+            "right": [
+              {
+                "t": 125,
+                "layers": [
+                  {
+                    "p": "hurt_5"
+                  }
+                ],
+                "tilt": 90
+              },
+              {
+                "t": 125,
+                "layers": [
+                  {
+                    "p": "hurt_4"
+                  }
+                ],
+                "tilt": 45
+              },
+              {
+                "t": 125,
+                "layers": [
+                  {
+                    "p": "hurt_3"
+                  }
+                ]
+              },
+              {
+                "t": 125,
+                "layers": [
+                  {
+                    "p": "hurt_2"
+                  }
+                ]
+              },
+              {
+                "t": 125,
+                "layers": [
+                  {
+                    "p": "hurt_1"
+                  }
+                ]
+              },
+              {
+                "t": 125,
+                "layers": [
+                  {
+                    "p": "hurt_0"
+                  }
+                ]
               }
             ]
           }

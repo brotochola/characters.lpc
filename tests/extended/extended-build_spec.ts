@@ -132,6 +132,7 @@ describe("extended actions", function () {
       "revolver_whip",
       "fall_forward",
       "fall_backward",
+      "get_up",
       "die_shot_gut",
       "die_shot_knockback",
       "die_shot_spin",
@@ -171,9 +172,11 @@ describe("extended actions", function () {
       "blast_fly",
       "blast_land",
     ]);
-    // the falls are compositions of frames already in the sheet: no baked rows, no copies
+    // the falls and getting up are compositions of frames already in the sheet: no baked
+    // rows, no copies
     expect(r.baked.fall_forward).to.equal(undefined);
     expect(r.baked.fall_backward).to.equal(undefined);
+    expect(r.baked.get_up).to.equal(undefined);
     // aiming and the melee strikes have no baked rows either (not even the shotgun's)
     for (const id of [
       "shotgun_aim",
