@@ -8,6 +8,7 @@ type Frame = {
   layers: Layer[];
   events?: string[];
   points?: Record<string, [number, number]>;
+  tilt?: number;
 };
 
 const death = JSON.parse(
@@ -107,6 +108,20 @@ test("gunshot deaths: hit, then down, made of frames the sheet has", () => {
         `${bt} ${d}`,
       );
       for (const f of knocked) assert.equal(f.points, undefined, `${bt} ${d}`);
+    }
+    // facing away from the camera the gut shot and the spin go down as fall_forward does
+    // (lying sideways, turned in the screen plane: LPC has no drawing of a body falling away
+    // from the camera), so none of their frames has a tilt
+    for (const id of ["die_shot_gut", "die_shot_spin"]) {
+      const frames = actions[id].directions.up as Frame[];
+      const fallenFrames = fall.bodyTypes[bt].actions.fall_forward.directions
+        .up as Frame[];
+      assert.deepEqual(
+        frames[frames.length - 1].layers,
+        fallenFrames[fallenFrames.length - 1].layers,
+        `${bt} ${id}`,
+      );
+      for (const f of frames) assert.equal(f.tilt, undefined, `${bt} ${id}`);
     }
     // the spin: a quarter turn round (clockwise seen from above) and back before dropping
     const spun = actions.die_shot_spin.directions.down

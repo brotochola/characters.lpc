@@ -128,15 +128,16 @@ test("classic JSON: a pose gone over carries its tilt, LPC's hurt by its frame n
           })),
         },
       },
-      fall_forward: {
-        label: "Fall forward",
+      // the blast landing facing the camera: hurt 5 lying flat
+      blast_land: {
+        label: "Blast land",
         loop: false,
         source: "extended",
         directions: {
           ...none,
-          up: [
+          down: [
             { t: 80, layers: [{ p: "body" }] },
-            { t: 80, layers: [{ p: "body", sy: 0.83 }], tilt: 55 },
+            { t: 80, layers: [{ p: "body", y: -3 }], tilt: 90 },
           ],
         },
       },
@@ -153,7 +154,7 @@ test("classic JSON: a pose gone over carries its tilt, LPC's hurt by its frame n
     [
       ["hurt_down_4", 45],
       ["hurt_down_5", 90],
-      ["fall_forward_up_1", 55],
+      ["blast_land_down_1", 90],
     ],
   );
 });

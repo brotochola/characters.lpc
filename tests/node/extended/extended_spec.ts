@@ -385,13 +385,20 @@ test("only a pose gone over away from the camera has a tilt", () => {
             tilted++;
             assert.ok(frame.tilt > 0 && frame.tilt <= 90, where);
             // turned in the screen plane, a pose lies sideways (its image height is its
-            // height above the floor): no tilt, but LPC's lying hurt 5 turned half a turn
-            const turn = sharedTurn(frame.layers);
-            assert.ok(
-              turn === null ||
-                (Math.abs(turn) === 180 && frame.layers[0].p === "hurt_5"),
-              where,
-            );
+            // height above the floor): no tilt
+            assert.equal(sharedTurn(frame.layers), null, where);
+            // LPC has no drawing of a body falling away from the camera: the only frames
+            // gone over are LPC's own hurt 4 and 5 and the blast landing facing the
+            // camera (hurt 5 lying flat)
+            const p = frame.layers[0].p;
+            if (file === "blast.json")
+              assert.ok(
+                id === "blast_land" && d === "down" && frame.tilt === 90,
+                where,
+              );
+            else if (p === "hurt_4") assert.equal(frame.tilt, 45, where);
+            else if (p === "hurt_5") assert.equal(frame.tilt, 90, where);
+            else assert.fail(`${where}: tilt ${frame.tilt} on ${p}`);
           });
   }
   assert.ok(tilted > 0);
@@ -1213,19 +1220,9 @@ test("fall definition: existing frames and pieces of them, no new art", () => {
         for (const frame of frames) {
           for (const layer of frame.layers) {
             assert.ok(btDef.pieces[layer.p], layer.p);
-            // moves, rotations and flips; only a frame tipping over away from the
-            // camera is drawn shorter, by how far it has gone over
+            // nothing is stretched: only moves, rotations and flips
             assert.ok([undefined, 1, -1].includes(layer.sx), "sx");
-            const tilt = frame.tilt ?? 0;
-            const away =
-              Math.round(
-                (1 - 0.25 * Math.sin((tilt * Math.PI) / 180) ** 2) * 1000,
-              ) / 1000;
-            assert.ok(
-              [undefined, 1, -1].includes(layer.sy) ||
-                (layer.sy === away && !layer.r),
-              `sy ${layer.p}`,
-            );
+            assert.ok([undefined, 1, -1].includes(layer.sy), `sy ${layer.p}`);
           }
         }
       }
@@ -1246,21 +1243,14 @@ test("fall definition: existing frames and pieces of them, no new art", () => {
       { p: last("left").p, r: last("left").r, sx: last("left").sx },
       { p: "thrust_up_5", r: -90, sx: -1 },
     );
-    // facing away from the camera it tips over away from it, drawn shorter as it goes,
-    // and lies face down as hurt 5 turned half a turn (the head away)
-    const up = forward.directions.up;
+    // facing away from the camera it ends lying as when falling left: turned in the screen
+    // plane (LPC has no drawing of a body falling away from the camera), so no tilt
     assert.deepEqual(
-      up.map((f) => f.tilt ?? 0),
-      [0, 25, 55, 80, 90, 90],
+      forward.directions.up[5].layers,
+      forward.directions.left[5].layers,
     );
-    for (let i = 1; i < 4; i++) {
-      assert.equal(up[i].layers[0].r, undefined);
-      assert.ok(up[i].layers[0].sy! < (up[i - 1].layers[0].sy ?? 1), `${i}`);
-    }
-    assert.deepEqual(
-      { p: up[5].layers[0].p, r: up[5].layers[0].r },
-      { p: "hurt_5", r: 180 },
-    );
+    for (const frame of forward.directions.up)
+      assert.equal(frame.tilt, undefined, "fall_forward up");
     // backward, sides: the drawing it falls with stays on the ground
     for (const dir of ["left", "right"] as const) {
       const frames = backward.directions[dir];

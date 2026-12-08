@@ -39,8 +39,7 @@ hurt 5 does facing the camera (`tilt` 90: lying flat).
          turned half a turn (the head away from the camera) with jump up 4's legs hanging
          from its hips, then flailing. Dropping it turns over towards its left around its
          feet (UP_DROP), hits the ground on the left fall's twist and ends as falling left
-         does (UP_LANDS_AS: fall_forward facing away lies as hurt 5 turned half a turn
-         instead, which does not follow a drop turning sideways).
+         does (UP_LANDS_AS), which is fall_forward's last frame facing away too.
 
 Facing the camera or away from it the flying body is cut into pieces (`<frame>.blast-<part>`):
 the core (back hair, back gear, torso and hips, gear, head) and four limbs (arms and legs),

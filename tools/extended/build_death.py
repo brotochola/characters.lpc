@@ -7,8 +7,7 @@ compositions), moved, turned and mirrored:
 die_shot_gut        clutches the wound (spellcast 2: hands on the belly), doubles over
                     and goes down: on the knees then face down towards the camera
                     (LPC's hurt), or tipping forward onto the face (the falls; facing
-                    away from the camera, doubling over away from it and going on as
-                    fall_forward does, lying face down with the head away).
+                    away from the camera, leaning to its left and ending as falling left).
 die_shot_knockback  hit hard: thrown backwards off the feet and lands on the back
                     (fall_backward), in place: its feet stay at the standing ground point
                     and the game carries the character away from the shot (KNOCK_BACK,
@@ -16,7 +15,7 @@ die_shot_knockback  hit hard: thrown backwards off the feet and lands on the bac
 die_shot_spin       hit in the shoulder: jerked a quarter turn round with the arms flung
                     out (spellcast 4 of the next direction clockwise) and back, half the
                     turning of a full spin, then drops (facing away from the camera,
-                    as fall_forward does facing away).
+                    ending lying as when falling left).
 
 Blown apart is not an action: the game throws the pieces itself (a particle system).
 The standing character (walk frame 0 of each direction) is cut into a dozen pieces
@@ -186,19 +185,17 @@ def shot_deaths(bt, pieces):
         return L(name, y=fall.ground_offset(fall.base(bt, anim, d, f), pivot, deg), r=deg)
 
     def falls_frames(action, d, start):
-        """Frames of a fall from `start` on, their pieces included: (layers, tilt)."""
+        """Frames of a fall from `start` on, their pieces included."""
         out = []
         for fr in factions[action]["directions"][d][start:]:
             for layer in fr["layers"]:
                 use(layer["p"])
-            out.append(([dict(layer) for layer in fr["layers"]], fr.get("tilt", 0)))
+            out.append([dict(layer) for layer in fr["layers"]])
         return out
 
     def timed(steps):
-        """(layers, t) or (layers, t, tilt) per frame; without a tilt, fall.tilt_of's."""
-        frames = [fall.with_tilt({"t": step[1], "layers": step[0] if isinstance(step[0], list)
-                                  else [step[0]]}, step[2] if len(step) > 2 else None)
-                  for step in steps]
+        frames = [fall.with_tilt({"t": t, "layers": layers if isinstance(layers, list) else [layers]})
+                  for layers, t in steps]
         frames[1]["events"] = ["hit"]
         frames[-1]["t"] = T_LAST
         frames[-1]["events"] = ["down"]
@@ -213,21 +210,17 @@ def shot_deaths(bt, pieces):
             gut[d] = timed([(stand, 80), (clutch, 160), (L(clutch["p"], y=1), 120)]
                            + [(L(use(f"hurt_{i}")), 120) for i in (2, 3, 4, 5)])
         elif d == "up":
-            # from behind it doubles over away from the camera (tipped 15°, drawn shorter as
-            # fall_forward's frames tipping away are) and goes down as fall_forward does
-            # facing away: lying face down, the head away from the camera
-            lean = fall.L(clutch["p"], sy=fall.away_scale(15))
-            gut[d] = timed([(stand, 80), (clutch, 160), (lean, 120, 15)]
-                           + [(layers, 110, tilt)
-                              for layers, tilt in falls_frames("fall_forward", d, 2)])
+            # from behind it leans to its left and goes down as fall_forward does facing away:
+            # onto the ground as when falling left
+            gut[d] = timed([(stand, 80), (clutch, 160), (tipped("spellcast", d, 2, -15), 120)]
+                           + [(layers, 110) for layers in falls_frames("fall_forward", d, 2)])
         else:
             sign = 1 if d == "right" else -1
             gut[d] = timed([(stand, 80), (clutch, 160), (tipped("spellcast", d, 2, 15 * sign), 120)]
-                           + [(layers, 110, tilt)
-                              for layers, tilt in falls_frames("fall_forward", d, 2)])
+                           + [(layers, 110) for layers in falls_frames("fall_forward", d, 2)])
         # ---- knockback: the backward fall, in place (the game carries it, KNOCK_BACK)
-        knock[d] = timed([(layers, 80 if i == 0 else 90, tilt)
-                          for i, (layers, tilt) in enumerate(falls_frames("fall_backward", d, 0))])
+        knock[d] = timed([(layers, 80 if i == 0 else 90)
+                          for i, layers in enumerate(falls_frames("fall_backward", d, 0))])
         # ---- spin: jerked a quarter turn round with the arms flung out and back, then down
         cur = CW[d]
         turn = [(L(frame("spellcast", cur, 4), x=1 if cur in ("left", "up") else -1), SPIN_T[0]),
@@ -235,8 +228,8 @@ def shot_deaths(bt, pieces):
         if d == "down":
             down = [(L(use(f"hurt_{i}")), 110) for i in (2, 3, 4, 5)]
         else:
-            # from fall_forward's 55° frame (facing away: tipping away from the camera)
-            down = [(layers, 110, tilt) for layers, tilt in falls_frames("fall_forward", d, 2)]
+            # facing away too, from fall_forward's 55° frame: it ends lying as falling left
+            down = [(layers, 110) for layers in falls_frames("fall_forward", d, 2)]
         spin[d] = timed([(stand, 80)] + turn + down)
     order = lambda frames: {d: frames[d] for d in DIRS}
     return {

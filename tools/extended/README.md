@@ -139,18 +139,16 @@ So far, for the `male` and `female` body types:
   the dark one.
 - **Fall forward / fall backward**, each in the 4 directions the character can
   be facing, ending face down or face up. Made only of drawings the sheet already
-  has, moved, rotated and mirrored; only a pose tipping over away from the camera is
-  drawn shorter:
+  has, moved, rotated and mirrored (never stretched):
   - forward, `down`: LPC's own `hurt`; `right`: tips over around the feet,
     twists while falling (`1h_slash_right_2`) and lands **seen from behind**
     (`shoot_up_2`, `shoot_up_11`, `thrust_up_5` turned 90°), so the face never
     shows; `left`: the same drawings mirrored (`sx: -1`) and turned the other
-    way; `up`: from behind it tips over forward, **away from the camera**, around
-    the feet (`idle_up_0`, then the arms flung out, `spellcast_up_4`, `_5`: `tilt`
-    25°, 55°, 80°), each frame drawn `1 − 0.25 sin²(tilt)` of its height (`sy`; LPC
-    draws a body lying along the screen's vertical 0.75 as tall as standing: `hurt_5`
-    is 35 px, the standing body 47), and lies face down as LPC's `hurt_5` turned half
-    a turn around the feet (the head away from the camera, the back up; `tilt` 90);
+    way; `up`: from behind it leans over to its left (`idle_up_0` turned 25°) and
+    twists down through the left fall's back views (`shoot_up_2`, `shoot_up_11`,
+    `thrust_up_5`, mirrored), ending in the same pose as falling left: facing away
+    it lies sideways too, turned in the screen plane like the side falls (no `tilt`),
+    because LPC has no drawing of a body falling away from the camera;
   - backward, `right`/`left`: tips over backwards with the arms flying up
     (`spellcast_*_4`, `_5`) and stays on the ground like that, face up. Turned
     around the feet the lying body would stick out of the cell, so every frame
@@ -180,15 +178,16 @@ So far, for the `male` and `female` body types:
   - `die_shot_gut`: clutches the wound (`spellcast_*_2`, hands on the belly),
     doubles over and goes down: on the knees then face down towards the camera
     (LPC's `hurt`), or tipping forward onto the face (the end of *fall forward*;
-    facing away from the camera doubling over away from it first, `spellcast_up_2`
-    tipped 15° and drawn shorter, then as *fall forward* goes on);
+    facing away from the camera leaning to its left first, so it ends lying sideways
+    as when falling left, without a `tilt`);
   - `die_shot_knockback`: hit hard, thrown off the feet onto the back: *fall
     backward*, in place (the feet stay at the action's `ground` point). The game
     carries the character away from the shot (see *Shot, thrown back in a game*);
   - `die_shot_spin`: hit in the shoulder, jerked a quarter turn round with the arms
     flung out (`spellcast_*_4` of the next direction clockwise seen from above) and
     back, then drops (LPC's `hurt` facing the camera, *fall forward* otherwise, from
-    its 55° frame).
+    its 55° frame; facing away from the camera it ends lying sideways as when
+    falling left).
 - **Looking to one side** (`walk_look_<t>`, `run_look_<t>`, `idle_look_<t>`,
   no weapon): walking, running or standing in any of the 4 directions while the
   head turns towards `t`, a **screen** direction (`up` is towards the top of the
@@ -459,9 +458,8 @@ So far, for the `male` and `female` body types:
     *fall forward*'s last frame. Away from the camera it turns over towards its left
     around its feet as it drops (15°, then 50°), hits the ground on the left fall's twist
     (`shoot_up_2` mirrored, 80°), bounces on it and ends as falling left does (*fall
-    forward* facing away from the camera lies as `hurt_5` turned half a turn instead,
-    which does not follow a drop turning sideways). The last frame is held 600 ms (event
-    `down`).
+    forward* facing away from the camera ends that way too). The last frame is held 600
+    ms (event `down`).
 
   The frames carry no points: the floor is the action's `ground` and the body's height
   is its height in the cell (`meta.camera`; see the game section), but lying flat as
@@ -699,9 +697,9 @@ single Pixi `ParticleContainer` (one `Particle` per layer).
   fixed 3/4 camera, and inside a cell the distance a pixel is above the action's
   `ground` point is its height above the floor, but in a pose gone over away from the
   camera (`tilt`, below), whose rows are partly floor behind it. Bodies lying sideways
-  (the side falls, and the backward falls facing the camera or away from it) are upright
-  in that sense: their image height is their height above the floor. The game engine
-  picks its own projection.
+  (the side falls, the falls facing away from the camera, and the backward falls facing
+  the camera) are upright in that sense: their image height is their height above the
+  floor. The game engine picks its own projection.
 - `ground` on an action, `{ up: [x, y], left: …, down: …, right: … }`: the cell point
   the character stands on in each direction, the soles of the standing frame. The
   export writes it on every action (`groundPoint()` in
@@ -719,11 +717,11 @@ single Pixi `ParticleContainer` (one `Particle` per layer).
   of `up` is floor depth behind the ground point). Frames with one: LPC's `hurt_4` (45°,
   on all fours) and `hurt_5` (90°, lying face down; `LPC_TILT` in
   [`ground.ts`](../../sources/extended/ground.ts), the buckling and kneeling frames
-  upright), the blast landing facing the camera (90°, `hurt_5` with its legs swung),
-  and *fall forward* facing away from the camera with the deaths that go on as it does
-  (`die_shot_gut` and `die_shot_spin` facing away: 15° to 90°, drawn shorter as they
-  go). A pose falling towards the camera is drawn as LPC's `hurt` is, the body behind
-  its `ground` point (the feet slide back), so it tips away too. A pose turned in the
+  upright) and the blast landing facing the camera (90°, `hurt_5` with its legs swung).
+  LPC has no drawing of a body falling away from the camera, so *fall forward* facing
+  away (and the deaths that go on as it does) has none. A pose falling towards the
+  camera is drawn as LPC's `hurt` is, the body behind its `ground` point (the feet
+  slide back), so it tips away too. A pose turned in the
   screen plane has none: every layer the same `r`, not a whole turn (`sharedTurn` in
   [`ground.ts`](../../sources/extended/ground.ts)), around one pivot (`at + xy +
   pivot`, the same for every layer) at the feet, lift included; it lies sideways, its

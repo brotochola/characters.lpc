@@ -3,8 +3,9 @@
 // one image (every layer the same turn: the generated falls, deaths and blasts lying
 // sideways) keeps that rule: its layers turn around one pivot at the feet, and the reader
 // finds where the turned pose meets the floor there. A pose gone over away from the camera
-// (LPC's hurt drawn lying, the fall forward facing away) has a `tilt`: 0 upright to 90 lying,
-// and its rows above the floor point are partly floor behind it (see `ExtendedFileFrame`).
+// (LPC's hurt drawn lying, the blast landing facing the camera) has a `tilt`: 0 upright to
+// 90 lying, and its rows above the floor point are partly floor behind it (see
+// `ExtendedFileFrame`).
 
 import type { ExtendedLayer } from "./format.ts";
 

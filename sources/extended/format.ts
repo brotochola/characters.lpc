@@ -322,9 +322,8 @@ export type ExtendedFileFrame = {
    * above the floor). The pose is a card hinged on the floor line through the frame's
    * `ground` point and tipped that far back: a pixel `up` px above the ground row is
    * `up × cos(tilt)` px above the floor (none below the row), standing on the floor point
-   * drawn that much lower. LPC's `hurt_4` (45, on all fours) and `hurt_5` (90), the blast
-   * landing facing the camera (90) and the fall forward facing away (25 to 90, drawn
-   * shorter as it goes) have one.
+   * drawn that much lower. LPC's `hurt_4` (45, on all fours) and `hurt_5` (90) and the blast
+   * landing facing the camera (90) have one.
    */
   tilt?: number;
 };

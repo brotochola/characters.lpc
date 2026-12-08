@@ -153,8 +153,8 @@ test("tilt: LPC's hurt frames by name, the definitions' own, conflicts reported"
         directions: {
           ...none,
           down: [
-            // tipping away from the camera, drawn shorter
-            { t: 1, layers: [{ p: "stand", sy: 0.83 }], tilt: 55 },
+            // a definition's own frame gone over (the blast landing: lying flat)
+            { t: 1, layers: [{ p: "stand", y: -3 }], tilt: 90 },
             // LPC's hurt_5 again, its tilt said: the same frame
             { t: 1, layers: [{ p: "hurt_5" }], tilt: 90 },
             // turned in the screen plane (lying sideways): no tilt
@@ -182,8 +182,8 @@ test("tilt: LPC's hurt frames by name, the definitions' own, conflicts reported"
   assert.deepEqual(file.frames.hurt_4, { layers: [{ p: "hurt_4" }], tilt: 45 });
   assert.deepEqual(file.frames.hurt_5, { layers: [{ p: "hurt_5" }], tilt: 90 });
   assert.deepEqual(file.frames.fall_down_0, {
-    layers: [{ p: "stand", sy: 0.83 }],
-    tilt: 55,
+    layers: [{ p: "stand", y: -3 }],
+    tilt: 90,
   });
   assert.equal(file.actions.fall.directions.down[1].f, "hurt_5");
   assert.deepEqual(file.frames.fall_down_2, {
@@ -193,7 +193,7 @@ test("tilt: LPC's hurt frames by name, the definitions' own, conflicts reported"
   assert.deepEqual(conflicts, ["hurt_4: tilt 45, fall_up_0 wants 90"]);
   // readers keep it
   const resolved = resolveExtendedDocument(JSON.parse(JSON.stringify(file)));
-  assert.equal(resolved.actions.fall.directions.down[0].tilt, 55);
+  assert.equal(resolved.actions.fall.directions.down[0].tilt, 90);
   assert.equal(resolved.actions.fall.directions.down[2].tilt, undefined);
   assert.equal(resolved.actions.hurt.directions.down[0].tilt, 90);
 });
