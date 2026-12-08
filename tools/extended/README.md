@@ -495,21 +495,44 @@ For male/female characters:
    the JSON that rebuilds every animation from it, LPC's own and the extended
    ones ([`atlas.ts`](../../sources/extended/atlas.ts)):
    - every frame of the standard sheet is split by layer group (back hair,
-     backpack, body, head...). Where an extended action already cut the legs of
-     that frame (`walk_*`, `run_*`), the body is split into those same legs plus
-     the rest, so `run` and `shotgun_run` share them;
+     backpack, body, head...), and its body into legs (`lower`) and the rest
+     (`upper`): the legs an extended action cut from that frame (`walk_*`,
+     `run_*`, idle...), or else legs one of them cut that the body shows whole, up
+     to 3 px aside (a slash or a cast standing on idle's legs), or else the rows
+     below the standing pose's waist. The legs of a pose are one drawing however
+     many frames stand on them, so `run` and `shotgun_run` share them, and so do
+     the frames that only move the arms;
    - identical parts are stored once: a head that only bobs up and down is one
      drawing used by dozens of frames (they share the `rect`, each has its `at`);
+   - **one head per direction**: LPC draws a direction's head once and moves it
+     with the body, so every frame facing that way draws the same `head`: the
+     pixels of the standing frame's head (`walk_<dir>_0`) that the walk shows
+     unchanged in every frame. What that frame's head adds or shows differently,
+     a scarf's tails or long hair swinging, is its own piece (`<frame>.hang`,
+     drawn over the head), and the pixels LPC erased from the head where an arm
+     passes in front of the face are the arm, drawn again over the head in the
+     `rest` layer. Where an extended action draws a hand or a gun under its head
+     piece and LPC's head had a hole there for it, what shows through is drawn
+     over the head as `<frame>.front`, so the head never has holes;
+   - a piece an extended action cut out of a standard frame (`walk_up_2.look-head`,
+     `walk_left_1.look-body`...) is drawn with the parts of that frame it holds
+     whole, pixel for pixel (its head, what hangs from it, its legs and upper
+     body), plus what is left of it under its own name: the extended actions and
+     LPC's own frames draw the same drawings;
    - when a name is already taken by a different drawing (the shotgun's
      `run_right_3.upper` has its arms erased, LPC's own does not), the second one
      is `run_right_3.upper#2`;
    - anything outside the groups (a weapon) goes to a `rest` layer on top. Every
-     split is checked pixel by pixel against the original frame, and a frame
-     that cannot be rebuilt exactly is stored whole.
+     split is checked pixel by pixel against the original frame (inside the
+     direction's head, the head wins), and a frame that cannot be rebuilt exactly
+     is stored whole;
+   - the seam patches of the extended actions are one small piece per seam
+     (`<frame>.seam`, `.seam2`... for the neck, the waist), not one box around
+     all of a frame's seams, so frames that close the same gap share it.
 
-   For a typical character that is a ~600x600 PNG instead of the 832x3456
+   For a typical character that is a ~650x650 PNG instead of the 832x3456
    standard sheet, with all 15 LPC animations, the extended actions and every
-   standard frame by name.
+   standard frame by name. A frame draws ~6-8 layers.
 
 **Download → View in Pixi** opens the
 [reference reader](#reference-reader-pixi-v8) in a new tab with the current
@@ -579,7 +602,10 @@ Two things keep transparent pixels from showing between pieces:
   body on both sides, at most 2 pixels away, where the two sides are pieces
   that were not together: cut from different frames, or from the same frame but
   moved, turned or mirrored differently. Those pixels get the colour next to
-  them, in a small `<action>_<dir>_<frame>.seam` piece drawn last. Gaps between
+  them, one small piece per seam drawn last (`<action>_<dir>_<frame>.seam`, then
+  `.seam2`... when a frame has more, the neck and the waist): seams at most 2 px
+  apart are one piece, cropped to its pixels, so frames that close the same gap
+  share its drawing in the atlas. Gaps between
   pieces of one frame drawn together (an arm next to its torso) are LPC's own
   art and stay; weapons never count, so a gun is not glued to the body.
 

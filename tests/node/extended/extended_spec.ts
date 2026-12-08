@@ -26,6 +26,7 @@ import {
 import { ANIMATION_OFFSETS } from "../../../sources/state/constants.ts";
 import type { ExportedPiece } from "../../../sources/extended/format.ts";
 import { sharedTurn } from "../../../sources/extended/ground.ts";
+import { seamPieces } from "../../../sources/extended/seams.ts";
 import {
   extendedGroupFor,
   headPartFor,
@@ -1356,12 +1357,12 @@ const RED = [200, 30, 30, 255];
 const BLUE = [30, 30, 200, 255];
 const SKIN = [230, 180, 150, 255];
 
-test("buildAtlas stores a head that only bobs once and rebuilds every frame exactly", () => {
+test("buildAtlas stores a head that only bobs once, legs that stand still once, and rebuilds every frame exactly", () => {
   const input = atlasInput();
   for (let f = 0; f < 9; f++) {
     input.draw("body", "walk", 2, f, (c) => {
       fillRect(c, 24, 30, 40, 60, BLUE);
-      fillRect(c, 20 + (f % 3), 34, 22 + (f % 3), 44, SKIN); // a swinging arm
+      fillRect(c, 20 + (f % 3), 34, 22 + (f % 3), 43, SKIN); // a swinging arm
     });
     input.draw("head", "walk", 2, f, (c) =>
       fillRect(c, 26, 12 + (f % 2), 38, 30 + (f % 2), RED),
@@ -1370,14 +1371,16 @@ test("buildAtlas stores a head that only bobs once and rebuilds every frame exac
   const atlas = buildAtlas(input);
   assert.equal(atlas.stats.frames, 9);
   assert.equal(atlas.stats.whole, 0);
-  assert.equal(atlas.stats.images, 4); // 1 head + 3 bodies
+  assert.equal(atlas.stats.images, 5); // 1 head, 1 legs, 3 trunks (the arm)
   const walk = atlas.actions.walk;
   assert.equal(walk.label, "Walk");
   assert.equal(walk.loop, true);
   assert.equal(walk.directions.down.length, 8);
   assert.equal(walk.directions.down[0].t, STANDARD_FRAME_MS);
+  // the body: its legs (below the waist) and the rest
   assert.deepEqual(walk.directions.down[0].layers, [
-    { p: "walk_down_1.body" },
+    { p: "walk_down_1.lower" },
+    { p: "walk_down_1.upper" },
     { p: "walk_down_1.head" },
   ]);
   assert.deepEqual(
@@ -1391,7 +1394,8 @@ test("buildAtlas stores a head that only bobs once and rebuilds every frame exac
   assert.deepEqual(atlas.order, ["walk"]);
   // the standing frame (not in the walk cycle) is still exported
   assert.deepEqual(atlas.frames.walk_down_0, [
-    "walk_down_0.body",
+    "walk_down_0.lower",
+    "walk_down_0.upper",
     "walk_down_0.head",
   ]);
   for (let f = 1; f <= 8; f++) {
@@ -1492,7 +1496,11 @@ test("buildAtlas keeps stray pixels in a rest layer and stores unbuildable frame
   const atlas = buildAtlas(input);
   const layers = (f: number) =>
     atlas.actions.walk.directions.down[f - 1].layers.map((l) => l.p);
-  assert.deepEqual(layers(1), ["walk_down_1.body", "walk_down_1.rest"]);
+  assert.deepEqual(layers(1), [
+    "walk_down_1.lower",
+    "walk_down_1.upper",
+    "walk_down_1.rest",
+  ]);
   assert.deepEqual(layers(2), ["walk_down_2"]);
   assert.equal(atlas.stats.whole, 1);
   for (const f of [1, 2]) {
@@ -1506,4 +1514,225 @@ test("buildAtlas keeps stray pixels in a rest layer and stores unbuildable frame
       extractCell(input.standard, f * 64, WALK_DOWN_Y).data,
     );
   }
+});
+
+const GREEN = [30, 160, 60, 255];
+
+test("buildAtlas draws one head per direction: what swings and the arm in front are their own pieces", () => {
+  const input = atlasInput();
+  const HOLE = 3; // the frame where LPC erased the face for an arm passing in front
+  for (let f = 0; f < 9; f++) {
+    const bob = f % 2;
+    input.draw("body", "walk", 2, f, (c) => {
+      fillRect(c, 24, 30, 40, 60, BLUE);
+      // the arm, under the head, seen only through the hole
+      if (f === HOLE) fillRect(c, 30, 20 + bob, 34, 24 + bob, SKIN);
+    });
+    input.draw("head", "walk", 2, f, (c) => {
+      fillRect(c, 26, 12 + bob, 38, 30 + bob, RED);
+      // a scarf's tail that swings with the walk
+      fillRect(
+        c,
+        38 + (f % 3),
+        22 + bob,
+        40 + (f % 3),
+        30 + bob + 2 * (f % 3),
+        GREEN,
+      );
+      if (f === HOLE) fillRect(c, 30, 20 + bob, 34, 24 + bob, [0, 0, 0, 0]);
+    });
+  }
+  // an extended action draws the whole head group of a walk frame, turned
+  const look = extractCell(
+    input.groups.head,
+    2 * 64,
+    input.bandY("walk")! + 128,
+  );
+  const bounds = opaqueBounds(look)!;
+  input.regionImage = cropRgba(look, bounds);
+  input.regionPieces = {
+    "walk_down_2.look-head": {
+      rect: [0, 0, bounds[2], bounds[3]],
+      at: [bounds[0], bounds[1]],
+      pivot: [32 - bounds[0], 32 - bounds[1]],
+    },
+  };
+  const turned = { t: 100, layers: [{ p: "walk_down_2.look-head", r: 30 }] };
+  input.extendedActions = [
+    {
+      id: "look",
+      action: {
+        label: "Look",
+        loop: false,
+        directions: {
+          up: [turned],
+          left: [turned],
+          down: [turned],
+          right: [turned],
+        },
+      },
+    },
+  ];
+  const atlas = buildAtlas(input);
+  assert.equal(atlas.stats.whole, 0);
+  // one head for the nine frames, whatever the bob
+  const heads = new Set(
+    standardFrames()
+      .filter((f) => f.name.startsWith("walk_down_"))
+      .map((f) => atlas.pieces[`${f.name}.head`].rect.join(",")),
+  );
+  assert.equal(heads.size, 1);
+  assert.deepEqual(atlas.actions.walk.directions.down[0].layers, [
+    { p: "walk_down_1.lower" },
+    { p: "walk_down_1.upper" },
+    { p: "walk_down_1.head" },
+    { p: "walk_down_1.hang" },
+  ]);
+  // the tail is its own piece: three positions, three drawings
+  const tails = new Set(
+    [1, 2, 3, 4, 5, 6, 7, 8].map((f) =>
+      atlas.pieces[`walk_down_${f}.hang`].rect.join(","),
+    ),
+  );
+  assert.equal(tails.size, 3);
+  // the frame with the arm in front keeps the head whole and draws the arm over it
+  assert.deepEqual(
+    atlas.actions.walk.directions.down[HOLE - 1].layers.map((l) => l.p),
+    [
+      `walk_down_${HOLE}.lower`,
+      `walk_down_${HOLE}.upper`,
+      `walk_down_${HOLE}.head`,
+      `walk_down_${HOLE}.hang`,
+      `walk_down_${HOLE}.rest`,
+    ],
+  );
+  // 1 head, 3 tails, 1 legs, 2 trunks (one with the arm), 1 arm over the face
+  assert.equal(atlas.stats.images, 8);
+  for (let f = 1; f <= 8; f++) {
+    const rebuilt = composeFrame(
+      atlas.image,
+      atlas.pieces,
+      atlas.actions.walk.directions.down[f - 1].layers,
+    );
+    assert.deepEqual(
+      rebuilt.data,
+      extractCell(input.standard, f * 64, WALK_DOWN_Y).data,
+      `walk_down_${f}`,
+    );
+  }
+  // the extended action's head group is the frame's head and tail, turned the same way
+  const layers = atlas.actions.look.directions.down[0].layers;
+  assert.deepEqual(
+    layers.map((l) => l.r),
+    [30, 30],
+  );
+  for (const l of layers) {
+    const p = atlas.pieces[l.p];
+    assert.deepEqual([p.at[0] + p.pivot[0], p.at[1] + p.pivot[1]], [32, 32]);
+  }
+  assert.deepEqual(
+    layers.map((l) => atlas.pieces[l.p].rect.join(",")),
+    ["walk_down_2.head", "walk_down_2.hang"].map((n) =>
+      atlas.pieces[n].rect.join(","),
+    ),
+  );
+  assert.equal(atlas.pieces["walk_down_2.look-head"], undefined);
+});
+
+test("buildAtlas draws a head cut for an extended action as the direction's head, the hand that showed through it in front", () => {
+  const input = atlasInput();
+  const HOLE = 3;
+  for (let f = 0; f < 9; f++) {
+    const bob = f % 2;
+    input.draw("body", "walk", 2, f, (c) => {
+      fillRect(c, 24, 30, 40, 60, BLUE);
+      if (f === HOLE) fillRect(c, 30, 20 + bob, 34, 24 + bob, SKIN);
+    });
+    input.draw("head", "walk", 2, f, (c) => {
+      fillRect(c, 26, 12 + bob, 38, 30 + bob, RED);
+      fillRect(
+        c,
+        38 + (f % 3),
+        22 + bob,
+        40 + (f % 3),
+        30 + bob + 2 * (f % 3),
+        GREEN,
+      );
+      if (f === HOLE) fillRect(c, 30, 20 + bob, 34, 24 + bob, [0, 0, 0, 0]);
+    });
+  }
+  // the action cuts that frame's head group (LPC left a hole where the hand passes)
+  // and the hand alone, drawn under it
+  const group = extractCell(
+    input.groups.head,
+    HOLE * 64,
+    input.bandY("walk")! + 128,
+  );
+  const hb = opaqueBounds(group)!;
+  const region = makeRgba(64, 128);
+  region.data.set(group.data);
+  fillRect(region, 30, 64 + 21, 34, 64 + 25, SKIN);
+  input.regionImage = region;
+  input.regionPieces = {
+    "walk_down_3.hold-head": {
+      rect: hb,
+      at: [hb[0], hb[1]],
+      pivot: [32 - hb[0], 32 - hb[1]],
+    },
+    hand: { rect: [30, 85, 4, 4], at: [30, 21], pivot: [2, 11] },
+  };
+  input.headPieces = new Set(["walk_down_3.hold-head"]);
+  const hold = {
+    t: 100,
+    layers: [{ p: "hand" }, { p: "walk_down_3.hold-head" }],
+  };
+  input.extendedActions = [
+    {
+      id: "hold",
+      action: {
+        label: "Hold",
+        loop: false,
+        directions: { up: [hold], left: [hold], down: [hold], right: [hold] },
+      },
+    },
+  ];
+  const atlas = buildAtlas(input);
+  const layers = atlas.actions.hold.directions.down[0].layers;
+  // the head, what hangs from it (the piece's own name), the hand over the head
+  assert.deepEqual(
+    layers.map((l) => l.p),
+    ["hand", "walk_down_3.head", "walk_down_3.hold-head", "walk_down_3.front"],
+  );
+  assert.deepEqual(
+    atlas.pieces["walk_down_3.head"].rect,
+    atlas.pieces["walk_down_1.head"].rect,
+  );
+  assert.deepEqual(atlas.pieces["walk_down_3.front"].at, [30, 21]);
+  // it looks as it did: the hand, the head group over it
+  const want = makeRgba(64, 64);
+  fillRect(want, 30, 21, 34, 25, SKIN);
+  for (let i = 0; i < want.data.length; i += 4)
+    if (group.data[i + 3]) want.data.set(group.data.subarray(i, i + 4), i);
+  assert.deepEqual(
+    composeFrame(atlas.image, atlas.pieces, layers).data,
+    want.data,
+  );
+});
+
+test("seamPieces splits a frame's patch into one small drawing per seam", () => {
+  const patch = makeRgba(64, 64);
+  fillRect(patch, 30, 20, 34, 21, RED); // at the neck
+  setPx(patch, 35, 22, RED); // two pixels away: the same seam
+  fillRect(patch, 26, 44, 29, 45, BLUE); // at the waist
+  const seams = seamPieces(patch);
+  assert.deepEqual(
+    seams.map((s) => [s.at, s.image.width, s.image.height]),
+    [
+      [[30, 20], 6, 3],
+      [[26, 44], 3, 1],
+    ],
+  );
+  assert.deepEqual([...seams[0].image.data.subarray(17 * 4, 18 * 4)], RED);
+  assert.equal(seams[0].image.data[6 * 4 + 3], 0); // (0, 1): between the two
+  assert.deepEqual(seamPieces(makeRgba(64, 64)), []);
 });

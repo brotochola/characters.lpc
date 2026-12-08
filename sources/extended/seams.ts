@@ -1,7 +1,8 @@
 // Seams between body pieces: where two pieces cut from different frames meet
 // (hair from another frame next to the head, a torso next to legs), a gap of
 // one or two transparent pixels can open. This finds those gaps in a composed
-// frame and returns a patch that closes them with the colour next to the gap.
+// frame and returns a patch that closes them with the colour next to the gap,
+// as one small drawing per seam (`seamPieces`).
 //
 // Only gaps *between pieces that were not together* count: gaps inside one
 // piece, or between pieces cut from the same frame and drawn the same way (an
@@ -144,4 +145,62 @@ export function seamPatch(
     }
   }
   return patch;
+}
+
+/**
+ * A frame's patch as its separate seams (pixels at most `join` apart are one seam),
+ * each cropped to its pixels, top to bottom: the seam at the neck and the one at the
+ * waist are two small drawings that other frames share, not one box around both.
+ */
+export function seamPieces(
+  patch: Rgba,
+  join: number = 2,
+): { image: Rgba; at: Point }[] {
+  const { width: w, height: h, data } = patch;
+  const seam = new Int32Array(w * h).fill(-1);
+  const out: { image: Rgba; at: Point }[] = [];
+  for (let start = 0; start < w * h; start++) {
+    if (data[start * 4 + 3] === 0 || seam[start] >= 0) continue;
+    const pixels: number[] = [];
+    const stack = [start];
+    seam[start] = out.length;
+    while (stack.length) {
+      const i = stack.pop()!;
+      pixels.push(i);
+      const x = i % w;
+      const y = (i / w) | 0;
+      for (
+        let ny = Math.max(0, y - join);
+        ny <= Math.min(h - 1, y + join);
+        ny++
+      )
+        for (
+          let nx = Math.max(0, x - join);
+          nx <= Math.min(w - 1, x + join);
+          nx++
+        ) {
+          const j = ny * w + nx;
+          if (data[j * 4 + 3] === 0 || seam[j] >= 0) continue;
+          seam[j] = out.length;
+          stack.push(j);
+        }
+    }
+    let x0 = w;
+    let y0 = h;
+    let x1 = -1;
+    let y1 = -1;
+    for (const i of pixels) {
+      x0 = Math.min(x0, i % w);
+      x1 = Math.max(x1, i % w);
+      y0 = Math.min(y0, (i / w) | 0);
+      y1 = Math.max(y1, (i / w) | 0);
+    }
+    const image = makeRgba(x1 - x0 + 1, y1 - y0 + 1);
+    for (const i of pixels) {
+      const o = (((i / w) | 0) - y0) * image.width + (i % w) - x0;
+      image.data.set(data.subarray(i * 4, i * 4 + 4), o * 4);
+    }
+    out.push({ image, at: [x0, y0] });
+  }
+  return out;
 }

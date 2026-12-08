@@ -14,6 +14,7 @@ import { ANIMATION_OFFSETS } from "../state/constants.ts";
 import {
   buildAtlas,
   STANDARD_SHEET_HEIGHT,
+  STANDING_CHIN,
   type AtlasInput,
   type AtlasResult,
 } from "./atlas.ts";
@@ -36,7 +37,7 @@ import {
   type ExtendedGroup,
   type HeadPart,
 } from "./groups.ts";
-import { layerMap, seamPatch, type BodyPiece } from "./seams.ts";
+import { layerMap, seamPatch, seamPieces, type BodyPiece } from "./seams.ts";
 import type { PieceMaps } from "./piece-maps.ts";
 import type { RotateFn } from "./prerotate.ts";
 import type { RotationMethod } from "./rotate.ts";
@@ -460,7 +461,8 @@ function packPieces(
 /**
  * Compose every frame and close the gaps that open where body pieces of
  * different frames meet (see `seams.ts`): each frame that needs it gets a small
- * patch piece, drawn last. Returns whether any patch was added.
+ * piece per seam, drawn last (the frames that close the same seam the same way
+ * share its drawing in the atlas). Returns whether any patch was added.
  */
 function closeSeams(
   built: Map<string, BuiltPiece>,
@@ -494,18 +496,19 @@ function closeSeams(
         ctx.clearRect(0, 0, CELL, CELL);
         drawExtendedFrame(ctx, frame, sources, 0, 0);
         const patch = seamPatch(canvasToRgba(probe), map);
-        const bounds = patch && opaqueBounds(patch);
-        if (!patch || !bounds) return;
-        const name = `${id}_${dir}_${i}.seam`;
-        built.set(name, {
-          rgba: cropRgba(patch, bounds),
-          image: null,
-          src: [0, 0, bounds[2], bounds[3]],
-          at: [bounds[0], bounds[1]],
-          pivot: [CELL / 2 - bounds[0], CELL / 2 - bounds[1]],
+        if (!patch) return;
+        seamPieces(patch).forEach(({ image, at }, k) => {
+          const name = `${id}_${dir}_${i}.seam${k ? k + 1 : ""}`;
+          built.set(name, {
+            rgba: image,
+            image: null,
+            src: [0, 0, image.width, image.height],
+            at,
+            pivot: [CELL / 2 - at[0], CELL / 2 - at[1]],
+          });
+          frame.layers.push({ p: name });
+          added = true;
         });
-        frame.layers.push({ p: name });
-        added = true;
       });
     }
   }
@@ -556,6 +559,8 @@ export async function buildExtendedRegion(
     return cell;
   };
   const sheetPieces: Record<string, ExportedPiece> = {};
+  /** Pieces cut as heads: the export draws them as the direction's one head. */
+  const headPieces = new Set<string>();
   const bakeIds: string[] = [];
   /** Actions whose pieces fly apart on purpose: their gaps are not seams. */
   const apart = new Set<string>();
@@ -589,6 +594,7 @@ export async function buildExtendedRegion(
         };
         continue;
       }
+      if (recipe.kind === "head") headPieces.add(name);
       const recipeKey = JSON.stringify(recipe);
       if (cutFrom.get(name) === recipeKey) continue;
       cutFrom.set(name, recipeKey);
@@ -725,7 +731,8 @@ export async function buildExtendedRegion(
           sheets,
           groups,
           region,
-          { order, actions, pieces, sheetPieces },
+          { bodyType, order, actions, pieces, sheetPieces, parts },
+          headPieces,
           baker && { tag: rotation, fn: baker },
         )
       : null;
@@ -771,7 +778,11 @@ function exportAtlas(
   sheets: Record<ExtendedGroup, Rgba>,
   groups: GroupSheets,
   region: HTMLCanvasElement,
-  built: Pick<ExtendedRegion, "order" | "actions" | "pieces" | "sheetPieces">,
+  built: Pick<
+    ExtendedRegion,
+    "bodyType" | "order" | "actions" | "pieces" | "sheetPieces" | "parts"
+  >,
+  headPieces: ReadonlySet<string>,
   rotate?: { tag: string; fn: RotateFn },
 ): ExtendedAtlas {
   const input: AtlasInput = {
@@ -790,6 +801,16 @@ function exportAtlas(
       id,
       action: built.actions[id],
     })),
+    // the loose fragments name their pieces: those stay whole
+    keepWhole: new Set(
+      Object.values(built.parts).flatMap((byDir) =>
+        Object.values(byDir).flatMap((fragments) =>
+          Object.values(fragments).flat(),
+        ),
+      ),
+    ),
+    headPieces,
+    chin: STANDING_CHIN[built.bodyType],
     rotate,
   };
   const { image, ...result } = buildAtlas(input);

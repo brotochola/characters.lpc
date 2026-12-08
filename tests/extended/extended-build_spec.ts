@@ -26,6 +26,7 @@ import {
 } from "../../sources/extended/pixels.ts";
 import { layerMap, seamPatch } from "../../sources/extended/seams.ts";
 import type { PieceSource } from "../../sources/extended/draw.ts";
+import { EXTENDED_FORMAT_VERSION } from "../../sources/extended/format.ts";
 
 /**
  * Draw the real base body/head sheets like the renderer does: into the group
@@ -211,7 +212,7 @@ describe("extended actions", function () {
     );
   });
 
-  it("exports every drawing once and rebuilds every standard frame exactly", async () => {
+  it("exports every drawing once and rebuilds every standard frame, one head per direction", async () => {
     const sheets = createGroupSheets("male", 832);
     const standard = await drawBase(sheets);
     const r = (await buildExtendedRegion("male", sheets, 832, standard))!;
@@ -227,13 +228,13 @@ describe("extended actions", function () {
       atlas.canvas.width * atlas.canvas.height < (832 * 54 * 64) / 2,
     ).to.equal(true);
 
-    // a head that only bobs is stored once per direction
+    // one head per direction
     const walkHeads = new Set(
       Object.entries(atlas.pieces)
         .filter(([name]) => /^walk_\w+_\d\.head$/.test(name))
         .map(([, p]) => p.rect.join(",")),
     );
-    expect(walkHeads.size <= 8).to.equal(true);
+    expect(walkHeads.size).to.equal(4);
     // run uses the legs the shotgun run is built from
     expect(
       atlas.actions.run.directions.down[0].layers.map((l) => l.p),
@@ -253,7 +254,8 @@ describe("extended actions", function () {
       true,
     );
 
-    // every standard frame, drawn from the atlas, equals the standard sheet
+    // every standard frame, drawn from the atlas, equals the standard sheet but where
+    // the direction's head replaces LPC's drawing of it (the walk: nowhere)
     const sources: Record<string, PieceSource> = {};
     for (const [name, p] of Object.entries(atlas.pieces)) {
       sources[name] = { image: atlas.canvas, ...p };
@@ -264,19 +266,43 @@ describe("extended actions", function () {
     const sheet = standard
       .getContext("2d")!
       .getImageData(0, 0, standard.width, standard.height);
+    const pixels = atlas.canvas
+      .getContext("2d")!
+      .getImageData(0, 0, atlas.canvas.width, atlas.canvas.height);
+    /** Whether the frame's head piece draws the cell pixel (x, y). */
+    const underHead = (names: string[], x: number, y: number): boolean =>
+      names.some((name) => {
+        if (!name.endsWith(".head")) return false;
+        const { rect, at } = atlas.pieces[name];
+        const u = x - at[0];
+        const v = y - at[1];
+        if (u < 0 || v < 0 || u >= rect[2] || v >= rect[3]) return false;
+        return (
+          pixels.data[((rect[1] + v) * pixels.width + rect[0] + u) * 4 + 3] > 0
+        );
+      });
     let checked = 0;
     for (const frame of standardFrames()) {
-      const layers = (atlas.frames[frame.name] ?? []).map((p) => ({ p }));
+      const names = atlas.frames[frame.name] ?? [];
       ctx.clearRect(0, 0, 64, 64);
-      drawExtendedFrame(ctx, { t: 1, layers }, sources, 0, 0);
+      drawExtendedFrame(
+        ctx,
+        { t: 1, layers: names.map((p) => ({ p })) },
+        sources,
+        0,
+        0,
+      );
       const got = ctx.getImageData(0, 0, 64, 64).data;
       let diff = 0;
       for (let y = 0; y < 64; y++) {
         for (let x = 0; x < 64; x++) {
           const g = (y * 64 + x) * 4;
           const s = ((frame.y + y) * sheet.width + frame.x + x) * 4;
+          let same = true;
           for (let c = 0; c < 4; c++)
-            if (got[g + c] !== sheet.data[s + c]) diff++;
+            if (got[g + c] !== sheet.data[s + c]) same = false;
+          if (!same && (frame.band === "walk" || !underHead(names, x, y)))
+            diff++;
         }
       }
       expect(`${frame.name}: ${diff}`).to.equal(`${frame.name}: 0`);
@@ -297,7 +323,7 @@ describe("extended actions", function () {
     expect(extendedCredits("female")).to.deep.equal([]);
     const doc = buildExtendedDocument(getExtendedRender()!, "x.png")!;
     expect(doc.format).to.equal("lpc-extended");
-    expect(doc.version).to.equal(2);
+    expect(doc.version).to.equal(EXTENDED_FORMAT_VERSION);
     expect(doc.meta.image).to.equal("x.png");
     expect(doc.meta.size).to.deep.equal({
       w: atlas.canvas.width,
@@ -332,7 +358,7 @@ describe("extended actions", function () {
             frames.flatMap((f) => f.layers),
           ),
         )
-        .filter((l) => l.r && l.r % 90 !== 0);
+        .filter((l) => l.r && l.r % 45 !== 0);
     const nearest = await buildExtendedRegion(
       "male",
       sheets,
@@ -353,14 +379,14 @@ describe("extended actions", function () {
       "rotsprite",
     );
     expect(baked!.rotation).to.equal("rotsprite");
-    // no layer is turned by other than a quarter turn any more
+    // no layer is turned by other than a multiple of 45° any more
     expect(turnedLayers(baked)).to.deep.equal([]);
     const tipped = baked!.atlas!.actions.fall_forward.directions.right[2];
     expect(tipped.layers.length).to.equal(fall.layers.length);
     expect(tipped.layers.every((l) => l.p.endsWith("@rotsprite55"))).to.equal(
       true,
     );
-    // quarter turns are left to the reader, exact as they are
+    // multiples of 45° are left to the reader, as they are
     const lying = baked!.atlas!.actions.fall_forward.directions.right[4];
     expect(lying.layers.every((l) => l.r === 90)).to.equal(true);
     // the turned guns of the baked rows are pre-turned too
@@ -404,12 +430,14 @@ describe("extended actions", function () {
       framePieces: {},
       extendedActions: [],
     });
+    // the body as its legs and the rest of it
     expect(atlas.frames.walk_down_1).to.deep.equal([
-      "walk_down_1.body",
+      "walk_down_1.lower",
+      "walk_down_1.upper",
       "walk_down_1.rest",
     ]);
     expect(atlas.frames.walk_down_2).to.deep.equal(["walk_down_2"]);
-    expect(atlas.stats).to.deep.equal({ frames: 2, whole: 1, images: 3 });
+    expect(atlas.stats).to.deep.equal({ frames: 2, whole: 1, images: 4 });
     expect(atlas.pieces["walk_down_1.rest"].at).to.deep.equal([10, 10]);
   });
 

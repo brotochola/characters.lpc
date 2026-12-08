@@ -148,7 +148,8 @@ meet ([`sources/extended/seams.ts`](sources/extended/seams.ts)), bakes the
 extended action rows (for actions that are baked) and appends only those rows
 below the sheet. It also builds the extended export
 ([`sources/extended/atlas.ts`](sources/extended/atlas.ts)): every standard frame
-split by group, each drawing stored once in a separate atlas canvas, and every
+split by group (the body into legs and the rest, the head as the direction's one
+head piece), each drawing stored once in a separate atlas canvas, and every
 action (LPC's own and the extended ones) as layers over it. The result is kept in
 [`sources/extended/state.ts`](sources/extended/state.ts); the preview draws
 extended actions from that atlas, and the exporters and "View in Pixi" ship it.
