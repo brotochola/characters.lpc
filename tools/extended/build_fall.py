@@ -9,6 +9,11 @@ frames (`frame` pieces) and, for one fall, a body and a head from different
 frames. Frames are moved, rotated and mirrored, never stretched, and nothing is
 baked: the falls only exist as compositions in the JSON.
 
+Every fall starts standing on the anchor and ends with the lying body in the middle of the
+cell, over the anchor (ANCHOR_X), resting on the ground line (GROUND): turning around the
+feet it would lie beside them, so each frame moves along x by how far it has turned. The
+action after it (get_up) starts where it ends. Moving the character is the game's job.
+
 fall_forward
   down   LPC's own hurt: the character collapses towards the camera.
   right  stands, tips over forward around the feet, twists while falling
@@ -19,12 +24,12 @@ fall_forward
          down onto the ground through the same back views as falling left (shoot up 2,
          11, thrust up 5, mirrored), ending in that fall's pose: lying sideways, turned
          in the screen plane (LPC has no drawing of a body falling away from the
-         camera), so, like the side falls, it carries no `tilt`.
+         camera, so it borrows the left fall's: the owner's call), so, like the side
+         falls, it carries no `tilt`.
 
 fall_backward
   right  tips over backwards around the feet with the arms flying up (spellcast
-  left   right 4, 5) and stays like that on the ground, face up, moved along as it
-         turns so the lying body is in the middle of the cell (every frame inside it).
+  left   right 4, 5) and stays like that on the ground, face up.
   down   facing the camera: jolted (hurt 1), the arms flung out (spellcast down 4)
          leaning to its right (screen left) 30 degrees, then falling right's last
          frames: it lies sideways on its back, the head to the left.
@@ -33,6 +38,11 @@ fall_backward
          lies sideways on its back, the head to the right. LPC has no drawing of a
          body lying face up along the screen's vertical (the front view drawn
          shorter reads as a short body standing), so these two lie sideways.
+
+get_up
+  LPC's hurt played backwards from kneeling (hurt 4) to standing, the same in every
+  direction: lying face down (hurt 5) is left out, so after any fall it starts already
+  getting up. LPC has few angles: after a side fall the game plays this one too.
 
 `tilt` on a frame: how far the pose has gone over away from the camera, 0 upright to 90
 lying (its rows above the floor point are then floor behind it). Only LPC's hurt frames
@@ -125,6 +135,9 @@ def ground_offset(mask, pivot, deg):
 
 # the ground line: where the feet of a standing frame end
 GROUND = 62
+# the anchor's x (the middle of the 64 px cell): every action starts and ends over it, so
+# actions follow each other without a jump (a fall's lying body lies in the middle of the cell)
+ANCHOR_X = 32
 # falling forward facing away from the camera: after leaning left (idle up 0 turned 25°),
 # these back views, mirrored as when falling left, (anim, frame, degrees, bounce)
 UP_LANDING = [("shoot", 2, -55, 0), ("shoot", 2, -80, 0), ("shoot", 11, -90, -1),
@@ -221,19 +234,33 @@ def build(bt):
             m = base(bt, anim, d, f)
             if mirrored:
                 m = mirror(m, pivot)
-            # a frame in the air (jump) comes down to the ground line
-            landed = max(0, GROUND - pivot[1])
+            # feet off the ground line come to it: a frame in the air (jump), and the frames
+            # whose feet LPC draws lower (shoot up and thrust up end at row 64)
+            landed = GROUND - pivot[1]
             seq.append(L(name, y=ground_offset(m, pivot, deg) + landed + bounce, r=deg,
                          sx=-1 if mirrored else 1))
         return seq
 
-    def centred(steps, d, shift):
+    def turned_extent(anim, d, f, deg, mirrored=False):
+        """x_extent() of a whole frame (mirrored when asked) turned `deg` around its pivot."""
+        pivot = pieces[frame(anim, d, f)]["pivot"]
+        m = base(bt, anim, d, f)
+        return x_extent(mirror(m, pivot) if mirrored else m, pivot, deg)
+
+    def lying_shift(anim, d, f, deg, mirrored=False):
+        """How far along x a frame turned `deg` around its feet moves so that it lies in the
+        middle of the cell, over the anchor (ANCHOR_X): the shift centred() slides a fall by."""
+        lo, hi = turned_extent(anim, d, f, deg, mirrored)
+        return round(ANCHOR_X - (lo + hi) / 2)
+
+    def centred(steps, d, shift, mirrored=False):
         """tipping(), each frame moved `shift` px along x by how far it has turned (|deg| / 90),
-        and never past the cell's edges: turning around the feet, the lying body would stick
-        out of the cell; moved, it lies in the middle of it."""
+        and never past the cell's edges: turning around the feet, the lying body would end
+        beside the anchor and stick out of the cell; moved, it lies in the middle of it, so
+        the action after the fall (get_up) starts where the fall ends."""
         out = []
-        for layer, (anim, f, deg, _) in zip(tipping(steps, d), steps):
-            lo, hi = x_extent(base(bt, anim, d, f), pieces[layer["p"]]["pivot"], deg)
+        for layer, (anim, f, deg, _) in zip(tipping(steps, d, mirrored), steps):
+            lo, hi = turned_extent(anim, d, f, deg, mirrored)
             dx = max(math.ceil(-lo), min(math.floor(64 - hi), round(shift * abs(deg) / 90)))
             if dx: layer["x"] = dx
             out.append(layer)
@@ -254,19 +281,26 @@ def build(bt):
     hurt5 = frame("hurt", "down", 5, (32, 62))
     assert pieces[hurt5]["pivot"] == [32, 62]
     forward["down"] = timed([L(frame("hurt", "down", i, (32, 32))) for i in range(6)])
-    # right: lands seen from behind; left: the same drawings mirrored
+    # right: lands seen from behind; left: the same drawings mirrored. Moved so that lying it
+    # is in the middle of the cell, as the backward falls
     landing = [("1h_slash", "right", 2, 55, 0), ("shoot", "up", 2, 80, 0),
                ("shoot", "up", 11, 90, -1), ("thrust", "up", 5, 90, 0)]
+    lying = {}
     for d, sign in (("right", 1), ("left", -1)):
-        seq = tipping([("idle", 0, 0, 0), ("idle", 0, 25 * sign, 0)], d)
+        mirrored = sign < 0
+        anim, src, f, deg, _ = landing[-1]
+        lying[d] = lying_shift(anim, src, f, deg * sign, mirrored)
+        seq = centred([("idle", 0, 0, 0), ("idle", 0, 25 * sign, 0)], d, lying[d])
         for anim, src, f, deg, bounce in landing:
-            seq += tipping([(anim, f, deg * sign, bounce)], src, mirrored=sign < 0)
+            seq += centred([(anim, f, deg * sign, bounce)], src, lying[d], mirrored)
         forward[d] = timed(seq)
     # up: seen from behind it leans over to its left and twists down onto the ground, ending
-    # in the same pose as falling left (the back views of that fall, mirrored)
-    seq = tipping([("idle", 0, 0, 0), ("idle", 0, -25, 0)], "up")
+    # in the same pose as falling left (the back views of that fall, mirrored): LPC has no
+    # drawing of a body falling away from the camera, so it borrows the left fall's (the owner,
+    # 2026-12-08: keep it so)
+    seq = centred([("idle", 0, 0, 0), ("idle", 0, -25, 0)], "up", lying["left"])
     for anim, f, deg, bounce in UP_LANDING:
-        seq += tipping([(anim, f, deg, bounce)], "up", mirrored=True)
+        seq += centred([(anim, f, deg, bounce)], "up", lying["left"], mirrored=True)
     forward["up"] = timed(seq)
     assert forward["up"][-1]["layers"] == forward["left"][-1]["layers"]
 
@@ -278,9 +312,7 @@ def build(bt):
     shifts = {}
     for d, sign in (("right", -1), ("left", 1)):
         a, f, deg, _ = falling[-1]
-        name = frame(a, d, f)
-        lo, hi = x_extent(base(bt, a, d, f), pieces[name]["pivot"], deg * sign)
-        shifts[d] = round(32 - (lo + hi) / 2)
+        shifts[d] = lying_shift(a, d, f, deg * sign)
         backward[d] = timed(centred([(a, f, deg * sign, b) for a, f, deg, b in falling], d,
                                     shifts[d]))
 

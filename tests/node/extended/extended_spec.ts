@@ -1253,6 +1253,14 @@ test("fall definition: existing frames and pieces of them, no new art", () => {
     );
     for (const frame of forward.directions.up)
       assert.equal(frame.tilt, undefined, "fall_forward up");
+    // forward, sides: moved along as it turns, so that lying (the head the way it faced) the
+    // body is in the middle of the cell, over the anchor, where get_up starts: turning around
+    // the feet it would lie beside them
+    for (const dir of ["left", "right"] as const) {
+      const xs = forward.directions[dir].map((f) => f.layers[0].x ?? 0);
+      assert.equal(xs[0], 0, dir);
+      assert.ok(dir === "left" ? xs[5] > 15 : xs[5] < -15, dir);
+    }
     // backward, sides: the drawing it falls with stays on the ground
     for (const dir of ["left", "right"] as const) {
       const frames = backward.directions[dir];
@@ -1284,11 +1292,14 @@ test("fall definition: existing frames and pieces of them, no new art", () => {
     for (const dir of EXTENDED_DIRECTIONS)
       assert.deepEqual(
         getUp.directions[dir],
-        [...forward.directions.down].slice(0, -1).reverse().map((f) => ({
-          t: 125,
-          layers: f.layers,
-          ...(f.tilt ? { tilt: f.tilt } : {}),
-        })),
+        [...forward.directions.down]
+          .slice(0, -1)
+          .reverse()
+          .map((f) => ({
+            t: 125,
+            layers: f.layers,
+            ...(f.tilt ? { tilt: f.tilt } : {}),
+          })),
         dir,
       );
   }

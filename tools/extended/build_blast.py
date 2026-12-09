@@ -522,9 +522,10 @@ def front_actions(a, d, body, final, frame, rest_shadow):
     # where the shadow is under the flying body: the middle of hurt 5 lying there
     flat = centroid(fall.base(bt, "hurt", "down", 5), L("hurt_5", 0, y, base), piv)
 
-    def pose(h, wob=0, swing=None, hair=1.0, skip=(), turn=0):
-        """The flying body `h` px up; `turn` degrees more turned around its feet."""
-        at = (rest[0], rest[1] - h)
+    def pose(h, wob=0, swing=None, hair=1.0, skip=(), turn=0, dx=0):
+        """The flying body `h` px up and `dx` px along; `turn` degrees more turned around its
+        feet."""
+        at = (rest[0] + dx, rest[1] - h)
         if turn:
             fx, fy = body.point(at, base, FEET)
             vx, vy = rot(turn, (at[0] - fx, at[1] - fy))
@@ -592,10 +593,13 @@ def front_actions(a, d, body, final, frame, rest_shadow):
         return launch, fly, land
     # away from the camera: dropping it turns over towards its left around its feet, then hits
     # the ground on the left fall's twist onto the back (its 80° frame), bounces on it and ends
-    # as falling left does (its last two frames)
+    # as falling left does (its last two frames). Turning, it moves along x as that fall does
+    # (its lying shift, by how far it has turned), so it lands in the middle of the cell
+    lying = final["layers"][0].get("x", 0)
     swing = {"arml": ARM_BASE["front"], "armr": ARM_BASE["front"], "legl": 0, "legr": 0}
     for t, h, turn in UP_DROP:
-        land.append(at(t, pose(h, 0, swing, turn=-turn), lying=turn / 90, lift=h))
+        land.append(at(t, pose(h, 0, swing, turn=-turn, dx=round(lying * turn / 90)),
+                       lying=turn / 90, lift=h))
     twist = a.fall_last(UP_LANDS_AS, 2)
     tt = twist.get("tilt", 0)
     land.append(frame(80, [dict(l, y=l.get("y", 0) + 1) for l in twist["layers"]], events=["land"],

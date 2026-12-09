@@ -9,8 +9,8 @@ die_shot_gut        clutches the wound (spellcast 2: hands on the belly), double
                     (LPC's hurt), or tipping forward onto the face (the falls; facing
                     away from the camera, leaning to its left and ending as falling left).
 die_shot_knockback  hit hard: thrown backwards off the feet and lands on the back
-                    (fall_backward), in place: its feet stay at the standing ground point
-                    and the game carries the character away from the shot (KNOCK_BACK,
+                    (fall_backward), in place: it ends lying over the anchor, as the falls
+                    do, and the game carries the character away from the shot (KNOCK_BACK,
                     KNOCK_LIFT: how far, frame by frame), as it moves the blast.
 die_shot_spin       hit in the shoulder: jerked a quarter turn round with the arms flung
                     out (spellcast 4 of the next direction clockwise) and back, half the
@@ -179,10 +179,14 @@ def shot_deaths(bt, pieces):
         return name
 
     def tipped(anim, d, f, deg):
-        """A whole frame turned around its feet, resting on the floor."""
+        """A whole frame turned around its feet, resting on the floor, moved along x as the
+        falls move (fall_forward's lying shift, by how far it has turned: |deg| / 90), so it
+        goes on smoothly into fall_forward's frames."""
         name = frame(anim, d, f)
         pivot = tuple(pieces[name]["pivot"])
-        return L(name, y=fall.ground_offset(fall.base(bt, anim, d, f), pivot, deg), r=deg)
+        lying = factions["fall_forward"]["directions"][d][-1]["layers"][0].get("x", 0)
+        return L(name, x=round(lying * abs(deg) / 90),
+                 y=fall.ground_offset(fall.base(bt, anim, d, f), pivot, deg), r=deg)
 
     def falls_frames(action, d, start):
         """Frames of a fall from `start` on, their pieces included."""

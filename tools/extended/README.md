@@ -139,22 +139,27 @@ So far, for the `male` and `female` body types:
   the dark one.
 - **Fall forward / fall backward**, each in the 4 directions the character can
   be facing, ending face down or face up. Made only of drawings the sheet already
-  has, moved, rotated and mirrored (never stretched):
+  has, moved, rotated and mirrored (never stretched). Every fall starts standing
+  on the anchor and ends with the lying body **in the middle of the cell, over the
+  anchor** (the `ground` point), resting on the ground line (row 62), so whatever
+  plays next (`get_up`) starts where the fall ends; moving the character is the
+  game's job. Turned around the feet the lying body would end beside them and stick
+  out of the cell, so every turned frame moves along x by how far it has turned
+  (up to 28 px), never past the cell's edges (the base body; long back hair can hang
+  a few pixels below it):
   - forward, `down`: LPC's own `hurt`; `right`: tips over around the feet,
     twists while falling (`1h_slash_right_2`) and lands **seen from behind**
-    (`shoot_up_2`, `shoot_up_11`, `thrust_up_5` turned 90°), so the face never
-    shows; `left`: the same drawings mirrored (`sx: -1`) and turned the other
-    way; `up`: from behind it leans over to its left (`idle_up_0` turned 25°) and
-    twists down through the left fall's back views (`shoot_up_2`, `shoot_up_11`,
-    `thrust_up_5`, mirrored), ending in the same pose as falling left: facing away
-    it lies sideways too, turned in the screen plane like the side falls (no `tilt`),
-    because LPC has no drawing of a body falling away from the camera;
+    (`shoot_up_2`, `shoot_up_11`, `thrust_up_5` turned 90°, two rows higher than
+    LPC draws their feet), so the face never shows; `left`: the same drawings
+    mirrored (`sx: -1`) and turned the other way; `up`: from behind it leans over
+    to its left (`idle_up_0` turned 25°) and twists down through the left fall's
+    back views (`shoot_up_2`, `shoot_up_11`, `thrust_up_5`, mirrored), ending in
+    the same pose as falling left: facing away it lies sideways too, turned in the
+    screen plane like the side falls (no `tilt`), because LPC has no drawing of a
+    body falling away from the camera. The owner chose (2026-12-08) to keep
+    borrowing the left fall's drawings here;
   - backward, `right`/`left`: tips over backwards with the arms flying up
-    (`spellcast_*_4`, `_5`) and stays on the ground like that, face up. Turned
-    around the feet the lying body would stick out of the cell, so every frame
-    moves along x as it turns (up to 26 px, by how far it has turned) until the
-    lying body is in the middle of the cell, never past its edges (the base
-    body; long back hair can hang a few pixels below it). `down`
+    (`spellcast_*_4`, `_5`) and stays on the ground like that, face up. `down`
     and `up` end lying sideways on the back too, as the side falls do: LPC has
     no drawing of a body lying face up along the screen's vertical (the front view
     drawn shorter reads as a short body standing). They fall over their right shoulder:
@@ -167,10 +172,11 @@ So far, for the `male` and `female` body types:
   No new art and no baked rows: they only exist in the JSON.
 - **Get up** (`get_up`), getting up from the floor: for now LPC's `hurt` played
   backwards, from kneeling (`hurt_4`, `tilt` 45) to standing (`hurt_0`), 125 ms a
-  frame; lying face down (`hurt_5`) is left out, since the fall or the landing
-  before it already ends there. The same in the 4 directions (LPC draws
+  frame; lying face down (`hurt_5`) is left out, so after any fall it starts
+  already getting up. The same in the 4 directions (LPC draws
   `hurt` facing the camera only, and its own `hurt` is exported in every direction
-  too). Its frames are the hurt frames already in the atlas: no new drawings, no
+  too): LPC has few angles, so after a fall from the side the game plays this one
+  too; every fall ends over the anchor, where it starts. Its frames are the hurt frames already in the atlas: no new drawings, no
   baked rows.
 - **Blown apart** is not an action: the game throws the pieces itself (a
   particle system). The export carries them in `parts.blown` (see *The exported
@@ -188,7 +194,7 @@ So far, for the `male` and `female` body types:
     facing away from the camera leaning to its left first, so it ends lying sideways
     as when falling left, without a `tilt`);
   - `die_shot_knockback`: hit hard, thrown off the feet onto the back: *fall
-    backward*, in place (the feet stay at the action's `ground` point). The game
+    backward*, in place (it ends lying over the action's `ground` point). The game
     carries the character away from the shot (see *Shot, thrown back in a game*);
   - `die_shot_spin`: hit in the shoulder, jerked a quarter turn round with the arms
     flung out (`spellcast_*_4` of the next direction clockwise seen from above) and
@@ -739,7 +745,9 @@ single Pixi `ParticleContainer` (one `Particle` per layer).
   [`format.ts`](../../sources/extended/format.ts): `[32, 62]` facing the camera or away,
   `[34, 62]` facing left and `[30, 62]` facing right, `[35, 62]` / `[29, 62]` for the
   female body: measured on the base body); it stays where the feet stood while the body
-  is in the air or lying. Game movement (a knock-back, a flight) is done in code.
+  is in the air or lying. Game movement (a knock-back, a flight) is done in code. Every
+  action starts and ends over it, so actions follow each other without a jump: a fall
+  ends with the lying body across it, in the middle of the cell.
 - `points.ground` on a frame would override it where a body slides along the floor
   inside the cell; no action does now.
 - `tilt` on a frame (degrees; absent when 0): how far the pose has gone over **away
@@ -1143,7 +1151,7 @@ normal and skips its own character's texels (a card does not shadow itself).
 
 ### Shot, thrown back in a game
 
-`die_shot_knockback` falls in place: its feet stay at the action's `ground` point.
+`die_shot_knockback` falls in place: it ends lying over the action's `ground` point.
 The game carries the character away from the shot, the way opposite to the one it
 faces (facing right it goes left), by these distances from where it stood, at the
 start of each frame: 0, 3, 8, 13, 16, 17 px along the floor (17 px in all; facing
@@ -1197,13 +1205,14 @@ placed under the body from the frame itself.
 The body is drawn above its place on the ground by its height: 0 standing and lying,
 8, 12 and 14 px in the launch, 13-16 px flying (from the side), 12-16 (facing the
 camera or away from it), 11 px dropping, a pixel into the ground on the hit and 3 px
-on the bounce. The lying body is *fall forward*'s, so it does not centre on the ground
-point: from the side (and away from the camera, lying as when falling left) its feet
-are at it and it stretches about 50 px sideways; facing the camera it is LPC's
-`hurt`, whose head lies on that point with the body 35 px behind it. Every frame stays inside
-the 128 px slot the preview and the Pixi viewer give an extended action (x -32 to 96
-and y -48 to 80 in cell pixels): the frames reach x -17 to 86 (the body lying across,
-as *fall forward*'s) and y 3 to 76 (on the hit, the near arm out towards the camera).
+on the bounce. The lying body is *fall forward*'s: from the side (and away from the
+camera, lying as when falling left) it lies across the ground point, in the middle of
+the cell, and it flies there too (moved so that lying it would have its head on the
+last frame's); facing the camera it is LPC's `hurt`, whose head lies on that point
+with the body 35 px behind it. Every frame stays well inside the 128 px slot the preview
+and the Pixi viewer give an extended action (x -32 to 96 and y -48 to 80 in cell
+pixels): the base body reaches about x -3 to 64 (away from the camera, turning over as
+it drops) and y down to 76 (on the hit, the near arm out towards the camera).
 
 ### Benchmark
 
@@ -1399,8 +1408,9 @@ because baked was untrimmed. Our update stays under a third of a millisecond at
 
 `python3 tools/extended/build_fall.py` regenerates
 [`fall.json`](../../sources/extended/definitions/fall.json): which frame each
-step of each fall uses, its rotation, the pivot (the feet) and how far to lift
-it so it rests on the ground.
+step of each fall uses, its rotation, the pivot (the feet), how far to lift
+it so it rests on the ground line (`GROUND`) and how far it slides so that lying it
+is over the anchor (`ANCHOR_X`, `lying_shift`, `centred`).
 
 `python3 tools/extended/build_death.py` regenerates
 [`death.json`](../../sources/extended/definitions/death.json): where the
@@ -1576,7 +1586,8 @@ flight is `FLY_N` frames of `FLY_MS`, one turn of a cycle (`fly_pose`): the arms
 and `WOBBLE` degrees; the launch's last step is the cycle's frame before the first.
 `LAND_FRONT` (duration, height, wobble, arms, legs, hair, event) is the landing facing
 the camera before *fall forward*'s last frame; away from the camera `UP_DROP` (duration,
-height, turn) turns the body over around its feet (`FEET`) before the left fall's last
+height, turn) turns the body over around its feet (`FEET`), moving along x as the left
+fall does (its lying shift, by how far it has turned), before the left fall's last
 three frames. `SHADOW_FRONT` moves the shadow facing the camera or away from it,
 `centroid` measures where it rests. The flying body facing the camera or away from it is
 a `Flyer`: `FRONT_SRC` (`hurt_5`), its legs above `FRONT_LEG_ROW` (the feet beside the
