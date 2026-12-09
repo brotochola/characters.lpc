@@ -70,7 +70,7 @@ export const MAX_FRAME_LAYERS = 255;
 export const MAX_LAYERS = 0xffffff;
 /** Origins are stored in 1/16 px. */
 export const ORIGIN_UNIT = 16;
-/** Where a frame without `points.ground` stands: the soles of LPC's standing frames. */
+/** Where an action without a `ground` stands: the soles of LPC's standing frames. */
 export const DEFAULT_GROUND: readonly [number, number] = [32, 62];
 
 /** Bytes per character of each instance stream. */
@@ -332,8 +332,8 @@ export type PackedCharacter = {
   /** 4 words per layer (RGBA32UI). */
   layers: Uint32Array;
   /**
-   * 4 floats per layer (RGBA32F), for lighting: its frame's floor point in the cell
-   * (`points.ground`, else the action's `ground`, else `DEFAULT_GROUND`), then the cosine
+   * 4 floats per layer (RGBA32F), for lighting: its frame's floor point in the cell (the
+   * action's `ground`, which every frame rests on, else `DEFAULT_GROUND`), then the cosine
    * and sine of the frame's `tilt` (how far the pose has gone over away from the camera).
    */
   frameGround: Float32Array;
@@ -408,8 +408,7 @@ export function packCharacter(
       let clipMax = 0;
       let translucent = false;
       frames.forEach((frame, i) => {
-        const ground =
-          frame.points?.ground ?? def.ground?.[dir] ?? DEFAULT_GROUND;
+        const ground = def.ground?.[dir] ?? DEFAULT_GROUND;
         const tilt = ((frame.tilt ?? 0) * Math.PI) / 180;
         const first = layerWords.length / 4;
         let area = 0;

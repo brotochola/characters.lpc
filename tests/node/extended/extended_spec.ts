@@ -368,6 +368,27 @@ test("pieces with the same name are cut the same way in every definition", () =>
   assert.ok(seen.size > 0);
 });
 
+test("no frame has a ground point of its own: every frame rests on its action's", () => {
+  const dir = fileURLToPath(
+    new URL("../../../sources/extended/definitions/", import.meta.url),
+  );
+  for (const file of fs.readdirSync(dir).filter((f) => f.endsWith(".json"))) {
+    const def = JSON.parse(
+      fs.readFileSync(dir + file, "utf8"),
+    ) as ExtendedDefinition;
+    for (const [bt, btDef] of Object.entries(def.bodyTypes))
+      for (const [id, action] of Object.entries(btDef.actions))
+        for (const [d, frames] of Object.entries(action.directions))
+          frames.forEach((frame, i) =>
+            assert.equal(
+              frame.points?.ground,
+              undefined,
+              `${file}: ${bt} ${id} ${d} ${i}`,
+            ),
+          );
+  }
+});
+
 test("only a pose gone over away from the camera has a tilt", () => {
   const dir = fileURLToPath(
     new URL("../../../sources/extended/definitions/", import.meta.url),
@@ -1388,7 +1409,7 @@ test("buildAtlas stores a head that only bobs once, legs that stand still once, 
   const input = atlasInput();
   for (let f = 0; f < 9; f++) {
     input.draw("body", "walk", 2, f, (c) => {
-      fillRect(c, 24, 30, 40, 60, BLUE);
+      fillRect(c, 24, 30, 40, 62, BLUE); // standing on the ground line
       fillRect(c, 20 + (f % 3), 34, 22 + (f % 3), 43, SKIN); // a swinging arm
     });
     input.draw("head", "walk", 2, f, (c) =>
@@ -1421,9 +1442,9 @@ test("buildAtlas stores a head that only bobs once, legs that stand still once, 
   assert.deepEqual(atlas.order, ["walk"]);
   // the standing frame (not in the walk cycle) is still exported
   assert.deepEqual(atlas.frames.walk_down_0, [
-    "walk_down_0.lower",
-    "walk_down_0.upper",
-    "walk_down_0.head",
+    { p: "walk_down_0.lower" },
+    { p: "walk_down_0.upper" },
+    { p: "walk_down_0.head" },
   ]);
   for (let f = 1; f <= 8; f++) {
     const rebuilt = composeFrame(
@@ -1437,6 +1458,49 @@ test("buildAtlas stores a head that only bobs once, legs that stand still once, 
       `walk_down_${f}`,
     );
   }
+});
+
+test("buildAtlas rests every frame on the ground line: a stride off the floor moves down", () => {
+  const input = atlasInput();
+  input.draw("body", "run", 2, 0, (c) => fillRect(c, 24, 30, 40, 62, BLUE));
+  // both feet 3 px off the floor, and a gun held low that reaches it
+  input.draw("body", "run", 2, 3, (c) => fillRect(c, 24, 27, 40, 59, BLUE));
+  const gun = makeRgba(8, 3);
+  fillRect(gun, 0, 0, 8, 3, RED);
+  input.regionImage = gun;
+  input.regionPieces = {
+    gun: { rect: [0, 0, 8, 3], at: [0, 0], pivot: [0, 0] },
+  };
+  const held = {
+    t: 100,
+    layers: [{ p: "run_down_3" }, { p: "gun", x: 40, y: 59 }],
+  };
+  input.framePieces = {
+    run_down_3: { rect: [0, 0, 64, 64], at: [0, 0], pivot: [32, 32] },
+  };
+  input.extendedActions = [
+    {
+      id: "aim_run",
+      action: {
+        label: "Aim run",
+        loop: true,
+        directions: { up: [held], left: [held], down: [held], right: [held] },
+      },
+    },
+  ];
+  const atlas = buildAtlas(input);
+  const shifts = (layers: { y?: number }[]) => layers.map((l) => l.y ?? 0);
+  assert.deepEqual(shifts(atlas.frames.run_down_0), [0, 0]);
+  assert.deepEqual(shifts(atlas.frames.run_down_3), [3, 3]);
+  // LPC's run shows the frame as the table has it
+  assert.deepEqual(
+    atlas.actions.run.directions.down[3].layers,
+    atlas.frames.run_down_3,
+  );
+  // the extended action moves the figure and what it holds as one
+  const aimed = atlas.actions.aim_run.directions.down[0].layers;
+  assert.deepEqual(aimed.slice(0, -1), atlas.frames.run_down_3);
+  assert.deepEqual(aimed.at(-1), { p: "gun", x: 40, y: 62 });
 });
 
 test("buildAtlas reuses the legs cut for an extended action and expands frame layers", () => {
@@ -1551,7 +1615,7 @@ test("buildAtlas draws one head per direction: what swings and the arm in front 
   for (let f = 0; f < 9; f++) {
     const bob = f % 2;
     input.draw("body", "walk", 2, f, (c) => {
-      fillRect(c, 24, 30, 40, 60, BLUE);
+      fillRect(c, 24, 30, 40, 62, BLUE);
       // the arm, under the head, seen only through the hole
       if (f === HOLE) fillRect(c, 30, 20 + bob, 34, 24 + bob, SKIN);
     });

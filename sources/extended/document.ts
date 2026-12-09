@@ -31,8 +31,7 @@ export function buildExtendedDocument(
   const actions: ExtendedDocument["actions"] = {};
   for (const id of atlas.order) {
     const action = atlas.actions[id];
-    // every action says where the floor is, per direction (a frame's `points.ground`
-    // overrides it)
+    // every action says where the floor is, per direction: the anchor every frame rests on
     actions[id] = {
       ...action,
       ground: Object.fromEntries(
@@ -58,12 +57,7 @@ export function buildExtendedDocument(
       ...(maps && { maps }),
     },
     pieces: atlas.pieces,
-    frames: Object.fromEntries(
-      Object.entries(atlas.frames).map(([name, parts]) => [
-        name,
-        parts.map((p) => ({ p })),
-      ]),
-    ),
+    frames: atlas.frames,
     actions,
     ...(Object.keys(region.parts).length > 0 && { parts: region.parts }),
     credits: region.credits,
@@ -80,18 +74,19 @@ function canonicalLayer(l: ExtendedLayer): ExtendedLayer {
 
 export type FileDocumentOptions = {
   /**
-   * Filled with a line per frame two of its uses give a different `tilt` (the first one is
-   * kept): not really the same pose.
+   * Filled with a line per frame two of its uses give a different `tilt` or `turn` (the
+   * first one is kept): not really the same pose.
    */
   conflicts?: string[];
 };
 
 /**
- * The document as the file stores it (version 3): every frame once in `frames` (LPC's
+ * The document as the file stores it (version 4): every frame once in `frames` (LPC's
  * standard frames by name, then the extended ones as `<action>_<dir>_<i>`; identical
  * frames shared, the first name kept), and actions as steps `{ f, t, events }`. A frame
  * gone over away from the camera carries its `tilt`: the definition frame's, or for LPC's
- * standard frames `LPC_TILT` (a step that gives none takes the known frame's).
+ * standard frames `LPC_TILT` (a step that gives none takes the known frame's). A frame
+ * turned in the screen plane carries its `turn` (`mapLayers` in atlas.ts).
  */
 export function toFileDocument(
   doc: ExtendedDocument,
@@ -99,11 +94,15 @@ export function toFileDocument(
 ): ExtendedFileDocument {
   const frames: Record<string, ExtendedFileFrame> = {};
   const byKey = new Map<string, string>();
-  /** `tilt`: the frame's, when its use gives one (`undefined`: a known frame's stays). */
+  /**
+   * `tilt`: the frame's, when its use gives one (`undefined`: a known frame's stays);
+   * `turn` the frame's (0: not turned).
+   */
   const add = (
     base: string,
     frame: ExtendedFileFrame,
     tilt: number | undefined,
+    turn = 0,
   ): string => {
     const layers = frame.layers.map(canonicalLayer);
     const points = frame.points
@@ -117,6 +116,11 @@ export function toFileDocument(
       const was = frames[known].tilt ?? 0;
       if (tilt !== undefined && tilt !== was)
         options.conflicts?.push(`${known}: tilt ${was}, ${base} wants ${tilt}`);
+      const wasTurn = frames[known].turn ?? 0;
+      if (turn !== wasTurn)
+        options.conflicts?.push(
+          `${known}: turn ${wasTurn}, ${base} wants ${turn}`,
+        );
       return known;
     }
     let id = base;
@@ -125,6 +129,7 @@ export function toFileDocument(
       layers,
       ...(points && { points }),
       ...(tilt && { tilt }),
+      ...(turn && { turn }),
     };
     byKey.set(key, id);
     return id;
@@ -140,7 +145,7 @@ export function toFileDocument(
     for (const dir of EXTENDED_DIRECTIONS) {
       const steps = action.directions[dir] ?? [];
       directions[dir] = steps.map((frame, i) => ({
-        f: add(`${id}_${dir}_${i}`, frame, frame.tilt),
+        f: add(`${id}_${dir}_${i}`, frame, frame.tilt, frame.turn),
         t: frame.t,
         ...(frame.events?.length && { events: frame.events }),
       }));

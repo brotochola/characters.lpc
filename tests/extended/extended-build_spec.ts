@@ -286,25 +286,25 @@ describe("extended actions", function () {
       });
     let checked = 0;
     for (const frame of standardFrames()) {
-      const names = atlas.frames[frame.name] ?? [];
+      const layers = atlas.frames[frame.name] ?? [];
+      const names = layers.map((l) => l.p);
+      // a frame drawn off the floor rests on it (align.ts): every layer moved down as one
+      const shift = layers[0]?.y ?? 0;
+      expect(layers.every((l) => (l.y ?? 0) === shift)).to.equal(true);
       ctx.clearRect(0, 0, 64, 64);
-      drawExtendedFrame(
-        ctx,
-        { t: 1, layers: names.map((p) => ({ p })) },
-        sources,
-        0,
-        0,
-      );
+      drawExtendedFrame(ctx, { t: 1, layers }, sources, 0, 0);
       const got = ctx.getImageData(0, 0, 64, 64).data;
       let diff = 0;
       for (let y = 0; y < 64; y++) {
         for (let x = 0; x < 64; x++) {
           const g = (y * 64 + x) * 4;
-          const s = ((frame.y + y) * sheet.width + frame.x + x) * 4;
+          const sy = y - shift;
+          const s = ((frame.y + sy) * sheet.width + frame.x + x) * 4;
           let same = true;
           for (let c = 0; c < 4; c++)
-            if (got[g + c] !== sheet.data[s + c]) same = false;
-          if (!same && (frame.band === "walk" || !underHead(names, x, y)))
+            if (got[g + c] !== (sy < 0 || sy >= 64 ? 0 : sheet.data[s + c]))
+              same = false;
+          if (!same && (frame.band === "walk" || !underHead(names, x, sy)))
             diff++;
         }
       }
@@ -340,9 +340,7 @@ describe("extended actions", function () {
     ]);
     expect(doc.actions.walk.source).to.equal("lpc");
     expect(doc.pieces).to.equal(atlas.pieces);
-    expect(doc.frames.walk_down_0).to.deep.equal(
-      atlas.frames.walk_down_0.map((p) => ({ p })),
-    );
+    expect(doc.frames.walk_down_0).to.deep.equal(atlas.frames.walk_down_0);
     setExtendedRender({
       ...getExtendedRender()!,
       region: { ...r, atlas: null },
@@ -434,12 +432,14 @@ describe("extended actions", function () {
       extendedActions: [],
     });
     // the body as its legs and the rest of it
-    expect(atlas.frames.walk_down_1).to.deep.equal([
+    expect(atlas.frames.walk_down_1.map((l) => l.p)).to.deep.equal([
       "walk_down_1.lower",
       "walk_down_1.upper",
       "walk_down_1.rest",
     ]);
-    expect(atlas.frames.walk_down_2).to.deep.equal(["walk_down_2"]);
+    expect(atlas.frames.walk_down_2.map((l) => l.p)).to.deep.equal([
+      "walk_down_2",
+    ]);
     expect(atlas.stats).to.deep.equal({ frames: 2, whole: 1, images: 4 });
     expect(atlas.pieces["walk_down_1.rest"].at).to.deep.equal([10, 10]);
   });

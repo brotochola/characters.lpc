@@ -383,9 +383,9 @@
       }
 
       /**
-       * Version 3 keeps every frame once in `frames` ({ layers, points }) and makes the
-       * actions sequences of steps { f, t, events }; version 2 inlined the frames. This
-       * gives every step its frame inline (and `frames` as layer lists), for both.
+       * Versions 3 and 4 keep every frame once in `frames` ({ layers, points, tilt, turn })
+       * and make the actions sequences of steps { f, t, events }; version 2 inlined the
+       * frames. This gives every step its frame inline (and `frames` as layer lists).
        */
       function resolveDocument(file) {
         const table = file.frames ?? {};
@@ -407,6 +407,7 @@
                 ...(f.points && { points: f.points }),
                 ...(s.events?.length && { events: s.events }),
                 ...(f.tilt && { tilt: f.tilt }),
+                ...(f.turn && { turn: f.turn }),
               };
             });
           actions[id] = { ...action, directions };

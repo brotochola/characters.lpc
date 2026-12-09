@@ -13,7 +13,15 @@
 
 import { ANIMATION_CONFIGS, ANIMATION_OFFSETS } from "../state/constants.ts";
 import {
+  figureOf,
+  isCharacterPiece,
+  restShift,
+  shiftLayers,
+  type DrawnPiece,
+} from "./align.ts";
+import {
   EXTENDED_DIRECTIONS,
+  GROUND_Y,
   type ExportedPiece,
   type ExtendedAction,
   type ExtendedDirection,
@@ -22,6 +30,7 @@ import {
   type Point,
   type RectXYWH,
 } from "./format.ts";
+import { sharedTurn } from "./ground.ts";
 import type { ExtendedGroup } from "./groups.ts";
 import { CLASSIC_ROWS, shelfPack } from "./layout.ts";
 import {
@@ -32,6 +41,7 @@ import {
 } from "./piece-maps.ts";
 import { CELL, makeRgba, type Rgba } from "./pixels.ts";
 import { preRotateActions, type RotateFn } from "./prerotate.ts";
+import { eachTexel, VIEW } from "./texels.ts";
 
 /** LPC's own animations play at 8 FPS in the app preview. */
 export const STANDARD_FRAME_MS = 125;
@@ -80,8 +90,11 @@ export type AtlasResult = {
   /** The lighting maps, same size and rects as `image` (when `input.maps`). */
   maps?: PieceMaps;
   pieces: Record<string, ExportedPiece>;
-  /** Every non-empty frame of the standard sheet (`walk_down_0`...) as its pieces, in draw order. */
-  frames: Record<string, string[]>;
+  /**
+   * Every non-empty frame of the standard sheet (`walk_down_0`...) as layers over its pieces,
+   * in draw order, resting on the ground row (`align.ts`).
+   */
+  frames: Record<string, ExtendedLayer[]>;
   actions: Record<string, ExtendedAction>;
   /** Extended actions first, then LPC's own. */
   order: string[];
@@ -963,7 +976,7 @@ function labelOf(id: string): string {
 }
 
 function standardActions(
-  frameLayers: ReadonlyMap<string, string[]>,
+  frames: Readonly<Record<string, ExtendedLayer[]>>,
 ): Record<string, ExtendedAction> {
   const actions: Record<string, ExtendedAction> = {};
   for (const [id, config] of Object.entries(ANIMATION_CONFIGS)) {
@@ -977,7 +990,7 @@ function standardActions(
         const name = row.directional
           ? `${row.name}_${dir}_${frame}`
           : `${row.name}_${frame}`;
-        const layers = (frameLayers.get(name) ?? []).map((p) => ({ p }));
+        const layers = frames[name] ?? [];
         if (layers.length) drawn = true;
         return { t: ticks * STANDARD_FRAME_MS, layers };
       });
@@ -1001,80 +1014,29 @@ function expandLayer(
   return [layer];
 }
 
-/** Every frame of `action` with its layers replaced by `fn`'s. */
+/**
+ * Every frame of `action` with its layers replaced by `fn`'s. A frame turned in the screen
+ * plane as one image keeps its `turn` (`sharedTurn` of the layers it had), which layers
+ * pre-turned into pieces no longer show.
+ */
 function mapLayers(
   action: ExtendedAction,
   fn: (layers: readonly ExtendedLayer[]) => ExtendedLayer[],
 ): ExtendedAction {
   const directions = {} as Record<ExtendedDirection, ExtendedFrame[]>;
   for (const dir of EXTENDED_DIRECTIONS)
-    directions[dir] = action.directions[dir].map((frame) => ({
-      ...frame,
-      layers: fn(frame.layers),
-    }));
+    directions[dir] = action.directions[dir].map((frame) => {
+      const turn = sharedTurn(frame.layers);
+      return {
+        ...frame,
+        layers: fn(frame.layers),
+        ...(turn !== null && { turn }),
+      };
+    });
   return { ...action, directions };
 }
 
 // ---- what showed through a head --------------------------------------------------
-
-/** A frame drawn whole: the cell in the middle of a square three cells wide. */
-const VIEW = CELL * 3;
-
-/**
- * Every pixel of a VIEW-sized frame that `layer` covers with the `w`x`h` image resting
- * at `at` (pivot relative to it), and the texel it takes, nearest, as a canvas
- * without smoothing draws it.
- */
-function eachTexel(
-  at: Point,
-  pivot: Point,
-  w: number,
-  h: number,
-  layer: ExtendedLayer,
-  visit: (pixel: number, texel: number) => void,
-  /** Only the pixels inside this rect of the frame. */
-  clip: RectXYWH = [0, 0, VIEW, VIEW],
-): void {
-  const r = ((layer.r ?? 0) * Math.PI) / 180;
-  const sx = layer.sx ?? 1;
-  const sy = layer.sy ?? 1;
-  const cos = Math.cos(r);
-  const sin = Math.sin(r);
-  const pvx = at[0] + pivot[0] + (layer.x ?? 0) + CELL;
-  const pvy = at[1] + pivot[1] + (layer.y ?? 0) + CELL;
-  let x0 = Infinity;
-  let y0 = Infinity;
-  let x1 = -Infinity;
-  let y1 = -Infinity;
-  for (const [u, v] of [
-    [0, 0],
-    [w, 0],
-    [0, h],
-    [w, h],
-  ]) {
-    const lx = (u - pivot[0]) * sx;
-    const ly = (v - pivot[1]) * sy;
-    const X = pvx + lx * cos - ly * sin;
-    const Y = pvy + lx * sin + ly * cos;
-    x0 = Math.min(x0, X);
-    y0 = Math.min(y0, Y);
-    x1 = Math.max(x1, X);
-    y1 = Math.max(y1, Y);
-  }
-  const top = Math.max(clip[1], Math.floor(y0) - 1);
-  const bottom = Math.min(clip[1] + clip[3], Math.ceil(y1) + 1);
-  const left = Math.max(clip[0], Math.floor(x0) - 1);
-  const right = Math.min(clip[0] + clip[2], Math.ceil(x1) + 1);
-  for (let Y = top; Y < bottom; Y++) {
-    for (let X = left; X < right; X++) {
-      const dx = X + 0.5 - pvx;
-      const dy = Y + 0.5 - pvy;
-      const u = Math.floor((dx * cos + dy * sin) / sx + pivot[0] + 1e-9);
-      const v = Math.floor((-dx * sin + dy * cos) / sy + pivot[1] + 1e-9);
-      if (u >= 0 && v >= 0 && u < w && v < h) visit(Y * VIEW + X, v * w + u);
-    }
-  }
-}
 
 /** `img` drawn by `layer` over a VIEW-sized frame (source over). */
 function drawLayer(
@@ -1622,7 +1584,42 @@ export function buildAtlas(input: AtlasInput): AtlasResult {
       tag,
     );
   }
-  for (const [id, action] of Object.entries(standardActions(frameLayers))) {
+
+  // 3b. every frame rests on its anchor (align.ts): the standard frames and the extended
+  // actions' steps drawn off the floor move back onto the ground row
+  const drawn = (name: string): DrawnPiece | null => {
+    const def = pieces.defs[name];
+    if (!def) return null;
+    const image = images.images[def.image];
+    return {
+      image,
+      rect: [0, 0, image.width, image.height],
+      at: def.at,
+      pivot: def.pivot,
+    };
+  };
+  const isCharacter = (name: string): boolean =>
+    isCharacterPiece(name, (n) => byName.has(n));
+  const resting = (layers: ExtendedLayer[], groundY: number): ExtendedLayer[] =>
+    shiftLayers(
+      layers,
+      restShift(figureOf(layers, drawn, isCharacter), groundY),
+    );
+  const restingFrames: Record<string, ExtendedLayer[]> = {};
+  for (const [name, names] of frameLayers)
+    restingFrames[name] = resting(
+      names.map((p) => ({ p })),
+      GROUND_Y,
+    );
+  for (const id of order) {
+    const action = actions[id];
+    for (const dir of EXTENDED_DIRECTIONS) {
+      const groundY = action.ground?.[dir]?.[1] ?? GROUND_Y;
+      for (const frame of action.directions[dir])
+        frame.layers = resting(frame.layers, groundY);
+    }
+  }
+  for (const [id, action] of Object.entries(standardActions(restingFrames))) {
     if (actions[id]) continue;
     actions[id] = action;
     order.push(id);
@@ -1680,7 +1677,7 @@ export function buildAtlas(input: AtlasInput): AtlasResult {
     image: atlas,
     ...(mapsAtlas && { maps: mapsAtlas }),
     pieces: exported,
-    frames: Object.fromEntries(frameLayers),
+    frames: restingFrames,
     actions,
     order,
     stats: { frames, whole, images: kept.length },

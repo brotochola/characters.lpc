@@ -14,11 +14,13 @@
 
 export const EXTENDED_FORMAT = "lpc-extended";
 /**
- * Version 3: frames are defined once (`frames`), actions are sequences of steps that
- * point to them (`{ f, t, events }`). Version 2 inlined each frame in its action;
- * `resolveExtendedDocument` reads both.
+ * Version 4: every frame rests on its anchor (the action's `ground` point: `align.ts`) and
+ * a frame turned in the screen plane says its `turn`; frames carry no ground point of their
+ * own. Version 3 defined frames once (`frames`) with actions as sequences of steps that
+ * point to them (`{ f, t, events }`); version 2 inlined each frame in its action.
+ * `resolveExtendedDocument` reads all three (an old file opens to be exported again).
  */
-export const EXTENDED_FORMAT_VERSION = 3;
+export const EXTENDED_FORMAT_VERSION = 4;
 
 export const EXTENDED_DIRECTIONS = ["up", "left", "down", "right"] as const;
 export type ExtendedDirection = (typeof EXTENDED_DIRECTIONS)[number];
@@ -56,9 +58,8 @@ export type ExtendedFrame = {
   t: number;
   layers: ExtendedLayer[];
   /**
-   * Named points in cell coordinates (e.g. `muzzle`), for game logic. `ground`, when
-   * present, overrides the action's `ground` for this frame (the blast writes it on
-   * every frame, the same point).
+   * Named points in cell coordinates (e.g. `muzzle`), for game logic. The floor is the
+   * action's `ground` in every frame: no frame has a ground point of its own.
    */
   points?: Record<string, Point>;
   /** Named events fired when the frame starts (e.g. `fire`). */
@@ -69,22 +70,31 @@ export type ExtendedFrame = {
    * frames get theirs from `LPC_TILT` in the export.
    */
   tilt?: number;
+  /**
+   * The whole pose's turn in the screen plane, in degrees clockwise (see
+   * `ExtendedFileFrame.turn`): the export writes it from the definition's layers
+   * (`sharedTurn`), before any layer is pre-turned into a piece.
+   */
+  turn?: number;
 };
+
+/** The ground line of LPC's standing frames: the row under their soles (cell px). */
+export const GROUND_Y = 62;
 
 /** Where the soles of LPC's standing frames touch the floor, by direction (cell px). */
 export function groundPoint(bodyType: string, dir: ExtendedDirection): Point {
-  if (dir === "left") return [bodyType === "female" ? 35 : 34, 62];
-  if (dir === "right") return [bodyType === "female" ? 29 : 30, 62];
-  return [32, 62];
+  if (dir === "left") return [bodyType === "female" ? 35 : 34, GROUND_Y];
+  if (dir === "right") return [bodyType === "female" ? 29 : 30, GROUND_Y];
+  return [32, GROUND_Y];
 }
 
 export type ExtendedAction = {
   label: string;
   /**
-   * The floor point the character stands on, per direction (cell coordinates): the feet
-   * standing, and where they stood while the body is in the air or lying. The export
-   * writes it on every action (`groundPoint()` unless the definition sets it); a frame's
-   * `points.ground` overrides it.
+   * The floor point the character stands on, per direction (cell coordinates): the
+   * anchor every frame of the action rests on, standing, lying or drawn in the air
+   * (`align.ts`). The export writes it on every action (`groundPoint()` unless the
+   * definition sets it).
    */
   ground?: Partial<Record<ExtendedDirection, Point>>;
   loop: boolean;
@@ -264,7 +274,7 @@ export type ExtendedMaps = {
 
 export type ExtendedDocument = {
   format: typeof EXTENDED_FORMAT;
-  /** 2 or 3 in a file; resolved documents keep the file's number. */
+  /** 2 to 4 in a file; resolved documents keep the file's number. */
   version: number;
   meta: {
     image: string;
@@ -309,23 +319,34 @@ export type ExtendedDocument = {
   credits: CreditEntry[];
 };
 
-// ---- the file (version 3): frames once, actions as sequences -----------------------
+// ---- the file (version 4): frames once, actions as sequences -----------------------
 
-/** A frame of the file: its layers, its geometry points (`muzzle`, `ground`...), its tilt. */
+/**
+ * A frame of the file: its layers, its geometry points (`muzzle`...), its tilt and turn.
+ * It rests on its action's `ground` point (`align.ts`): the point where the figure stands
+ * or lies is that point, whatever the pose.
+ */
 export type ExtendedFileFrame = {
   layers: ExtendedLayer[];
   points?: Record<string, Point>;
   /**
    * How far the pose has gone over away from the camera, in degrees: 90 lying flat on the
-   * floor; absent (0) upright, in the air, or turned in the screen plane (lying sideways:
-   * every layer the same `r`, around one pivot at the feet, its image height its height
-   * above the floor). The pose is a card hinged on the floor line through the frame's
-   * `ground` point and tipped that far back: a pixel `up` px above the ground row is
-   * `up × cos(tilt)` px above the floor (none below the row), standing on the floor point
-   * drawn that much lower. LPC's `hurt_4` (45, on all fours) and `hurt_5` (90) and the blast
-   * landing facing the camera (90) have one.
+   * floor; absent (0) upright, in the air, or turned in the screen plane (lying sideways,
+   * see `turn`: its image height its height above the floor). The pose is a card hinged on
+   * the floor line through the action's `ground` point and tipped that far back: a pixel
+   * `up` px above the ground row is `up × cos(tilt)` px above the floor (none below the
+   * row), standing on the floor point drawn that much lower. LPC's `hurt_4` (45, on all
+   * fours) and `hurt_5` (90) and the blast landing facing the camera (90) have one.
    */
   tilt?: number;
+  /**
+   * The whole pose's turn in the screen plane, in degrees clockwise about the action's
+   * `ground` point (negative: counter-clockwise); absent when the pose is not turned as one
+   * image. Every layer has that `r` and turns around one pivot (`sharedTurn`): the side
+   * falls, deaths and blasts lying sideways. Resting on its anchor, a turned pose meets the
+   * floor on the ground row.
+   */
+  turn?: number;
 };
 
 /** A step of an action: the frame it shows, for how long, and the events it fires. */
@@ -358,8 +379,8 @@ function isObject(v: unknown): v is Record<string, unknown> {
 }
 
 /**
- * The document readers work with, from a file of version 2 (frames inline in the steps)
- * or 3 (steps `{ f, t, events }` into `frames`). A resolved document passes unchanged.
+ * The document readers work with, from a file of version 2 (frames inline in the steps),
+ * 3 or 4 (steps `{ f, t, events }` into `frames`). A resolved document passes unchanged.
  */
 export function resolveExtendedDocument(raw: unknown): ExtendedDocument {
   if (!isObject(raw)) throw new Error("Not an lpc-extended document");
@@ -389,6 +410,7 @@ export function resolveExtendedDocument(raw: unknown): ExtendedDocument {
           ...(frame.points && { points: frame.points }),
           ...(step.events?.length && { events: step.events }),
           ...(frame.tilt && { tilt: frame.tilt }),
+          ...(frame.turn && { turn: frame.turn }),
         };
       });
     }

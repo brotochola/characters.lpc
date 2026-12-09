@@ -1,11 +1,11 @@
-// How a frame's pose meets the floor. Upright (and in the air) a pixel's height above the
-// action's ground point is its height above the floor. A pose turned in the screen plane as
-// one image (every layer the same turn: the generated falls, deaths and blasts lying
-// sideways) keeps that rule: its layers turn around one pivot at the feet, and the reader
-// finds where the turned pose meets the floor there. A pose gone over away from the camera
-// (LPC's hurt drawn lying, the blast landing facing the camera) has a `tilt`: 0 upright to
-// 90 lying, and its rows above the floor point are partly floor behind it (see
-// `ExtendedFileFrame`).
+// How a frame's pose meets the floor. Every frame rests on the action's ground point
+// (`align.ts`), and upright a pixel's height above that point is its height above the
+// floor. A pose turned in the screen plane as one image (every layer the same turn: the
+// generated falls, deaths and blasts lying sideways) keeps that rule and says its `turn`:
+// resting on the anchor, it meets the floor on the ground row. A pose gone over away from
+// the camera (LPC's hurt drawn lying, the blast landing facing the camera) has a `tilt`:
+// 0 upright to 90 lying, and its rows above the floor point are partly floor behind it
+// (see `ExtendedFileFrame`).
 
 import type { ExtendedLayer } from "./format.ts";
 

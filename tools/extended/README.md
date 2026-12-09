@@ -622,12 +622,12 @@ Two things keep transparent pixels from showing between pieces:
   pieces of one frame drawn together (an arm next to its torso) are LPC's own
   art and stay; weapons never count, so a gun is not glued to the body.
 
-## The exported JSON (`format: "lpc-extended"`, version 3)
+## The exported JSON (`format: "lpc-extended"`, version 4)
 
 ```jsonc
 {
   "format": "lpc-extended",
-  "version": 3,
+  "version": 4,
   "meta": { "image": "character-extended.png", "size": { "w": 624, "h": 575 },
             "cell": 64, "bodyType": "male", "generator": "…", "rotation": "rotsprite" },
 
@@ -645,6 +645,10 @@ Two things keep transparent pixels from showing between pieces:
     "walk_down_0": { "layers": [ { "p": "walk_down_0.body" }, { "p": "walk_down_0.head" } ] },
     "walk_down_1": { "layers": [ { "p": "walk_down_1.body" }, { "p": "walk_down_1.head" } ] },
     "hurt_5":      { "layers": [ { "p": "hurt_5" } ], "tilt": 90 },  // lying flat
+    "fall_forward_right_5": {                          // lying sideways
+      "layers": [ { "p": "thrust_up_5.lower", "x": -28, "y": -11, "r": 90 }, … ],
+      "turn": 90
+    },
     "shotgun_shoot_right_0": {
       "layers": [                                      // draw order
         { "p": "shoot_right_4.body", "x": -2 },
@@ -695,7 +699,24 @@ instead of 114 KB gzipped, as in the `.lpc`). Readers resolve the steps on load
 reader's `resolveDocument`), and still read version 2 files, whose steps carry their
 `layers` and `points` inline. The generator keeps frames inline internally; only the
 export (`toFileDocument` in [`document.ts`](../../sources/extended/document.ts)) writes
-version 3.
+version 4 (and still reads versions 2 and 3, so an old file opens and is exported again).
+
+**Every frame rests on its anchor (version 4).** In every frame of every action, the
+point where the figure stands or lies is the action's `ground` point: standing, walking,
+lying, and in the air too. A game can switch action at any frame and nothing jumps;
+motion (a jump's height, a flight, a knock-back) is the game's code. LPC drew some frames
+off the floor (its `jump` in the air, both feet up in a `run` stride, a `climb`'s
+pull) and the generators drew lifts of their own (the blast's flight, a kick's hop): the
+export moves each such frame back onto the ground row, every layer by the same `y`
+([`align.ts`](../../sources/extended/align.ts), applied in
+[`atlas.ts`](../../sources/extended/atlas.ts) to the standard frames and every step).
+It is a translation of the drawing; no art is made. A frame rests when one of the
+character's pixels (props left out) is within a pixel of the row above the ground line,
+so a foot drawn nearer the camera than the other (lower, in LPC's 3/4 view) still rests;
+a frame with no pixel there moves until its lowest row is that row. LPC's `sit_up_2`
+(seated, facing away: its feet are hidden in front of it, the seat is its lowest pixel)
+moves down with the rest. `node scripts/check-lpc-alignment.ts <file.lpc | folder>`
+is the gate over exported files: it lists every step that does not rest on its anchor.
 
 **Loose parts.** `parts.<set>.<direction>` lists fragments by name, each the pieces
 drawn together, in draw order; the fragments are listed in draw order too. Drawn
@@ -745,11 +766,10 @@ single Pixi `ParticleContainer` (one `Particle` per layer).
   [`format.ts`](../../sources/extended/format.ts): `[32, 62]` facing the camera or away,
   `[34, 62]` facing left and `[30, 62]` facing right, `[35, 62]` / `[29, 62]` for the
   female body: measured on the base body); it stays where the feet stood while the body
-  is in the air or lying. Game movement (a knock-back, a flight) is done in code. Every
-  action starts and ends over it, so actions follow each other without a jump: a fall
-  ends with the lying body across it, in the middle of the cell.
-- `points.ground` on a frame would override it where a body slides along the floor
-  inside the cell; no action does now.
+  is in the air or lying. Game movement (a knock-back, a flight, a jump's height) is done
+  in code. Every frame of every action rests on it (version 4, above), so actions follow
+  each other without a jump at any frame: a fall ends with the lying body across it, in
+  the middle of the cell. Frames have no ground point of their own.
 - `tilt` on a frame (degrees; absent when 0): how far the pose has gone over **away
   from the camera**, 90 lying flat on the floor. The pose is a card hinged on the floor
   line through the frame's `ground` point and tipped that far back: a pixel `up` px
@@ -762,13 +782,18 @@ single Pixi `ParticleContainer` (one `Particle` per layer).
   LPC has no drawing of a body falling away from the camera, so *fall forward* facing
   away (and the deaths that go on as it does) has none. A pose falling towards the
   camera is drawn as LPC's `hurt` is, the body behind its `ground` point (the feet
-  slide back), so it tips away too. A pose turned in the
-  screen plane has none: every layer the same `r`, not a whole turn (`sharedTurn` in
-  [`ground.ts`](../../sources/extended/ground.ts)), around one pivot (`at + xy +
-  pivot`, the same for every layer) at the feet, lift included; it lies sideways, its
-  image height its height above the floor, and a reader finds where the turned pose
-  meets the floor at that pivot. The fall, death and blast generators write `tilt` on
-  their frames; the export writes LPC's own frames' from `LPC_TILT`.
+  slide back), so it tips away too. A pose turned in the screen plane has none, it has
+  a `turn`. The fall, death and blast generators write `tilt` on their frames; the
+  export writes LPC's own frames' from `LPC_TILT`.
+- `turn` on a frame (degrees clockwise, negative counter-clockwise; absent when the
+  pose is not turned): the whole pose turned in the screen plane as one image, about the
+  action's `ground` point. Every layer has that `r`, not a whole turn, around one pivot
+  (`at + xy + pivot`, the same for every layer; `sharedTurn` in
+  [`ground.ts`](../../sources/extended/ground.ts)): the side falls, the deaths and
+  blasts lying sideways. It lies sideways, its image height its height above the floor,
+  and resting on its anchor it meets the floor on the ground row. The export writes it
+  from the definition's layers, before any layer is pre-turned into a piece (which drops
+  its `r`).
 
 **Lighting maps.** The ZIP and the `.lpc` carry two more PNGs with exactly the size and
 rects of the atlas (`meta.maps`), so a piece's UVs read them too:
@@ -840,7 +865,7 @@ the same files as **ZIP: PNG + extended JSON**
 ```text
 lpc.json                       { "format": "lpc", "version": 2,
                                  "doc": "character-extended.json", "character": "character.json" }
-character-extended.json        the extended JSON (format "lpc-extended", version 3)
+character-extended.json        the extended JSON (format "lpc-extended", version 4)
 character-extended.png         the atlas (meta.image)
 character-extended-normal.png  the lighting maps (meta.maps), same layout as the atlas
 character-extended-height.png
@@ -1162,8 +1187,9 @@ frames 1-3. The last frame (held) moves no more.
 ### Blast knock-back in a game
 
 The three blast actions draw a body thrown up, flying and landing **where it is**:
-none of their frames moves the body across the ground. The game moves the
-character (its `x`, `y`) along the flight, as far and as fast as it wants, and
+none of their frames moves the body across the ground or lifts it off it (every frame
+rests on the anchor). The game moves the character (its `x`, `y`, and its height:
+the heights the definition draws, above) along the flight, as far and as fast as it wants, and
 picks the direction closest to the way it flies (away from the blast). It starts
 moving once the launch's first frame (the jolt, the feet still on the ground) is
 over, so the body does not slide along the ground, and stops on the hit:
@@ -1202,10 +1228,11 @@ for the female one), and a pixel's height above the floor is how far it is above
 point (`meta.camera`; lying flat facing the camera, `tilt` 90), so a shadow can be
 placed under the body from the frame itself.
 
-The body is drawn above its place on the ground by its height: 0 standing and lying,
-8, 12 and 14 px in the launch, 13-16 px flying (from the side), 12-16 (facing the
-camera or away from it), 11 px dropping, a pixel into the ground on the hit and 3 px
-on the bounce. The lying body is *fall forward*'s: from the side (and away from the
+The definition draws the body above its place on the ground by its height: 0 standing
+and lying, 8, 12 and 14 px in the launch, 13-16 px flying (from the side), 12-16 (facing
+the camera or away from it), 11 px dropping, a pixel into the ground on the hit and 3 px
+on the bounce. The export rests every frame on the anchor (version 4), so the game lifts
+the character by those heights while it plays them (its own height above the floor). The lying body is *fall forward*'s: from the side (and away from the
 camera, lying as when falling left) it lies across the ground point, in the middle of
 the cell, and it flies there too (moved so that lying it would have its head on the
 last frame's); facing the camera it is LPC's `hurt`, whose head lies on that point

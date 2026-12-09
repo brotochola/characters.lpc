@@ -71,10 +71,10 @@ const doc = {
   credits: [],
 } as unknown as ExtendedDocument;
 
-test("version 3: frames once, LPC names first, actions as steps", () => {
+test("version 4: frames once, LPC names first, actions as steps", () => {
   const file = toFileDocument(doc);
   assert.equal(file.version, EXTENDED_FORMAT_VERSION);
-  assert.equal(EXTENDED_FORMAT_VERSION, 3);
+  assert.equal(EXTENDED_FORMAT_VERSION, 4);
   assert.deepEqual(Object.keys(file.frames), [
     "walk_down_0",
     "walk_down_1",
@@ -94,7 +94,7 @@ test("version 3: frames once, LPC names first, actions as steps", () => {
   ]);
 });
 
-test("readers resolve version 3 and still read version 2", () => {
+test("readers resolve version 4 and still read version 2", () => {
   const resolved = resolveExtendedDocument(
     JSON.parse(JSON.stringify(toFileDocument(doc))),
   );
@@ -120,7 +120,7 @@ test("readers resolve version 3 and still read version 2", () => {
   );
 });
 
-test("the Pixi reader resolves version 3 the same way", () => {
+test("the Pixi reader resolves version 4 the same way", () => {
   const html = readFileSync(
     new URL("../../../tools/extended-viewer/index.html", import.meta.url),
     "utf8",
@@ -157,11 +157,12 @@ test("tilt: LPC's hurt frames by name, the definitions' own, conflicts reported"
             { t: 1, layers: [{ p: "stand", y: -3 }], tilt: 90 },
             // LPC's hurt_5 again, its tilt said: the same frame
             { t: 1, layers: [{ p: "hurt_5" }], tilt: 90 },
-            // turned in the screen plane (lying sideways): no tilt
-            { t: 1, layers: [{ p: "stand", r: 90 }] },
+            // turned in the screen plane (lying sideways): no tilt, a turn
+            { t: 1, layers: [{ p: "stand", r: 90 }], turn: 90 },
           ],
-          // the same drawing with another tilt: a conflict, the first value kept
+          // the same drawing with another tilt or turn: a conflict, the first value kept
           up: [{ t: 1, layers: [{ p: "hurt_4" }], tilt: 90 }],
+          right: [{ t: 1, layers: [{ p: "stand", r: 90 }] }],
         },
       },
       hurt: {
@@ -188,13 +189,19 @@ test("tilt: LPC's hurt frames by name, the definitions' own, conflicts reported"
   assert.equal(file.actions.fall.directions.down[1].f, "hurt_5");
   assert.deepEqual(file.frames.fall_down_2, {
     layers: [{ p: "stand", r: 90 }],
+    turn: 90,
   });
   assert.equal(file.actions.hurt.directions.down[0].f, "hurt_5");
-  assert.deepEqual(conflicts, ["hurt_4: tilt 45, fall_up_0 wants 90"]);
-  // readers keep it
+  assert.deepEqual(conflicts, [
+    "hurt_4: tilt 45, fall_up_0 wants 90",
+    "fall_down_2: turn 90, fall_right_0 wants 0",
+  ]);
+  // readers keep them
   const resolved = resolveExtendedDocument(JSON.parse(JSON.stringify(file)));
   assert.equal(resolved.actions.fall.directions.down[0].tilt, 90);
+  assert.equal(resolved.actions.fall.directions.down[0].turn, undefined);
   assert.equal(resolved.actions.fall.directions.down[2].tilt, undefined);
+  assert.equal(resolved.actions.fall.directions.down[2].turn, 90);
   assert.equal(resolved.actions.hurt.directions.down[0].tilt, 90);
 });
 
