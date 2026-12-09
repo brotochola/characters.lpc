@@ -644,10 +644,12 @@ Two things keep transparent pixels from showing between pieces:
   "frames": {
     "walk_down_0": { "layers": [ { "p": "walk_down_0.body" }, { "p": "walk_down_0.head" } ] },
     "walk_down_1": { "layers": [ { "p": "walk_down_1.body" }, { "p": "walk_down_1.head" } ] },
-    "hurt_5":      { "layers": [ { "p": "hurt_5" } ], "tilt": 90 },  // lying flat
+    "hurt_5":      { "layers": [ { "p": "hurt_5" } ], "tilt": 90,   // lying flat
+                     "shadow": { "view": "fromCamera" } },
     "fall_forward_right_5": {                          // lying sideways
       "layers": [ { "p": "thrust_up_5.lower", "x": -28, "y": -11, "r": 90 }, … ],
-      "turn": 90
+      "turn": 90,
+      "shadow": { "view": "fromCamera" }               // cast as the camera sees it
     },
     "shotgun_shoot_right_0": {
       "layers": [                                      // draw order
@@ -794,6 +796,14 @@ single Pixi `ParticleContainer` (one `Particle` per layer).
   and resting on its anchor it meets the floor on the ground row. The export writes it
   from the definition's layers, before any layer is pre-turned into a piece (which drops
   its `r`).
+- `shadow` on a frame, `{ "view": "fromCamera" }` (absent: `"fromLight"`): how a game's
+  lights cast it. A game may cast each light's shadow from the action's direction that
+  faces that light (a lamp to a character's side casts its profile); a body lying on the
+  floor has no such views, as the other directions' frames lie another way, so its frame
+  says to cast it as the camera sees it. The export writes it on every frame with a
+  `tilt` of 45° or more or a `turn` of 45° or more either way
+  (`SHADOW_FROM_CAMERA_DEGREES`, `shadowFromCamera` in
+  [`document.ts`](../../sources/extended/document.ts)).
 
 **Lighting maps.** The ZIP and the `.lpc` carry two more PNGs with exactly the size and
 rects of the atlas (`meta.maps`), so a piece's UVs read them too:

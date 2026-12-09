@@ -347,6 +347,16 @@ export type ExtendedFileFrame = {
    * floor on the ground row.
    */
   turn?: number;
+  /**
+   * How a game's lights should cast the frame. `view: "fromCamera"`: as the camera sees
+   * it, not as the action's direction that faces the light: the other directions' frames
+   * of a body lying on the floor are other drawings (the head another way), so a light
+   * that picked one would cast another body. The export writes it on every frame gone over
+   * (`tilt`) or turned (`turn`) `SHADOW_FROM_CAMERA_DEGREES` or more
+   * (`shadowFromCamera` in document.ts); `"fromLight"` (the default, absent) casts the
+   * direction that faces each light.
+   */
+  shadow?: { view: "fromCamera" | "fromLight" };
 };
 
 /** A step of an action: the frame it shows, for how long, and the events it fires. */

@@ -1,7 +1,11 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { toFileDocument } from "../../../sources/extended/document.ts";
+import {
+  SHADOW_FROM_CAMERA_DEGREES,
+  shadowFromCamera,
+  toFileDocument,
+} from "../../../sources/extended/document.ts";
 import { sharedTurn } from "../../../sources/extended/ground.ts";
 import {
   EXTENDED_FORMAT_VERSION,
@@ -180,16 +184,20 @@ test("tilt: LPC's hurt frames by name, the definitions' own, conflicts reported"
   const conflicts: string[] = [];
   const file = toFileDocument(lying, { conflicts });
   assert.deepEqual(file.frames.hurt_3, { layers: [{ p: "hurt_3" }] });
-  assert.deepEqual(file.frames.hurt_4, { layers: [{ p: "hurt_4" }], tilt: 45 });
-  assert.deepEqual(file.frames.hurt_5, { layers: [{ p: "hurt_5" }], tilt: 90 });
+  // lying (a tilt or a turn of 45 degrees or more): cast as the camera sees it
+  const fromCamera = { shadow: { view: "fromCamera" } };
+  assert.deepEqual(file.frames.hurt_4, { layers: [{ p: "hurt_4" }], tilt: 45, ...fromCamera });
+  assert.deepEqual(file.frames.hurt_5, { layers: [{ p: "hurt_5" }], tilt: 90, ...fromCamera });
   assert.deepEqual(file.frames.fall_down_0, {
     layers: [{ p: "stand", y: -3 }],
     tilt: 90,
+    ...fromCamera,
   });
   assert.equal(file.actions.fall.directions.down[1].f, "hurt_5");
   assert.deepEqual(file.frames.fall_down_2, {
     layers: [{ p: "stand", r: 90 }],
     turn: 90,
+    ...fromCamera,
   });
   assert.equal(file.actions.hurt.directions.down[0].f, "hurt_5");
   assert.deepEqual(conflicts, [
@@ -226,4 +234,12 @@ test("sharedTurn: the whole drawing turned in the screen plane", () => {
     null,
   );
   assert.equal(sharedTurn([{ p: "a", r: -720 }]), null);
+});
+
+test("shadowFromCamera: a tilt or a turn either way of 45 degrees or more lies on the floor", () => {
+  assert.equal(SHADOW_FROM_CAMERA_DEGREES, 45);
+  for (const [tilt, turn] of [[45, 0], [90, 0], [0, 45], [0, -45], [0, 90], [0, -90], [0, 180], [0, 315], [0, -270]])
+    assert.equal(shadowFromCamera(tilt, turn), true, `tilt ${tilt}, turn ${turn}`);
+  for (const [tilt, turn] of [[0, 0], [44, 0], [0, 44], [0, -44], [0, 360], [0, 330], [0, -720]])
+    assert.equal(shadowFromCamera(tilt, turn), false, `tilt ${tilt}, turn ${turn}`);
 });

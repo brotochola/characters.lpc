@@ -72,6 +72,18 @@ function canonicalLayer(l: ExtendedLayer): ExtendedLayer {
   return out;
 }
 
+/**
+ * A frame gone over (`tilt`) or turned in the screen plane (`turn`, either way) this far,
+ * in degrees, lies on the floor: its file frame says `shadow: { view: "fromCamera" }`.
+ */
+export const SHADOW_FROM_CAMERA_DEGREES = 45;
+
+/** Whether a frame of that `tilt` and `turn` lies on the floor (SHADOW_FROM_CAMERA_DEGREES). */
+export function shadowFromCamera(tilt: number, turn: number): boolean {
+  const t = ((((turn % 360) + 540) % 360) - 180);
+  return tilt >= SHADOW_FROM_CAMERA_DEGREES || Math.abs(t) >= SHADOW_FROM_CAMERA_DEGREES;
+}
+
 export type FileDocumentOptions = {
   /**
    * Filled with a line per frame two of its uses give a different `tilt` or `turn` (the
@@ -86,7 +98,8 @@ export type FileDocumentOptions = {
  * frames shared, the first name kept), and actions as steps `{ f, t, events }`. A frame
  * gone over away from the camera carries its `tilt`: the definition frame's, or for LPC's
  * standard frames `LPC_TILT` (a step that gives none takes the known frame's). A frame
- * turned in the screen plane carries its `turn` (`mapLayers` in atlas.ts).
+ * turned in the screen plane carries its `turn` (`mapLayers` in atlas.ts). A frame lying
+ * on the floor (`shadowFromCamera`) says `shadow: { view: "fromCamera" }`.
  */
 export function toFileDocument(
   doc: ExtendedDocument,
@@ -130,6 +143,9 @@ export function toFileDocument(
       ...(points && { points }),
       ...(tilt && { tilt }),
       ...(turn && { turn }),
+      ...(shadowFromCamera(tilt ?? 0, turn) && {
+        shadow: { view: "fromCamera" as const },
+      }),
     };
     byKey.set(key, id);
     return id;
