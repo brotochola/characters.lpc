@@ -43,7 +43,9 @@ keeps every item and animation of the generator and adds:
   with the arm out towards the target); with every gun, *aim* standing (breathing)
   and *aim walk* forwards or backwards (the aimed upper body, gun in hand, one rigid
   block over LPC's walk legs, so the head does not bob), and a melee strike: a
-  rifle-butt jab with the long guns, a pistol-whip with the handguns; plus *fall forward* and *fall backward* in the 4 directions, made only
+  rifle-butt jab with the long guns, a pistol-whip with the handguns; a bazooka (a
+  shoulder-fired rocket launcher: carried at low ready, raised to the shoulder, aimed
+  standing or walking, one shot with its backblast, lowered); plus *fall forward* and *fall backward* in the 4 directions, made only
   of frames already in the sheet, rotated, mirrored and composed (no new pixels),
   and the character cut into a dozen pieces (`parts.blown` in the export) for a
   game to blow apart with its own particle system; and three gunshot deaths:
@@ -115,8 +117,8 @@ keeps every item and animation of the generator and adds:
 
 To dress a character as an officer of the Buenos Aires City Police, paste one of
 these fragments after the generator's address (for example
-`http://localhost:5173/` + fragment). The extended shotgun, M16, AK47, pistol and
-revolver actions are added to any male or female character, so these officers get
+`http://localhost:5173/` + fragment). The extended shotgun, M16, AK47, pistol,
+revolver and bazooka actions are added to any male or female character, so these officers get
 them too.
 
 | Uniform | Body | Fragment |
