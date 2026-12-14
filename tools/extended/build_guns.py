@@ -2,8 +2,9 @@
 """
 Authoring tool for the extended weapon actions: walk, run and shoot with a
 shotgun, an M16, an AK47, a pistol and a revolver, aim with each (standing, and walking
-forwards or backwards) and strike with it (a rifle-butt jab with the long guns, a
-pistol-whip with the handguns), in the 4 directions, for male and female.
+forwards or backwards), raise it from the carry to the aim and lower it again, and strike
+with it (a rifle-butt jab with the long guns, a pistol-whip with the handguns), in the 4
+directions, for male and female.
 
 For each weapon it writes, from the LPC base sprites in `spritesheets/`:
   * spritesheets/extended/<weapon>.png          – prop atlas (side view, pre-rotated
@@ -1395,6 +1396,79 @@ class Author:
         self.pieces[walk] = rec
         return walk
 
+    # ------------------------------------------------------------- raising the gun to aim
+    def raise_to_aim(self, walk, aim, lower=False):
+        """From carrying to aiming (`RAISE`): the `<w>_walk` frame closest to standing
+        (`RAISE_FROM`, pixel for pixel), two in-betweens on LPC's archer raising the bow arm
+        (`raise_step`: the gun in the fist that rises, turned from the carry towards the aim)
+        and the aim's first frame (pixel for pixel, so the shot follows without a pop).
+        `lower`: the same frames reversed, back to the walk frame."""
+        hand = bool(self.spec.get("hand"))
+        ms = RAISE_MS["hand" if hand else "long"]
+        out = {}
+        for d in DIRS:
+            steps = RAISE["hand" if hand else "long"]["right" if d == "left" else d]
+            first = walk["directions"][d][RAISE_FROM[d] - 1]
+            frames = [{"layers": [dict(l) for l in first["layers"]], "points": dict(first["points"])}]
+            for step in steps:
+                layers, muzzle = self.raise_step(d, step)
+                frames.append({"layers": layers, "points": {"muzzle": muzzle}})
+            last = aim["directions"][d][0]
+            frames.append({"layers": [dict(l) for l in last["layers"]], "points": dict(last["points"])})
+            if lower:
+                frames = frames[::-1]
+            seq = [{"t": t, **fr} for t, fr in zip(ms[::-1] if lower else ms, frames)]
+            seq[-1]["events"] = ["lowered" if lower else "ready"]
+            out[d] = seq
+        label = RAISE_LABELS["lower" if lower else "raise"].format(self.spec["label"])
+        return {"label": label, "loop": False, "directions": out}
+
+    def raise_step(self, d, step):
+        """An in-between of the raise: LPC frame `f` as drawn, the gun in the fist found
+        near `hint` (male, facing right or the viewer). `side`: the side view turned `a`
+        degrees with its grip (a long gun: the handguard, where the support hand holds it
+        when aiming) on the fist, that fist drawn again over it; `front` / `back`: the gun
+        seen from its muzzle or its butt, its grip (a handgun) or centre (a long gun) on
+        the fist moved by `at`, `behind` the body or in front of it. The layers and the
+        muzzle."""
+        T = (step["f"][0], d, step["f"][1])
+        s = -1 if d == "left" else 1
+        hint = step["hint"] if s > 0 else (63 - step["hint"][0], step["hint"][1])
+        F = find_fist(self.bt, *T, hint)
+        body, head = self.frame_parts(T)
+        hand = bool(self.spec.get("hand"))
+        view = step["view"]
+        ox, oy = step.get("at", (0, 0))
+        if view == "side":
+            gx, gy = self.spec["grip"]
+            if hand:
+                prop = self.view(step["a"])
+                guns = [self.gun_layer(prop, F, s)]
+                muzzle = self.hand_muzzle(step["a"], F, s)
+            else:
+                guns, G = self.side_gun(step["a"], F, s, (gx + SIDE_REACH, gy + SIDE_LIFT))
+                mx, my = self.spec["muzzle"]
+                muzzle = self.art_point(step["a"], G, s, (gx + mx, gy + my))
+            r = fist_rect(F)
+            extra = {"whole": [r]} if r[1] < mask_reference(self.bt)["rows"][0] else {}
+            fist = L(self.named(pname(*T, "gunhand"), "arms", *T, rects=[r], **extra))
+            return body + head + guns + [fist], muzzle
+        C = (F[0] + ox, F[1] + oy)
+        if view == "aim":                       # a long gun aimed at the viewer, leaning
+            prop = self.prop("aim"); _, pv = self.props[prop]
+            muzzle = self.aim_muzzle(C)
+        elif view == "front":                   # a handgun, muzzle at the viewer
+            prop = f"{self.w}_front"; _, pv = self.props[prop]
+            bx, by = self.spec["bore"]
+            muzzle = [C[0] - pv[0] + bx, C[1] - pv[1] + by]
+        else:                                   # muzzle away from the viewer
+            prop = f"{self.w}_back"; img, pv = self.props[prop]
+            muzzle = [C[0], C[1] - pv[1]] if hand else [C[0], C[1] - img.shape[0] // 2]
+        gun = L(prop, C[0] - pv[0], C[1] - pv[1])
+        if step.get("behind"):
+            return [gun] + body + head, muzzle
+        return body + [gun] + head, muzzle
+
     # ------------------------------------------------------------- melee with the gun
     def whole_frame(self, anim, d, f):
         """A whole frame of the standard sheet, with the recipe (the pivot) another
@@ -1842,6 +1916,45 @@ STRAFE = {
 # direction keep bits of their swinging arms (sleeve cuffs) at the hips. A game strafes
 # with `<w>_aim_walk` while the sprite moves across.
 STRAFE_ACTIONS = False
+# Raising the gun to aim (`<w>_raise`) and lowering it (`<w>_lower`, the same frames
+# reversed): from the `<w>_walk` frame closest to standing (`RAISE_FROM`: LPC's walk frame,
+# the legs nearest to `walk_*_0`; `<w>_walk` frame RAISE_FROM - 1), two in-betweens on
+# LPC's archer raising the bow arm (`shoot_*_2..5`), and the aim's first frame. `hint`:
+# the fist (male, facing right or the viewer); `a`: the side view's angle (muzzle down
+# when positive); `at`: the gun's grip or centre from the fist.
+RAISE_FROM = {"up": 1, "down": 1, "right": 8, "left": 8}
+RAISE_MS = {"hand": (60, 70, 70, 90), "long": (70, 80, 80, 100)}
+RAISE_LABELS = {"raise": "{} raise to aim", "lower": "{} lower from aim"}
+RAISE = {
+    "long": {
+        "right": [
+            dict(f=("shoot", 2), hint=(46, 41), view="side", a=14),
+            dict(f=("shoot", 3), hint=(48, 38), view="side", a=6),
+        ],
+        "down": [
+            dict(f=("shoot", 4), hint=(33, 43), view="aim", at=(-5, 0)),
+            dict(f=("shoot", 5), hint=(33, 42), view="aim", at=(-6, -1)),
+        ],
+        "up": [
+            dict(f=("shoot", 4), hint=(44, 40), view="back", at=(-4, -16), behind=True),
+            dict(f=("shoot", 5), hint=(41, 31), view="back", at=(-1, -16), behind=True),
+        ],
+    },
+    "hand": {
+        "right": [
+            dict(f=("shoot", 2), hint=(46, 41), view="side", a=45),
+            dict(f=("shoot", 3), hint=(48, 38), view="side", a=20),
+        ],
+        "down": [
+            dict(f=("shoot", 2), hint=(20, 43), view="front"),
+            dict(f=("shoot", 3), hint=(19, 38), view="front"),
+        ],
+        "up": [
+            dict(f=("shoot", 4), hint=(44, 40), view="back", behind=True),
+            dict(f=("shoot", 5), hint=(41, 31), view="back", behind=True),
+        ],
+    },
+}
 # Rifle-butt strike (long guns), 6 steps: the aiming pose (None), then from the side LPC's
 # spear thrust with the gun turned round in both hands, the stock leading: pulled back
 # (the torso back: `dx`), the jab (a smear behind the stock), the hit (the lunge, the torso
@@ -2048,10 +2161,13 @@ def build_weapon(w):
         if STRAFE_ACTIONS:
             for side in ("right", "left"):
                 actions[f"{w}_aim_strafe_{side}"] = a.aim_walk(AIM_WALK_MS, strafe=side)
-        if spec.get("hand"):
-            actions[f"{w}_whip"] = a.whip()
-        else:
-            actions[f"{w}_butt"] = a.butt()
+        melee = f"{w}_whip" if spec.get("hand") else f"{w}_butt"
+        strike = a.whip() if spec.get("hand") else a.butt()
+        # from carrying to aiming and back, listed before the strike; written after it,
+        # so the pieces and views it adds come after the older ones
+        actions[f"{w}_raise"] = a.raise_to_aim(actions[f"{w}_walk"], actions[f"{w}_aim"])
+        actions[f"{w}_lower"] = a.raise_to_aim(actions[f"{w}_walk"], actions[f"{w}_aim"], lower=True)
+        actions[melee] = strike
         body_types[bt] = {"pieces": a.pieces, "actions": actions}
     # only the views some frame draws go in the atlas
     used = {layer["p"] for bt in body_types.values() for act in bt["actions"].values()

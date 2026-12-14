@@ -56,12 +56,20 @@
         "rect": [64, 20, 7, 3],
         "pivot": [0, 0]
       },
+      "shotgun_r14": {
+        "rect": [73, 20, 26, 11],
+        "pivot": [17, 7]
+      },
+      "shotgun_r6": {
+        "rect": [101, 20, 26, 8],
+        "pivot": [17, 5]
+      },
       "shotgun_smear_butt_left_female": {
-        "rect": [73, 20, 7, 3],
+        "rect": [0, 48, 7, 3],
         "pivot": [0, 0]
       },
       "shotgun_smear_butt_right_female": {
-        "rect": [82, 20, 7, 3],
+        "rect": [9, 48, 7, 3],
         "pivot": [0, 0]
       }
     },
@@ -71,9 +79,7 @@
         "notes": "Pump shotgun, pre-rotated variants, pump and shell drawn for the extended actions.",
         "authors": ["brotochola"],
         "licenses": ["CC-BY-SA 3.0", "GPL 3.0"],
-        "urls": [
-          "https://github.com/brotochola/characters.lpc"
-        ]
+        "urls": ["https://github.com/brotochola/characters.lpc"]
       }
     ]
   },
@@ -123,6 +129,16 @@
     {
       "id": "shotgun_aim_back",
       "label": "Shotgun aim walk backwards",
+      "bake": false
+    },
+    {
+      "id": "shotgun_raise",
+      "label": "Shotgun raise to aim",
+      "bake": false
+    },
+    {
+      "id": "shotgun_lower",
+      "label": "Shotgun lower from aim",
       "bake": false
     },
     {
@@ -2680,6 +2696,320 @@
           "dir": "right",
           "frame": 1,
           "cut": 44
+        },
+        "shoot_up_4.body": {
+          "kind": "body",
+          "anim": "shoot",
+          "dir": "up",
+          "frame": 4,
+          "erase": [],
+          "fill": 6
+        },
+        "shoot_up_4.headback": {
+          "kind": "headback",
+          "anim": "shoot",
+          "dir": "up",
+          "frame": 4,
+          "fill": 6
+        },
+        "shoot_up_4.gearback": {
+          "kind": "gearback",
+          "anim": "shoot",
+          "dir": "up",
+          "frame": 4,
+          "fill": 6
+        },
+        "shoot_up_4.gear": {
+          "kind": "gear",
+          "anim": "shoot",
+          "dir": "up",
+          "frame": 4,
+          "fill": 6
+        },
+        "shoot_up_4.head": {
+          "kind": "head",
+          "anim": "shoot",
+          "dir": "up",
+          "frame": 4
+        },
+        "shoot_up_5.body": {
+          "kind": "body",
+          "anim": "shoot",
+          "dir": "up",
+          "frame": 5,
+          "erase": [],
+          "fill": 6
+        },
+        "shoot_up_5.headback": {
+          "kind": "headback",
+          "anim": "shoot",
+          "dir": "up",
+          "frame": 5,
+          "fill": 6
+        },
+        "shoot_up_5.gearback": {
+          "kind": "gearback",
+          "anim": "shoot",
+          "dir": "up",
+          "frame": 5,
+          "fill": 6
+        },
+        "shoot_up_5.gear": {
+          "kind": "gear",
+          "anim": "shoot",
+          "dir": "up",
+          "frame": 5,
+          "fill": 6
+        },
+        "shoot_up_5.head": {
+          "kind": "head",
+          "anim": "shoot",
+          "dir": "up",
+          "frame": 5
+        },
+        "shoot_left_2.body": {
+          "kind": "body",
+          "anim": "shoot",
+          "dir": "left",
+          "frame": 2,
+          "erase": [],
+          "fill": 6
+        },
+        "shoot_left_2.headback": {
+          "kind": "headback",
+          "anim": "shoot",
+          "dir": "left",
+          "frame": 2,
+          "fill": 6
+        },
+        "shoot_left_2.gearback": {
+          "kind": "gearback",
+          "anim": "shoot",
+          "dir": "left",
+          "frame": 2,
+          "fill": 6
+        },
+        "shoot_left_2.gear": {
+          "kind": "gear",
+          "anim": "shoot",
+          "dir": "left",
+          "frame": 2,
+          "fill": 6
+        },
+        "shoot_left_2.head": {
+          "kind": "head",
+          "anim": "shoot",
+          "dir": "left",
+          "frame": 2,
+          "onBody": 36
+        },
+        "shoot_left_2.gunhand": {
+          "kind": "arms",
+          "anim": "shoot",
+          "dir": "left",
+          "frame": 2,
+          "rects": [[14, 40, 23, 47]]
+        },
+        "shoot_left_3.body": {
+          "kind": "body",
+          "anim": "shoot",
+          "dir": "left",
+          "frame": 3,
+          "erase": [],
+          "fill": 6
+        },
+        "shoot_left_3.headback": {
+          "kind": "headback",
+          "anim": "shoot",
+          "dir": "left",
+          "frame": 3,
+          "fill": 6
+        },
+        "shoot_left_3.gearback": {
+          "kind": "gearback",
+          "anim": "shoot",
+          "dir": "left",
+          "frame": 3,
+          "fill": 6
+        },
+        "shoot_left_3.gear": {
+          "kind": "gear",
+          "anim": "shoot",
+          "dir": "left",
+          "frame": 3,
+          "fill": 6
+        },
+        "shoot_left_3.head": {
+          "kind": "head",
+          "anim": "shoot",
+          "dir": "left",
+          "frame": 3,
+          "onBody": 36
+        },
+        "shoot_left_3.gunhand": {
+          "kind": "arms",
+          "anim": "shoot",
+          "dir": "left",
+          "frame": 3,
+          "rects": [[12, 37, 21, 44]]
+        },
+        "shoot_down_4.body": {
+          "kind": "body",
+          "anim": "shoot",
+          "dir": "down",
+          "frame": 4,
+          "erase": [],
+          "fill": 6
+        },
+        "shoot_down_4.headback": {
+          "kind": "headback",
+          "anim": "shoot",
+          "dir": "down",
+          "frame": 4,
+          "fill": 6
+        },
+        "shoot_down_4.gearback": {
+          "kind": "gearback",
+          "anim": "shoot",
+          "dir": "down",
+          "frame": 4,
+          "fill": 6
+        },
+        "shoot_down_4.gear": {
+          "kind": "gear",
+          "anim": "shoot",
+          "dir": "down",
+          "frame": 4,
+          "fill": 6
+        },
+        "shoot_down_4.head": {
+          "kind": "head",
+          "anim": "shoot",
+          "dir": "down",
+          "frame": 4,
+          "onBody": 36
+        },
+        "shoot_down_5.body": {
+          "kind": "body",
+          "anim": "shoot",
+          "dir": "down",
+          "frame": 5,
+          "erase": [],
+          "fill": 6
+        },
+        "shoot_down_5.headback": {
+          "kind": "headback",
+          "anim": "shoot",
+          "dir": "down",
+          "frame": 5,
+          "fill": 6
+        },
+        "shoot_down_5.gearback": {
+          "kind": "gearback",
+          "anim": "shoot",
+          "dir": "down",
+          "frame": 5,
+          "fill": 6
+        },
+        "shoot_down_5.gear": {
+          "kind": "gear",
+          "anim": "shoot",
+          "dir": "down",
+          "frame": 5,
+          "fill": 6
+        },
+        "shoot_down_5.head": {
+          "kind": "head",
+          "anim": "shoot",
+          "dir": "down",
+          "frame": 5,
+          "onBody": 36
+        },
+        "shoot_right_2.body": {
+          "kind": "body",
+          "anim": "shoot",
+          "dir": "right",
+          "frame": 2,
+          "erase": [],
+          "fill": 6
+        },
+        "shoot_right_2.headback": {
+          "kind": "headback",
+          "anim": "shoot",
+          "dir": "right",
+          "frame": 2,
+          "fill": 6
+        },
+        "shoot_right_2.gearback": {
+          "kind": "gearback",
+          "anim": "shoot",
+          "dir": "right",
+          "frame": 2,
+          "fill": 6
+        },
+        "shoot_right_2.gear": {
+          "kind": "gear",
+          "anim": "shoot",
+          "dir": "right",
+          "frame": 2,
+          "fill": 6
+        },
+        "shoot_right_2.head": {
+          "kind": "head",
+          "anim": "shoot",
+          "dir": "right",
+          "frame": 2,
+          "onBody": 36
+        },
+        "shoot_right_2.gunhand": {
+          "kind": "arms",
+          "anim": "shoot",
+          "dir": "right",
+          "frame": 2,
+          "rects": [[41, 40, 50, 47]]
+        },
+        "shoot_right_3.body": {
+          "kind": "body",
+          "anim": "shoot",
+          "dir": "right",
+          "frame": 3,
+          "erase": [],
+          "fill": 6
+        },
+        "shoot_right_3.headback": {
+          "kind": "headback",
+          "anim": "shoot",
+          "dir": "right",
+          "frame": 3,
+          "fill": 6
+        },
+        "shoot_right_3.gearback": {
+          "kind": "gearback",
+          "anim": "shoot",
+          "dir": "right",
+          "frame": 3,
+          "fill": 6
+        },
+        "shoot_right_3.gear": {
+          "kind": "gear",
+          "anim": "shoot",
+          "dir": "right",
+          "frame": 3,
+          "fill": 6
+        },
+        "shoot_right_3.head": {
+          "kind": "head",
+          "anim": "shoot",
+          "dir": "right",
+          "frame": 3,
+          "onBody": 36
+        },
+        "shoot_right_3.gunhand": {
+          "kind": "arms",
+          "anim": "shoot",
+          "dir": "right",
+          "frame": 3,
+          "rects": [[43, 37, 52, 44]]
         }
       },
       "actions": {
@@ -11350,6 +11680,1220 @@
                 "points": {
                   "muzzle": [53, 32]
                 }
+              }
+            ]
+          }
+        },
+        "shotgun_raise": {
+          "label": "Shotgun raise to aim",
+          "loop": false,
+          "directions": {
+            "up": [
+              {
+                "t": 70,
+                "layers": [
+                  {
+                    "p": "shotgun_rn30",
+                    "x": 10,
+                    "y": 29,
+                    "sx": -1
+                  },
+                  {
+                    "p": "walk_up_1.headback"
+                  },
+                  {
+                    "p": "thrust_up_2.gearback",
+                    "x": -1,
+                    "y": -1
+                  },
+                  {
+                    "p": "walk_up_1.lower"
+                  },
+                  {
+                    "p": "thrust_up_2.upper",
+                    "x": -1,
+                    "y": -1
+                  },
+                  {
+                    "p": "thrust_up_2.gear",
+                    "x": -1,
+                    "y": -1
+                  },
+                  {
+                    "p": "walk_up_1.head"
+                  }
+                ],
+                "points": {
+                  "muzzle": [19, 30]
+                }
+              },
+              {
+                "t": 80,
+                "layers": [
+                  {
+                    "p": "shotgun_back",
+                    "x": 36,
+                    "y": 16
+                  },
+                  {
+                    "p": "shoot_up_4.headback"
+                  },
+                  {
+                    "p": "shoot_up_4.gearback"
+                  },
+                  {
+                    "p": "shoot_up_4.body"
+                  },
+                  {
+                    "p": "shoot_up_4.gear"
+                  },
+                  {
+                    "p": "shoot_up_4.head"
+                  }
+                ],
+                "points": {
+                  "muzzle": [39, 16]
+                }
+              },
+              {
+                "t": 80,
+                "layers": [
+                  {
+                    "p": "shotgun_back",
+                    "x": 37,
+                    "y": 7
+                  },
+                  {
+                    "p": "shoot_up_5.headback"
+                  },
+                  {
+                    "p": "shoot_up_5.gearback"
+                  },
+                  {
+                    "p": "shoot_up_5.body"
+                  },
+                  {
+                    "p": "shoot_up_5.gear"
+                  },
+                  {
+                    "p": "shoot_up_5.head"
+                  }
+                ],
+                "points": {
+                  "muzzle": [40, 7]
+                }
+              },
+              {
+                "t": 100,
+                "layers": [
+                  {
+                    "p": "shotgun_back",
+                    "x": 37,
+                    "y": 6
+                  },
+                  {
+                    "p": "shoot_up_6.headback"
+                  },
+                  {
+                    "p": "shoot_up_6.gearback"
+                  },
+                  {
+                    "p": "spellcast_up_2.elbow",
+                    "x": 2
+                  },
+                  {
+                    "p": "shoot_up_6.aim-legs"
+                  },
+                  {
+                    "p": "shoot_up_6.aim-torso"
+                  },
+                  {
+                    "p": "shoot_up_6.gear"
+                  },
+                  {
+                    "p": "shoot_up_6.aim-arms"
+                  },
+                  {
+                    "p": "walk_up_0.hairfill-shoot6",
+                    "x": -1,
+                    "y": 1
+                  },
+                  {
+                    "p": "shoot_up_6.head"
+                  }
+                ],
+                "points": {
+                  "muzzle": [40, 6]
+                },
+                "events": ["ready"]
+              }
+            ],
+            "left": [
+              {
+                "t": 70,
+                "layers": [
+                  {
+                    "p": "walk_left_8.headback"
+                  },
+                  {
+                    "p": "thrust_left_1.gearback"
+                  },
+                  {
+                    "p": "walk_left_8.lower"
+                  },
+                  {
+                    "p": "thrust_left_1.upper"
+                  },
+                  {
+                    "p": "thrust_left_1.gear"
+                  },
+                  {
+                    "p": "thrust_left_1.fararm"
+                  },
+                  {
+                    "p": "shotgun_r20",
+                    "x": 6,
+                    "y": 37,
+                    "sx": -1
+                  },
+                  {
+                    "p": "thrust_left_1.gripfist"
+                  },
+                  {
+                    "p": "thrust_left_1.neararm"
+                  },
+                  {
+                    "p": "walk_left_8.head"
+                  }
+                ],
+                "points": {
+                  "muzzle": [14, 47]
+                }
+              },
+              {
+                "t": 80,
+                "layers": [
+                  {
+                    "p": "shoot_left_2.headback"
+                  },
+                  {
+                    "p": "shoot_left_2.gearback"
+                  },
+                  {
+                    "p": "shoot_left_2.body"
+                  },
+                  {
+                    "p": "shoot_left_2.gear"
+                  },
+                  {
+                    "p": "shoot_left_2.head"
+                  },
+                  {
+                    "p": "shotgun_r14",
+                    "x": 4,
+                    "y": 33,
+                    "sx": -1
+                  },
+                  {
+                    "p": "shoot_left_2.gunhand"
+                  }
+                ],
+                "points": {
+                  "muzzle": [12, 41]
+                }
+              },
+              {
+                "t": 80,
+                "layers": [
+                  {
+                    "p": "shoot_left_3.headback"
+                  },
+                  {
+                    "p": "shoot_left_3.gearback"
+                  },
+                  {
+                    "p": "shoot_left_3.body"
+                  },
+                  {
+                    "p": "shoot_left_3.gear"
+                  },
+                  {
+                    "p": "shoot_left_3.head"
+                  },
+                  {
+                    "p": "shotgun_r6",
+                    "x": 3,
+                    "y": 33,
+                    "sx": -1
+                  },
+                  {
+                    "p": "shoot_left_3.gunhand"
+                  }
+                ],
+                "points": {
+                  "muzzle": [11, 38]
+                }
+              },
+              {
+                "t": 100,
+                "layers": [
+                  {
+                    "p": "walk_left_0.aim-headback",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_left_4.gearback"
+                  },
+                  {
+                    "p": "shoot_left_6.aim-back"
+                  },
+                  {
+                    "p": "shoot_left_4.aim-legs"
+                  },
+                  {
+                    "p": "shoot_left_4.aim-torso"
+                  },
+                  {
+                    "p": "shoot_left_4.gear"
+                  },
+                  {
+                    "p": "shoot_left_4.aim-far"
+                  },
+                  {
+                    "p": "shoot_left_4.aim-near",
+                    "x": -8,
+                    "y": -2
+                  },
+                  {
+                    "p": "walk_left_0.aim-head",
+                    "x": 1
+                  },
+                  {
+                    "p": "shotgun",
+                    "x": 3,
+                    "y": 30,
+                    "sx": -1
+                  },
+                  {
+                    "p": "shotgun_forend",
+                    "x": 16,
+                    "y": 32,
+                    "sx": -1
+                  },
+                  {
+                    "p": "shoot_left_4.gunfist"
+                  },
+                  {
+                    "p": "shoot_left_4.aim-nearhand",
+                    "x": -8,
+                    "y": -2
+                  }
+                ],
+                "points": {
+                  "muzzle": [11, 31]
+                },
+                "events": ["ready"]
+              }
+            ],
+            "down": [
+              {
+                "t": 70,
+                "layers": [
+                  {
+                    "p": "walk_down_1.headback"
+                  },
+                  {
+                    "p": "spellcast_down_2.gearback"
+                  },
+                  {
+                    "p": "walk_down_1.lower"
+                  },
+                  {
+                    "p": "spellcast_down_2.upper"
+                  },
+                  {
+                    "p": "spellcast_down_2.gear"
+                  },
+                  {
+                    "p": "shotgun_r30",
+                    "x": 19,
+                    "y": 33
+                  },
+                  {
+                    "p": "spellcast_down_2.arms"
+                  },
+                  {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 4
+                  },
+                  {
+                    "p": "walk_down_1.head"
+                  }
+                ],
+                "points": {
+                  "muzzle": [42, 47]
+                }
+              },
+              {
+                "t": 80,
+                "layers": [
+                  {
+                    "p": "shoot_down_4.headback"
+                  },
+                  {
+                    "p": "shoot_down_4.gearback"
+                  },
+                  {
+                    "p": "shoot_down_4.body"
+                  },
+                  {
+                    "p": "shoot_down_4.gear"
+                  },
+                  {
+                    "p": "shotgun_aim",
+                    "x": 22,
+                    "y": 37
+                  },
+                  {
+                    "p": "shoot_down_4.head"
+                  }
+                ],
+                "points": {
+                  "muzzle": [31, 47]
+                }
+              },
+              {
+                "t": 80,
+                "layers": [
+                  {
+                    "p": "shoot_down_5.headback"
+                  },
+                  {
+                    "p": "shoot_down_5.gearback"
+                  },
+                  {
+                    "p": "shoot_down_5.body"
+                  },
+                  {
+                    "p": "shoot_down_5.gear"
+                  },
+                  {
+                    "p": "shotgun_aim",
+                    "x": 21,
+                    "y": 35
+                  },
+                  {
+                    "p": "shoot_down_5.head"
+                  }
+                ],
+                "points": {
+                  "muzzle": [30, 45]
+                }
+              },
+              {
+                "t": 100,
+                "layers": [
+                  {
+                    "p": "shoot_down_6.headback"
+                  },
+                  {
+                    "p": "shoot_down_6.gearback"
+                  },
+                  {
+                    "p": "shoot_down_6.aim-legs"
+                  },
+                  {
+                    "p": "shoot_down_6.aim-torso"
+                  },
+                  {
+                    "p": "shoot_down_6.gear"
+                  },
+                  {
+                    "p": "shoot_down_6.aim-arms"
+                  },
+                  {
+                    "p": "shotgun_aim",
+                    "x": 21,
+                    "y": 34
+                  },
+                  {
+                    "p": "shoot_down_6.head"
+                  }
+                ],
+                "points": {
+                  "muzzle": [30, 44]
+                },
+                "events": ["ready"]
+              }
+            ],
+            "right": [
+              {
+                "t": 70,
+                "layers": [
+                  {
+                    "p": "walk_right_8.headback"
+                  },
+                  {
+                    "p": "thrust_right_1.gearback"
+                  },
+                  {
+                    "p": "walk_right_8.lower"
+                  },
+                  {
+                    "p": "thrust_right_1.upper"
+                  },
+                  {
+                    "p": "thrust_right_1.gear"
+                  },
+                  {
+                    "p": "thrust_right_1.fararm"
+                  },
+                  {
+                    "p": "shotgun_r20",
+                    "x": 24,
+                    "y": 37
+                  },
+                  {
+                    "p": "thrust_right_1.gripfist"
+                  },
+                  {
+                    "p": "thrust_right_1.neararm"
+                  },
+                  {
+                    "p": "walk_right_8.head"
+                  }
+                ],
+                "points": {
+                  "muzzle": [49, 47]
+                }
+              },
+              {
+                "t": 80,
+                "layers": [
+                  {
+                    "p": "shoot_right_2.headback"
+                  },
+                  {
+                    "p": "shoot_right_2.gearback"
+                  },
+                  {
+                    "p": "shoot_right_2.body"
+                  },
+                  {
+                    "p": "shoot_right_2.gear"
+                  },
+                  {
+                    "p": "shoot_right_2.head"
+                  },
+                  {
+                    "p": "shotgun_r14",
+                    "x": 26,
+                    "y": 33
+                  },
+                  {
+                    "p": "shoot_right_2.gunhand"
+                  }
+                ],
+                "points": {
+                  "muzzle": [51, 41]
+                }
+              },
+              {
+                "t": 80,
+                "layers": [
+                  {
+                    "p": "shoot_right_3.headback"
+                  },
+                  {
+                    "p": "shoot_right_3.gearback"
+                  },
+                  {
+                    "p": "shoot_right_3.body"
+                  },
+                  {
+                    "p": "shoot_right_3.gear"
+                  },
+                  {
+                    "p": "shoot_right_3.head"
+                  },
+                  {
+                    "p": "shotgun_r6",
+                    "x": 27,
+                    "y": 33
+                  },
+                  {
+                    "p": "shoot_right_3.gunhand"
+                  }
+                ],
+                "points": {
+                  "muzzle": [52, 38]
+                }
+              },
+              {
+                "t": 100,
+                "layers": [
+                  {
+                    "p": "walk_right_0.aim-headback",
+                    "x": -1
+                  },
+                  {
+                    "p": "shoot_right_4.gearback"
+                  },
+                  {
+                    "p": "shoot_right_6.aim-back"
+                  },
+                  {
+                    "p": "shoot_right_4.aim-legs"
+                  },
+                  {
+                    "p": "shoot_right_4.aim-torso"
+                  },
+                  {
+                    "p": "shoot_right_4.gear"
+                  },
+                  {
+                    "p": "shoot_right_4.aim-far"
+                  },
+                  {
+                    "p": "shoot_right_4.aim-near",
+                    "x": 8,
+                    "y": -2
+                  },
+                  {
+                    "p": "walk_right_0.aim-head",
+                    "x": -1
+                  },
+                  {
+                    "p": "shotgun",
+                    "x": 27,
+                    "y": 30
+                  },
+                  {
+                    "p": "shotgun_forend",
+                    "x": 40,
+                    "y": 32
+                  },
+                  {
+                    "p": "shoot_right_4.gunfist"
+                  },
+                  {
+                    "p": "shoot_right_4.aim-nearhand",
+                    "x": 8,
+                    "y": -2
+                  }
+                ],
+                "points": {
+                  "muzzle": [52, 31]
+                },
+                "events": ["ready"]
+              }
+            ]
+          }
+        },
+        "shotgun_lower": {
+          "label": "Shotgun lower from aim",
+          "loop": false,
+          "directions": {
+            "up": [
+              {
+                "t": 100,
+                "layers": [
+                  {
+                    "p": "shotgun_back",
+                    "x": 37,
+                    "y": 6
+                  },
+                  {
+                    "p": "shoot_up_6.headback"
+                  },
+                  {
+                    "p": "shoot_up_6.gearback"
+                  },
+                  {
+                    "p": "spellcast_up_2.elbow",
+                    "x": 2
+                  },
+                  {
+                    "p": "shoot_up_6.aim-legs"
+                  },
+                  {
+                    "p": "shoot_up_6.aim-torso"
+                  },
+                  {
+                    "p": "shoot_up_6.gear"
+                  },
+                  {
+                    "p": "shoot_up_6.aim-arms"
+                  },
+                  {
+                    "p": "walk_up_0.hairfill-shoot6",
+                    "x": -1,
+                    "y": 1
+                  },
+                  {
+                    "p": "shoot_up_6.head"
+                  }
+                ],
+                "points": {
+                  "muzzle": [40, 6]
+                }
+              },
+              {
+                "t": 80,
+                "layers": [
+                  {
+                    "p": "shotgun_back",
+                    "x": 37,
+                    "y": 7
+                  },
+                  {
+                    "p": "shoot_up_5.headback"
+                  },
+                  {
+                    "p": "shoot_up_5.gearback"
+                  },
+                  {
+                    "p": "shoot_up_5.body"
+                  },
+                  {
+                    "p": "shoot_up_5.gear"
+                  },
+                  {
+                    "p": "shoot_up_5.head"
+                  }
+                ],
+                "points": {
+                  "muzzle": [40, 7]
+                }
+              },
+              {
+                "t": 80,
+                "layers": [
+                  {
+                    "p": "shotgun_back",
+                    "x": 36,
+                    "y": 16
+                  },
+                  {
+                    "p": "shoot_up_4.headback"
+                  },
+                  {
+                    "p": "shoot_up_4.gearback"
+                  },
+                  {
+                    "p": "shoot_up_4.body"
+                  },
+                  {
+                    "p": "shoot_up_4.gear"
+                  },
+                  {
+                    "p": "shoot_up_4.head"
+                  }
+                ],
+                "points": {
+                  "muzzle": [39, 16]
+                }
+              },
+              {
+                "t": 70,
+                "layers": [
+                  {
+                    "p": "shotgun_rn30",
+                    "x": 10,
+                    "y": 29,
+                    "sx": -1
+                  },
+                  {
+                    "p": "walk_up_1.headback"
+                  },
+                  {
+                    "p": "thrust_up_2.gearback",
+                    "x": -1,
+                    "y": -1
+                  },
+                  {
+                    "p": "walk_up_1.lower"
+                  },
+                  {
+                    "p": "thrust_up_2.upper",
+                    "x": -1,
+                    "y": -1
+                  },
+                  {
+                    "p": "thrust_up_2.gear",
+                    "x": -1,
+                    "y": -1
+                  },
+                  {
+                    "p": "walk_up_1.head"
+                  }
+                ],
+                "points": {
+                  "muzzle": [19, 30]
+                },
+                "events": ["lowered"]
+              }
+            ],
+            "left": [
+              {
+                "t": 100,
+                "layers": [
+                  {
+                    "p": "walk_left_0.aim-headback",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_left_4.gearback"
+                  },
+                  {
+                    "p": "shoot_left_6.aim-back"
+                  },
+                  {
+                    "p": "shoot_left_4.aim-legs"
+                  },
+                  {
+                    "p": "shoot_left_4.aim-torso"
+                  },
+                  {
+                    "p": "shoot_left_4.gear"
+                  },
+                  {
+                    "p": "shoot_left_4.aim-far"
+                  },
+                  {
+                    "p": "shoot_left_4.aim-near",
+                    "x": -8,
+                    "y": -2
+                  },
+                  {
+                    "p": "walk_left_0.aim-head",
+                    "x": 1
+                  },
+                  {
+                    "p": "shotgun",
+                    "x": 3,
+                    "y": 30,
+                    "sx": -1
+                  },
+                  {
+                    "p": "shotgun_forend",
+                    "x": 16,
+                    "y": 32,
+                    "sx": -1
+                  },
+                  {
+                    "p": "shoot_left_4.gunfist"
+                  },
+                  {
+                    "p": "shoot_left_4.aim-nearhand",
+                    "x": -8,
+                    "y": -2
+                  }
+                ],
+                "points": {
+                  "muzzle": [11, 31]
+                }
+              },
+              {
+                "t": 80,
+                "layers": [
+                  {
+                    "p": "shoot_left_3.headback"
+                  },
+                  {
+                    "p": "shoot_left_3.gearback"
+                  },
+                  {
+                    "p": "shoot_left_3.body"
+                  },
+                  {
+                    "p": "shoot_left_3.gear"
+                  },
+                  {
+                    "p": "shoot_left_3.head"
+                  },
+                  {
+                    "p": "shotgun_r6",
+                    "x": 3,
+                    "y": 33,
+                    "sx": -1
+                  },
+                  {
+                    "p": "shoot_left_3.gunhand"
+                  }
+                ],
+                "points": {
+                  "muzzle": [11, 38]
+                }
+              },
+              {
+                "t": 80,
+                "layers": [
+                  {
+                    "p": "shoot_left_2.headback"
+                  },
+                  {
+                    "p": "shoot_left_2.gearback"
+                  },
+                  {
+                    "p": "shoot_left_2.body"
+                  },
+                  {
+                    "p": "shoot_left_2.gear"
+                  },
+                  {
+                    "p": "shoot_left_2.head"
+                  },
+                  {
+                    "p": "shotgun_r14",
+                    "x": 4,
+                    "y": 33,
+                    "sx": -1
+                  },
+                  {
+                    "p": "shoot_left_2.gunhand"
+                  }
+                ],
+                "points": {
+                  "muzzle": [12, 41]
+                }
+              },
+              {
+                "t": 70,
+                "layers": [
+                  {
+                    "p": "walk_left_8.headback"
+                  },
+                  {
+                    "p": "thrust_left_1.gearback"
+                  },
+                  {
+                    "p": "walk_left_8.lower"
+                  },
+                  {
+                    "p": "thrust_left_1.upper"
+                  },
+                  {
+                    "p": "thrust_left_1.gear"
+                  },
+                  {
+                    "p": "thrust_left_1.fararm"
+                  },
+                  {
+                    "p": "shotgun_r20",
+                    "x": 6,
+                    "y": 37,
+                    "sx": -1
+                  },
+                  {
+                    "p": "thrust_left_1.gripfist"
+                  },
+                  {
+                    "p": "thrust_left_1.neararm"
+                  },
+                  {
+                    "p": "walk_left_8.head"
+                  }
+                ],
+                "points": {
+                  "muzzle": [14, 47]
+                },
+                "events": ["lowered"]
+              }
+            ],
+            "down": [
+              {
+                "t": 100,
+                "layers": [
+                  {
+                    "p": "shoot_down_6.headback"
+                  },
+                  {
+                    "p": "shoot_down_6.gearback"
+                  },
+                  {
+                    "p": "shoot_down_6.aim-legs"
+                  },
+                  {
+                    "p": "shoot_down_6.aim-torso"
+                  },
+                  {
+                    "p": "shoot_down_6.gear"
+                  },
+                  {
+                    "p": "shoot_down_6.aim-arms"
+                  },
+                  {
+                    "p": "shotgun_aim",
+                    "x": 21,
+                    "y": 34
+                  },
+                  {
+                    "p": "shoot_down_6.head"
+                  }
+                ],
+                "points": {
+                  "muzzle": [30, 44]
+                }
+              },
+              {
+                "t": 80,
+                "layers": [
+                  {
+                    "p": "shoot_down_5.headback"
+                  },
+                  {
+                    "p": "shoot_down_5.gearback"
+                  },
+                  {
+                    "p": "shoot_down_5.body"
+                  },
+                  {
+                    "p": "shoot_down_5.gear"
+                  },
+                  {
+                    "p": "shotgun_aim",
+                    "x": 21,
+                    "y": 35
+                  },
+                  {
+                    "p": "shoot_down_5.head"
+                  }
+                ],
+                "points": {
+                  "muzzle": [30, 45]
+                }
+              },
+              {
+                "t": 80,
+                "layers": [
+                  {
+                    "p": "shoot_down_4.headback"
+                  },
+                  {
+                    "p": "shoot_down_4.gearback"
+                  },
+                  {
+                    "p": "shoot_down_4.body"
+                  },
+                  {
+                    "p": "shoot_down_4.gear"
+                  },
+                  {
+                    "p": "shotgun_aim",
+                    "x": 22,
+                    "y": 37
+                  },
+                  {
+                    "p": "shoot_down_4.head"
+                  }
+                ],
+                "points": {
+                  "muzzle": [31, 47]
+                }
+              },
+              {
+                "t": 70,
+                "layers": [
+                  {
+                    "p": "walk_down_1.headback"
+                  },
+                  {
+                    "p": "spellcast_down_2.gearback"
+                  },
+                  {
+                    "p": "walk_down_1.lower"
+                  },
+                  {
+                    "p": "spellcast_down_2.upper"
+                  },
+                  {
+                    "p": "spellcast_down_2.gear"
+                  },
+                  {
+                    "p": "shotgun_r30",
+                    "x": 19,
+                    "y": 33
+                  },
+                  {
+                    "p": "spellcast_down_2.arms"
+                  },
+                  {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 4
+                  },
+                  {
+                    "p": "walk_down_1.head"
+                  }
+                ],
+                "points": {
+                  "muzzle": [42, 47]
+                },
+                "events": ["lowered"]
+              }
+            ],
+            "right": [
+              {
+                "t": 100,
+                "layers": [
+                  {
+                    "p": "walk_right_0.aim-headback",
+                    "x": -1
+                  },
+                  {
+                    "p": "shoot_right_4.gearback"
+                  },
+                  {
+                    "p": "shoot_right_6.aim-back"
+                  },
+                  {
+                    "p": "shoot_right_4.aim-legs"
+                  },
+                  {
+                    "p": "shoot_right_4.aim-torso"
+                  },
+                  {
+                    "p": "shoot_right_4.gear"
+                  },
+                  {
+                    "p": "shoot_right_4.aim-far"
+                  },
+                  {
+                    "p": "shoot_right_4.aim-near",
+                    "x": 8,
+                    "y": -2
+                  },
+                  {
+                    "p": "walk_right_0.aim-head",
+                    "x": -1
+                  },
+                  {
+                    "p": "shotgun",
+                    "x": 27,
+                    "y": 30
+                  },
+                  {
+                    "p": "shotgun_forend",
+                    "x": 40,
+                    "y": 32
+                  },
+                  {
+                    "p": "shoot_right_4.gunfist"
+                  },
+                  {
+                    "p": "shoot_right_4.aim-nearhand",
+                    "x": 8,
+                    "y": -2
+                  }
+                ],
+                "points": {
+                  "muzzle": [52, 31]
+                }
+              },
+              {
+                "t": 80,
+                "layers": [
+                  {
+                    "p": "shoot_right_3.headback"
+                  },
+                  {
+                    "p": "shoot_right_3.gearback"
+                  },
+                  {
+                    "p": "shoot_right_3.body"
+                  },
+                  {
+                    "p": "shoot_right_3.gear"
+                  },
+                  {
+                    "p": "shoot_right_3.head"
+                  },
+                  {
+                    "p": "shotgun_r6",
+                    "x": 27,
+                    "y": 33
+                  },
+                  {
+                    "p": "shoot_right_3.gunhand"
+                  }
+                ],
+                "points": {
+                  "muzzle": [52, 38]
+                }
+              },
+              {
+                "t": 80,
+                "layers": [
+                  {
+                    "p": "shoot_right_2.headback"
+                  },
+                  {
+                    "p": "shoot_right_2.gearback"
+                  },
+                  {
+                    "p": "shoot_right_2.body"
+                  },
+                  {
+                    "p": "shoot_right_2.gear"
+                  },
+                  {
+                    "p": "shoot_right_2.head"
+                  },
+                  {
+                    "p": "shotgun_r14",
+                    "x": 26,
+                    "y": 33
+                  },
+                  {
+                    "p": "shoot_right_2.gunhand"
+                  }
+                ],
+                "points": {
+                  "muzzle": [51, 41]
+                }
+              },
+              {
+                "t": 70,
+                "layers": [
+                  {
+                    "p": "walk_right_8.headback"
+                  },
+                  {
+                    "p": "thrust_right_1.gearback"
+                  },
+                  {
+                    "p": "walk_right_8.lower"
+                  },
+                  {
+                    "p": "thrust_right_1.upper"
+                  },
+                  {
+                    "p": "thrust_right_1.gear"
+                  },
+                  {
+                    "p": "thrust_right_1.fararm"
+                  },
+                  {
+                    "p": "shotgun_r20",
+                    "x": 24,
+                    "y": 37
+                  },
+                  {
+                    "p": "thrust_right_1.gripfist"
+                  },
+                  {
+                    "p": "thrust_right_1.neararm"
+                  },
+                  {
+                    "p": "walk_right_8.head"
+                  }
+                ],
+                "points": {
+                  "muzzle": [49, 47]
+                },
+                "events": ["lowered"]
               }
             ]
           }
@@ -15123,6 +16667,320 @@
           "dir": "right",
           "frame": 1,
           "cut": 44
+        },
+        "shoot_up_4.body": {
+          "kind": "body",
+          "anim": "shoot",
+          "dir": "up",
+          "frame": 4,
+          "erase": [],
+          "fill": 6
+        },
+        "shoot_up_4.headback": {
+          "kind": "headback",
+          "anim": "shoot",
+          "dir": "up",
+          "frame": 4,
+          "fill": 6
+        },
+        "shoot_up_4.gearback": {
+          "kind": "gearback",
+          "anim": "shoot",
+          "dir": "up",
+          "frame": 4,
+          "fill": 6
+        },
+        "shoot_up_4.gear": {
+          "kind": "gear",
+          "anim": "shoot",
+          "dir": "up",
+          "frame": 4,
+          "fill": 6
+        },
+        "shoot_up_4.head": {
+          "kind": "head",
+          "anim": "shoot",
+          "dir": "up",
+          "frame": 4
+        },
+        "shoot_up_5.body": {
+          "kind": "body",
+          "anim": "shoot",
+          "dir": "up",
+          "frame": 5,
+          "erase": [],
+          "fill": 6
+        },
+        "shoot_up_5.headback": {
+          "kind": "headback",
+          "anim": "shoot",
+          "dir": "up",
+          "frame": 5,
+          "fill": 6
+        },
+        "shoot_up_5.gearback": {
+          "kind": "gearback",
+          "anim": "shoot",
+          "dir": "up",
+          "frame": 5,
+          "fill": 6
+        },
+        "shoot_up_5.gear": {
+          "kind": "gear",
+          "anim": "shoot",
+          "dir": "up",
+          "frame": 5,
+          "fill": 6
+        },
+        "shoot_up_5.head": {
+          "kind": "head",
+          "anim": "shoot",
+          "dir": "up",
+          "frame": 5
+        },
+        "shoot_left_2.body": {
+          "kind": "body",
+          "anim": "shoot",
+          "dir": "left",
+          "frame": 2,
+          "erase": [],
+          "fill": 6
+        },
+        "shoot_left_2.headback": {
+          "kind": "headback",
+          "anim": "shoot",
+          "dir": "left",
+          "frame": 2,
+          "fill": 6
+        },
+        "shoot_left_2.gearback": {
+          "kind": "gearback",
+          "anim": "shoot",
+          "dir": "left",
+          "frame": 2,
+          "fill": 6
+        },
+        "shoot_left_2.gear": {
+          "kind": "gear",
+          "anim": "shoot",
+          "dir": "left",
+          "frame": 2,
+          "fill": 6
+        },
+        "shoot_left_2.head": {
+          "kind": "head",
+          "anim": "shoot",
+          "dir": "left",
+          "frame": 2,
+          "onBody": 36
+        },
+        "shoot_left_2.gunhand": {
+          "kind": "arms",
+          "anim": "shoot",
+          "dir": "left",
+          "frame": 2,
+          "rects": [[14, 40, 23, 47]]
+        },
+        "shoot_left_3.body": {
+          "kind": "body",
+          "anim": "shoot",
+          "dir": "left",
+          "frame": 3,
+          "erase": [],
+          "fill": 6
+        },
+        "shoot_left_3.headback": {
+          "kind": "headback",
+          "anim": "shoot",
+          "dir": "left",
+          "frame": 3,
+          "fill": 6
+        },
+        "shoot_left_3.gearback": {
+          "kind": "gearback",
+          "anim": "shoot",
+          "dir": "left",
+          "frame": 3,
+          "fill": 6
+        },
+        "shoot_left_3.gear": {
+          "kind": "gear",
+          "anim": "shoot",
+          "dir": "left",
+          "frame": 3,
+          "fill": 6
+        },
+        "shoot_left_3.head": {
+          "kind": "head",
+          "anim": "shoot",
+          "dir": "left",
+          "frame": 3,
+          "onBody": 36
+        },
+        "shoot_left_3.gunhand": {
+          "kind": "arms",
+          "anim": "shoot",
+          "dir": "left",
+          "frame": 3,
+          "rects": [[12, 37, 21, 44]]
+        },
+        "shoot_down_4.body": {
+          "kind": "body",
+          "anim": "shoot",
+          "dir": "down",
+          "frame": 4,
+          "erase": [],
+          "fill": 6
+        },
+        "shoot_down_4.headback": {
+          "kind": "headback",
+          "anim": "shoot",
+          "dir": "down",
+          "frame": 4,
+          "fill": 6
+        },
+        "shoot_down_4.gearback": {
+          "kind": "gearback",
+          "anim": "shoot",
+          "dir": "down",
+          "frame": 4,
+          "fill": 6
+        },
+        "shoot_down_4.gear": {
+          "kind": "gear",
+          "anim": "shoot",
+          "dir": "down",
+          "frame": 4,
+          "fill": 6
+        },
+        "shoot_down_4.head": {
+          "kind": "head",
+          "anim": "shoot",
+          "dir": "down",
+          "frame": 4,
+          "onBody": 36
+        },
+        "shoot_down_5.body": {
+          "kind": "body",
+          "anim": "shoot",
+          "dir": "down",
+          "frame": 5,
+          "erase": [],
+          "fill": 6
+        },
+        "shoot_down_5.headback": {
+          "kind": "headback",
+          "anim": "shoot",
+          "dir": "down",
+          "frame": 5,
+          "fill": 6
+        },
+        "shoot_down_5.gearback": {
+          "kind": "gearback",
+          "anim": "shoot",
+          "dir": "down",
+          "frame": 5,
+          "fill": 6
+        },
+        "shoot_down_5.gear": {
+          "kind": "gear",
+          "anim": "shoot",
+          "dir": "down",
+          "frame": 5,
+          "fill": 6
+        },
+        "shoot_down_5.head": {
+          "kind": "head",
+          "anim": "shoot",
+          "dir": "down",
+          "frame": 5,
+          "onBody": 36
+        },
+        "shoot_right_2.body": {
+          "kind": "body",
+          "anim": "shoot",
+          "dir": "right",
+          "frame": 2,
+          "erase": [],
+          "fill": 6
+        },
+        "shoot_right_2.headback": {
+          "kind": "headback",
+          "anim": "shoot",
+          "dir": "right",
+          "frame": 2,
+          "fill": 6
+        },
+        "shoot_right_2.gearback": {
+          "kind": "gearback",
+          "anim": "shoot",
+          "dir": "right",
+          "frame": 2,
+          "fill": 6
+        },
+        "shoot_right_2.gear": {
+          "kind": "gear",
+          "anim": "shoot",
+          "dir": "right",
+          "frame": 2,
+          "fill": 6
+        },
+        "shoot_right_2.head": {
+          "kind": "head",
+          "anim": "shoot",
+          "dir": "right",
+          "frame": 2,
+          "onBody": 36
+        },
+        "shoot_right_2.gunhand": {
+          "kind": "arms",
+          "anim": "shoot",
+          "dir": "right",
+          "frame": 2,
+          "rects": [[41, 40, 50, 47]]
+        },
+        "shoot_right_3.body": {
+          "kind": "body",
+          "anim": "shoot",
+          "dir": "right",
+          "frame": 3,
+          "erase": [],
+          "fill": 6
+        },
+        "shoot_right_3.headback": {
+          "kind": "headback",
+          "anim": "shoot",
+          "dir": "right",
+          "frame": 3,
+          "fill": 6
+        },
+        "shoot_right_3.gearback": {
+          "kind": "gearback",
+          "anim": "shoot",
+          "dir": "right",
+          "frame": 3,
+          "fill": 6
+        },
+        "shoot_right_3.gear": {
+          "kind": "gear",
+          "anim": "shoot",
+          "dir": "right",
+          "frame": 3,
+          "fill": 6
+        },
+        "shoot_right_3.head": {
+          "kind": "head",
+          "anim": "shoot",
+          "dir": "right",
+          "frame": 3,
+          "onBody": 36
+        },
+        "shoot_right_3.gunhand": {
+          "kind": "arms",
+          "anim": "shoot",
+          "dir": "right",
+          "frame": 3,
+          "rects": [[43, 37, 52, 44]]
         }
       },
       "actions": {
@@ -23781,6 +25639,1218 @@
                 "points": {
                   "muzzle": [53, 32]
                 }
+              }
+            ]
+          }
+        },
+        "shotgun_raise": {
+          "label": "Shotgun raise to aim",
+          "loop": false,
+          "directions": {
+            "up": [
+              {
+                "t": 70,
+                "layers": [
+                  {
+                    "p": "shotgun_rn30",
+                    "x": 10,
+                    "y": 29,
+                    "sx": -1
+                  },
+                  {
+                    "p": "walk_up_1.headback"
+                  },
+                  {
+                    "p": "thrust_up_2.gearback",
+                    "x": -1,
+                    "y": -1
+                  },
+                  {
+                    "p": "walk_up_1.lower"
+                  },
+                  {
+                    "p": "thrust_up_2.upper",
+                    "x": -1,
+                    "y": -1
+                  },
+                  {
+                    "p": "thrust_up_2.gear",
+                    "x": -1,
+                    "y": -1
+                  },
+                  {
+                    "p": "walk_up_1.head"
+                  }
+                ],
+                "points": {
+                  "muzzle": [19, 30]
+                }
+              },
+              {
+                "t": 80,
+                "layers": [
+                  {
+                    "p": "shotgun_back",
+                    "x": 36,
+                    "y": 16
+                  },
+                  {
+                    "p": "shoot_up_4.headback"
+                  },
+                  {
+                    "p": "shoot_up_4.gearback"
+                  },
+                  {
+                    "p": "shoot_up_4.body"
+                  },
+                  {
+                    "p": "shoot_up_4.gear"
+                  },
+                  {
+                    "p": "shoot_up_4.head"
+                  }
+                ],
+                "points": {
+                  "muzzle": [39, 16]
+                }
+              },
+              {
+                "t": 80,
+                "layers": [
+                  {
+                    "p": "shotgun_back",
+                    "x": 37,
+                    "y": 7
+                  },
+                  {
+                    "p": "shoot_up_5.headback"
+                  },
+                  {
+                    "p": "shoot_up_5.gearback"
+                  },
+                  {
+                    "p": "shoot_up_5.body"
+                  },
+                  {
+                    "p": "shoot_up_5.gear"
+                  },
+                  {
+                    "p": "shoot_up_5.head"
+                  }
+                ],
+                "points": {
+                  "muzzle": [40, 7]
+                }
+              },
+              {
+                "t": 100,
+                "layers": [
+                  {
+                    "p": "shotgun_back",
+                    "x": 37,
+                    "y": 6
+                  },
+                  {
+                    "p": "shoot_up_6.headback"
+                  },
+                  {
+                    "p": "shoot_up_6.gearback"
+                  },
+                  {
+                    "p": "spellcast_up_2.elbow"
+                  },
+                  {
+                    "p": "shoot_up_6.aim-legs"
+                  },
+                  {
+                    "p": "shoot_up_6.aim-torso"
+                  },
+                  {
+                    "p": "shoot_up_6.gear"
+                  },
+                  {
+                    "p": "shoot_up_6.aim-arms"
+                  },
+                  {
+                    "p": "walk_up_0.hairfill-shoot6",
+                    "x": -1,
+                    "y": 1
+                  },
+                  {
+                    "p": "shoot_up_6.head"
+                  }
+                ],
+                "points": {
+                  "muzzle": [40, 6]
+                },
+                "events": ["ready"]
+              }
+            ],
+            "left": [
+              {
+                "t": 70,
+                "layers": [
+                  {
+                    "p": "walk_left_8.headback"
+                  },
+                  {
+                    "p": "thrust_left_1.gearback"
+                  },
+                  {
+                    "p": "walk_left_8.lower"
+                  },
+                  {
+                    "p": "thrust_left_1.upper"
+                  },
+                  {
+                    "p": "thrust_left_1.gear"
+                  },
+                  {
+                    "p": "thrust_left_1.fararm"
+                  },
+                  {
+                    "p": "shotgun_r20",
+                    "x": 6,
+                    "y": 37,
+                    "sx": -1
+                  },
+                  {
+                    "p": "thrust_left_1.gripfist"
+                  },
+                  {
+                    "p": "thrust_left_1.neararm"
+                  },
+                  {
+                    "p": "walk_left_8.head"
+                  }
+                ],
+                "points": {
+                  "muzzle": [14, 47]
+                }
+              },
+              {
+                "t": 80,
+                "layers": [
+                  {
+                    "p": "shoot_left_2.headback"
+                  },
+                  {
+                    "p": "shoot_left_2.gearback"
+                  },
+                  {
+                    "p": "shoot_left_2.body"
+                  },
+                  {
+                    "p": "shoot_left_2.gear"
+                  },
+                  {
+                    "p": "shoot_left_2.head"
+                  },
+                  {
+                    "p": "shotgun_r14",
+                    "x": 4,
+                    "y": 33,
+                    "sx": -1
+                  },
+                  {
+                    "p": "shoot_left_2.gunhand"
+                  }
+                ],
+                "points": {
+                  "muzzle": [12, 41]
+                }
+              },
+              {
+                "t": 80,
+                "layers": [
+                  {
+                    "p": "shoot_left_3.headback"
+                  },
+                  {
+                    "p": "shoot_left_3.gearback"
+                  },
+                  {
+                    "p": "shoot_left_3.body"
+                  },
+                  {
+                    "p": "shoot_left_3.gear"
+                  },
+                  {
+                    "p": "shoot_left_3.head"
+                  },
+                  {
+                    "p": "shotgun_r6",
+                    "x": 3,
+                    "y": 33,
+                    "sx": -1
+                  },
+                  {
+                    "p": "shoot_left_3.gunhand"
+                  }
+                ],
+                "points": {
+                  "muzzle": [11, 38]
+                }
+              },
+              {
+                "t": 100,
+                "layers": [
+                  {
+                    "p": "walk_left_0.aim-headback",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_left_4.gearback"
+                  },
+                  {
+                    "p": "shoot_left_6.aim-back"
+                  },
+                  {
+                    "p": "shoot_left_4.aim-legs"
+                  },
+                  {
+                    "p": "shoot_left_4.aim-torso"
+                  },
+                  {
+                    "p": "shoot_left_4.gear"
+                  },
+                  {
+                    "p": "shoot_left_4.aim-far"
+                  },
+                  {
+                    "p": "shoot_left_4.aim-near",
+                    "x": -8,
+                    "y": -2
+                  },
+                  {
+                    "p": "walk_left_0.aim-head",
+                    "x": 1
+                  },
+                  {
+                    "p": "shotgun",
+                    "x": 3,
+                    "y": 30,
+                    "sx": -1
+                  },
+                  {
+                    "p": "shotgun_forend",
+                    "x": 16,
+                    "y": 32,
+                    "sx": -1
+                  },
+                  {
+                    "p": "shoot_left_4.gunfist"
+                  },
+                  {
+                    "p": "shoot_left_4.aim-nearhand",
+                    "x": -8,
+                    "y": -2
+                  }
+                ],
+                "points": {
+                  "muzzle": [11, 31]
+                },
+                "events": ["ready"]
+              }
+            ],
+            "down": [
+              {
+                "t": 70,
+                "layers": [
+                  {
+                    "p": "walk_down_1.headback"
+                  },
+                  {
+                    "p": "spellcast_down_2.gearback"
+                  },
+                  {
+                    "p": "walk_down_1.lower"
+                  },
+                  {
+                    "p": "spellcast_down_2.upper"
+                  },
+                  {
+                    "p": "spellcast_down_2.gear"
+                  },
+                  {
+                    "p": "shotgun_r30",
+                    "x": 19,
+                    "y": 33
+                  },
+                  {
+                    "p": "spellcast_down_2.arms"
+                  },
+                  {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 4
+                  },
+                  {
+                    "p": "walk_down_1.head"
+                  }
+                ],
+                "points": {
+                  "muzzle": [42, 47]
+                }
+              },
+              {
+                "t": 80,
+                "layers": [
+                  {
+                    "p": "shoot_down_4.headback"
+                  },
+                  {
+                    "p": "shoot_down_4.gearback"
+                  },
+                  {
+                    "p": "shoot_down_4.body"
+                  },
+                  {
+                    "p": "shoot_down_4.gear"
+                  },
+                  {
+                    "p": "shotgun_aim",
+                    "x": 22,
+                    "y": 37
+                  },
+                  {
+                    "p": "shoot_down_4.head"
+                  }
+                ],
+                "points": {
+                  "muzzle": [31, 47]
+                }
+              },
+              {
+                "t": 80,
+                "layers": [
+                  {
+                    "p": "shoot_down_5.headback"
+                  },
+                  {
+                    "p": "shoot_down_5.gearback"
+                  },
+                  {
+                    "p": "shoot_down_5.body"
+                  },
+                  {
+                    "p": "shoot_down_5.gear"
+                  },
+                  {
+                    "p": "shotgun_aim",
+                    "x": 21,
+                    "y": 35
+                  },
+                  {
+                    "p": "shoot_down_5.head"
+                  }
+                ],
+                "points": {
+                  "muzzle": [30, 45]
+                }
+              },
+              {
+                "t": 100,
+                "layers": [
+                  {
+                    "p": "shoot_down_6.headback"
+                  },
+                  {
+                    "p": "shoot_down_6.gearback"
+                  },
+                  {
+                    "p": "shoot_down_6.aim-legs"
+                  },
+                  {
+                    "p": "shoot_down_6.aim-torso"
+                  },
+                  {
+                    "p": "shoot_down_6.gear"
+                  },
+                  {
+                    "p": "shoot_down_6.aim-arms"
+                  },
+                  {
+                    "p": "shotgun_aim",
+                    "x": 21,
+                    "y": 34
+                  },
+                  {
+                    "p": "shoot_down_6.head"
+                  }
+                ],
+                "points": {
+                  "muzzle": [30, 44]
+                },
+                "events": ["ready"]
+              }
+            ],
+            "right": [
+              {
+                "t": 70,
+                "layers": [
+                  {
+                    "p": "walk_right_8.headback"
+                  },
+                  {
+                    "p": "thrust_right_1.gearback"
+                  },
+                  {
+                    "p": "walk_right_8.lower"
+                  },
+                  {
+                    "p": "thrust_right_1.upper"
+                  },
+                  {
+                    "p": "thrust_right_1.gear"
+                  },
+                  {
+                    "p": "thrust_right_1.fararm"
+                  },
+                  {
+                    "p": "shotgun_r20",
+                    "x": 24,
+                    "y": 37
+                  },
+                  {
+                    "p": "thrust_right_1.gripfist"
+                  },
+                  {
+                    "p": "thrust_right_1.neararm"
+                  },
+                  {
+                    "p": "walk_right_8.head"
+                  }
+                ],
+                "points": {
+                  "muzzle": [49, 47]
+                }
+              },
+              {
+                "t": 80,
+                "layers": [
+                  {
+                    "p": "shoot_right_2.headback"
+                  },
+                  {
+                    "p": "shoot_right_2.gearback"
+                  },
+                  {
+                    "p": "shoot_right_2.body"
+                  },
+                  {
+                    "p": "shoot_right_2.gear"
+                  },
+                  {
+                    "p": "shoot_right_2.head"
+                  },
+                  {
+                    "p": "shotgun_r14",
+                    "x": 26,
+                    "y": 33
+                  },
+                  {
+                    "p": "shoot_right_2.gunhand"
+                  }
+                ],
+                "points": {
+                  "muzzle": [51, 41]
+                }
+              },
+              {
+                "t": 80,
+                "layers": [
+                  {
+                    "p": "shoot_right_3.headback"
+                  },
+                  {
+                    "p": "shoot_right_3.gearback"
+                  },
+                  {
+                    "p": "shoot_right_3.body"
+                  },
+                  {
+                    "p": "shoot_right_3.gear"
+                  },
+                  {
+                    "p": "shoot_right_3.head"
+                  },
+                  {
+                    "p": "shotgun_r6",
+                    "x": 27,
+                    "y": 33
+                  },
+                  {
+                    "p": "shoot_right_3.gunhand"
+                  }
+                ],
+                "points": {
+                  "muzzle": [52, 38]
+                }
+              },
+              {
+                "t": 100,
+                "layers": [
+                  {
+                    "p": "walk_right_0.aim-headback",
+                    "x": -1
+                  },
+                  {
+                    "p": "shoot_right_4.gearback"
+                  },
+                  {
+                    "p": "shoot_right_6.aim-back"
+                  },
+                  {
+                    "p": "shoot_right_4.aim-legs"
+                  },
+                  {
+                    "p": "shoot_right_4.aim-torso"
+                  },
+                  {
+                    "p": "shoot_right_4.gear"
+                  },
+                  {
+                    "p": "shoot_right_4.aim-far"
+                  },
+                  {
+                    "p": "shoot_right_4.aim-near",
+                    "x": 8,
+                    "y": -2
+                  },
+                  {
+                    "p": "walk_right_0.aim-head",
+                    "x": -1
+                  },
+                  {
+                    "p": "shotgun",
+                    "x": 27,
+                    "y": 30
+                  },
+                  {
+                    "p": "shotgun_forend",
+                    "x": 40,
+                    "y": 32
+                  },
+                  {
+                    "p": "shoot_right_4.gunfist"
+                  },
+                  {
+                    "p": "shoot_right_4.aim-nearhand",
+                    "x": 8,
+                    "y": -2
+                  }
+                ],
+                "points": {
+                  "muzzle": [52, 31]
+                },
+                "events": ["ready"]
+              }
+            ]
+          }
+        },
+        "shotgun_lower": {
+          "label": "Shotgun lower from aim",
+          "loop": false,
+          "directions": {
+            "up": [
+              {
+                "t": 100,
+                "layers": [
+                  {
+                    "p": "shotgun_back",
+                    "x": 37,
+                    "y": 6
+                  },
+                  {
+                    "p": "shoot_up_6.headback"
+                  },
+                  {
+                    "p": "shoot_up_6.gearback"
+                  },
+                  {
+                    "p": "spellcast_up_2.elbow"
+                  },
+                  {
+                    "p": "shoot_up_6.aim-legs"
+                  },
+                  {
+                    "p": "shoot_up_6.aim-torso"
+                  },
+                  {
+                    "p": "shoot_up_6.gear"
+                  },
+                  {
+                    "p": "shoot_up_6.aim-arms"
+                  },
+                  {
+                    "p": "walk_up_0.hairfill-shoot6",
+                    "x": -1,
+                    "y": 1
+                  },
+                  {
+                    "p": "shoot_up_6.head"
+                  }
+                ],
+                "points": {
+                  "muzzle": [40, 6]
+                }
+              },
+              {
+                "t": 80,
+                "layers": [
+                  {
+                    "p": "shotgun_back",
+                    "x": 37,
+                    "y": 7
+                  },
+                  {
+                    "p": "shoot_up_5.headback"
+                  },
+                  {
+                    "p": "shoot_up_5.gearback"
+                  },
+                  {
+                    "p": "shoot_up_5.body"
+                  },
+                  {
+                    "p": "shoot_up_5.gear"
+                  },
+                  {
+                    "p": "shoot_up_5.head"
+                  }
+                ],
+                "points": {
+                  "muzzle": [40, 7]
+                }
+              },
+              {
+                "t": 80,
+                "layers": [
+                  {
+                    "p": "shotgun_back",
+                    "x": 36,
+                    "y": 16
+                  },
+                  {
+                    "p": "shoot_up_4.headback"
+                  },
+                  {
+                    "p": "shoot_up_4.gearback"
+                  },
+                  {
+                    "p": "shoot_up_4.body"
+                  },
+                  {
+                    "p": "shoot_up_4.gear"
+                  },
+                  {
+                    "p": "shoot_up_4.head"
+                  }
+                ],
+                "points": {
+                  "muzzle": [39, 16]
+                }
+              },
+              {
+                "t": 70,
+                "layers": [
+                  {
+                    "p": "shotgun_rn30",
+                    "x": 10,
+                    "y": 29,
+                    "sx": -1
+                  },
+                  {
+                    "p": "walk_up_1.headback"
+                  },
+                  {
+                    "p": "thrust_up_2.gearback",
+                    "x": -1,
+                    "y": -1
+                  },
+                  {
+                    "p": "walk_up_1.lower"
+                  },
+                  {
+                    "p": "thrust_up_2.upper",
+                    "x": -1,
+                    "y": -1
+                  },
+                  {
+                    "p": "thrust_up_2.gear",
+                    "x": -1,
+                    "y": -1
+                  },
+                  {
+                    "p": "walk_up_1.head"
+                  }
+                ],
+                "points": {
+                  "muzzle": [19, 30]
+                },
+                "events": ["lowered"]
+              }
+            ],
+            "left": [
+              {
+                "t": 100,
+                "layers": [
+                  {
+                    "p": "walk_left_0.aim-headback",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_left_4.gearback"
+                  },
+                  {
+                    "p": "shoot_left_6.aim-back"
+                  },
+                  {
+                    "p": "shoot_left_4.aim-legs"
+                  },
+                  {
+                    "p": "shoot_left_4.aim-torso"
+                  },
+                  {
+                    "p": "shoot_left_4.gear"
+                  },
+                  {
+                    "p": "shoot_left_4.aim-far"
+                  },
+                  {
+                    "p": "shoot_left_4.aim-near",
+                    "x": -8,
+                    "y": -2
+                  },
+                  {
+                    "p": "walk_left_0.aim-head",
+                    "x": 1
+                  },
+                  {
+                    "p": "shotgun",
+                    "x": 3,
+                    "y": 30,
+                    "sx": -1
+                  },
+                  {
+                    "p": "shotgun_forend",
+                    "x": 16,
+                    "y": 32,
+                    "sx": -1
+                  },
+                  {
+                    "p": "shoot_left_4.gunfist"
+                  },
+                  {
+                    "p": "shoot_left_4.aim-nearhand",
+                    "x": -8,
+                    "y": -2
+                  }
+                ],
+                "points": {
+                  "muzzle": [11, 31]
+                }
+              },
+              {
+                "t": 80,
+                "layers": [
+                  {
+                    "p": "shoot_left_3.headback"
+                  },
+                  {
+                    "p": "shoot_left_3.gearback"
+                  },
+                  {
+                    "p": "shoot_left_3.body"
+                  },
+                  {
+                    "p": "shoot_left_3.gear"
+                  },
+                  {
+                    "p": "shoot_left_3.head"
+                  },
+                  {
+                    "p": "shotgun_r6",
+                    "x": 3,
+                    "y": 33,
+                    "sx": -1
+                  },
+                  {
+                    "p": "shoot_left_3.gunhand"
+                  }
+                ],
+                "points": {
+                  "muzzle": [11, 38]
+                }
+              },
+              {
+                "t": 80,
+                "layers": [
+                  {
+                    "p": "shoot_left_2.headback"
+                  },
+                  {
+                    "p": "shoot_left_2.gearback"
+                  },
+                  {
+                    "p": "shoot_left_2.body"
+                  },
+                  {
+                    "p": "shoot_left_2.gear"
+                  },
+                  {
+                    "p": "shoot_left_2.head"
+                  },
+                  {
+                    "p": "shotgun_r14",
+                    "x": 4,
+                    "y": 33,
+                    "sx": -1
+                  },
+                  {
+                    "p": "shoot_left_2.gunhand"
+                  }
+                ],
+                "points": {
+                  "muzzle": [12, 41]
+                }
+              },
+              {
+                "t": 70,
+                "layers": [
+                  {
+                    "p": "walk_left_8.headback"
+                  },
+                  {
+                    "p": "thrust_left_1.gearback"
+                  },
+                  {
+                    "p": "walk_left_8.lower"
+                  },
+                  {
+                    "p": "thrust_left_1.upper"
+                  },
+                  {
+                    "p": "thrust_left_1.gear"
+                  },
+                  {
+                    "p": "thrust_left_1.fararm"
+                  },
+                  {
+                    "p": "shotgun_r20",
+                    "x": 6,
+                    "y": 37,
+                    "sx": -1
+                  },
+                  {
+                    "p": "thrust_left_1.gripfist"
+                  },
+                  {
+                    "p": "thrust_left_1.neararm"
+                  },
+                  {
+                    "p": "walk_left_8.head"
+                  }
+                ],
+                "points": {
+                  "muzzle": [14, 47]
+                },
+                "events": ["lowered"]
+              }
+            ],
+            "down": [
+              {
+                "t": 100,
+                "layers": [
+                  {
+                    "p": "shoot_down_6.headback"
+                  },
+                  {
+                    "p": "shoot_down_6.gearback"
+                  },
+                  {
+                    "p": "shoot_down_6.aim-legs"
+                  },
+                  {
+                    "p": "shoot_down_6.aim-torso"
+                  },
+                  {
+                    "p": "shoot_down_6.gear"
+                  },
+                  {
+                    "p": "shoot_down_6.aim-arms"
+                  },
+                  {
+                    "p": "shotgun_aim",
+                    "x": 21,
+                    "y": 34
+                  },
+                  {
+                    "p": "shoot_down_6.head"
+                  }
+                ],
+                "points": {
+                  "muzzle": [30, 44]
+                }
+              },
+              {
+                "t": 80,
+                "layers": [
+                  {
+                    "p": "shoot_down_5.headback"
+                  },
+                  {
+                    "p": "shoot_down_5.gearback"
+                  },
+                  {
+                    "p": "shoot_down_5.body"
+                  },
+                  {
+                    "p": "shoot_down_5.gear"
+                  },
+                  {
+                    "p": "shotgun_aim",
+                    "x": 21,
+                    "y": 35
+                  },
+                  {
+                    "p": "shoot_down_5.head"
+                  }
+                ],
+                "points": {
+                  "muzzle": [30, 45]
+                }
+              },
+              {
+                "t": 80,
+                "layers": [
+                  {
+                    "p": "shoot_down_4.headback"
+                  },
+                  {
+                    "p": "shoot_down_4.gearback"
+                  },
+                  {
+                    "p": "shoot_down_4.body"
+                  },
+                  {
+                    "p": "shoot_down_4.gear"
+                  },
+                  {
+                    "p": "shotgun_aim",
+                    "x": 22,
+                    "y": 37
+                  },
+                  {
+                    "p": "shoot_down_4.head"
+                  }
+                ],
+                "points": {
+                  "muzzle": [31, 47]
+                }
+              },
+              {
+                "t": 70,
+                "layers": [
+                  {
+                    "p": "walk_down_1.headback"
+                  },
+                  {
+                    "p": "spellcast_down_2.gearback"
+                  },
+                  {
+                    "p": "walk_down_1.lower"
+                  },
+                  {
+                    "p": "spellcast_down_2.upper"
+                  },
+                  {
+                    "p": "spellcast_down_2.gear"
+                  },
+                  {
+                    "p": "shotgun_r30",
+                    "x": 19,
+                    "y": 33
+                  },
+                  {
+                    "p": "spellcast_down_2.arms"
+                  },
+                  {
+                    "p": "spellcast_down_2.movedhand",
+                    "x": -1,
+                    "y": 4
+                  },
+                  {
+                    "p": "walk_down_1.head"
+                  }
+                ],
+                "points": {
+                  "muzzle": [42, 47]
+                },
+                "events": ["lowered"]
+              }
+            ],
+            "right": [
+              {
+                "t": 100,
+                "layers": [
+                  {
+                    "p": "walk_right_0.aim-headback",
+                    "x": -1
+                  },
+                  {
+                    "p": "shoot_right_4.gearback"
+                  },
+                  {
+                    "p": "shoot_right_6.aim-back"
+                  },
+                  {
+                    "p": "shoot_right_4.aim-legs"
+                  },
+                  {
+                    "p": "shoot_right_4.aim-torso"
+                  },
+                  {
+                    "p": "shoot_right_4.gear"
+                  },
+                  {
+                    "p": "shoot_right_4.aim-far"
+                  },
+                  {
+                    "p": "shoot_right_4.aim-near",
+                    "x": 8,
+                    "y": -2
+                  },
+                  {
+                    "p": "walk_right_0.aim-head",
+                    "x": -1
+                  },
+                  {
+                    "p": "shotgun",
+                    "x": 27,
+                    "y": 30
+                  },
+                  {
+                    "p": "shotgun_forend",
+                    "x": 40,
+                    "y": 32
+                  },
+                  {
+                    "p": "shoot_right_4.gunfist"
+                  },
+                  {
+                    "p": "shoot_right_4.aim-nearhand",
+                    "x": 8,
+                    "y": -2
+                  }
+                ],
+                "points": {
+                  "muzzle": [52, 31]
+                }
+              },
+              {
+                "t": 80,
+                "layers": [
+                  {
+                    "p": "shoot_right_3.headback"
+                  },
+                  {
+                    "p": "shoot_right_3.gearback"
+                  },
+                  {
+                    "p": "shoot_right_3.body"
+                  },
+                  {
+                    "p": "shoot_right_3.gear"
+                  },
+                  {
+                    "p": "shoot_right_3.head"
+                  },
+                  {
+                    "p": "shotgun_r6",
+                    "x": 27,
+                    "y": 33
+                  },
+                  {
+                    "p": "shoot_right_3.gunhand"
+                  }
+                ],
+                "points": {
+                  "muzzle": [52, 38]
+                }
+              },
+              {
+                "t": 80,
+                "layers": [
+                  {
+                    "p": "shoot_right_2.headback"
+                  },
+                  {
+                    "p": "shoot_right_2.gearback"
+                  },
+                  {
+                    "p": "shoot_right_2.body"
+                  },
+                  {
+                    "p": "shoot_right_2.gear"
+                  },
+                  {
+                    "p": "shoot_right_2.head"
+                  },
+                  {
+                    "p": "shotgun_r14",
+                    "x": 26,
+                    "y": 33
+                  },
+                  {
+                    "p": "shoot_right_2.gunhand"
+                  }
+                ],
+                "points": {
+                  "muzzle": [51, 41]
+                }
+              },
+              {
+                "t": 70,
+                "layers": [
+                  {
+                    "p": "walk_right_8.headback"
+                  },
+                  {
+                    "p": "thrust_right_1.gearback"
+                  },
+                  {
+                    "p": "walk_right_8.lower"
+                  },
+                  {
+                    "p": "thrust_right_1.upper"
+                  },
+                  {
+                    "p": "thrust_right_1.gear"
+                  },
+                  {
+                    "p": "thrust_right_1.fararm"
+                  },
+                  {
+                    "p": "shotgun_r20",
+                    "x": 24,
+                    "y": 37
+                  },
+                  {
+                    "p": "thrust_right_1.gripfist"
+                  },
+                  {
+                    "p": "thrust_right_1.neararm"
+                  },
+                  {
+                    "p": "walk_right_8.head"
+                  }
+                ],
+                "points": {
+                  "muzzle": [49, 47]
+                },
+                "events": ["lowered"]
               }
             ]
           }
