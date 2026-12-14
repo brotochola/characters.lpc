@@ -26,7 +26,12 @@ So far, for the `male` and `female` body types:
     arm, folded at the chest, moved 8 px forward and 2 up, under the head, its
     hand drawn again over the pistol grip. LPC never draws the back of the torso
     behind that arm: the archer's back once the elbow is up (`shoot_*_6`, from
-    under the shoulder to the waist) goes under the body;
+    under the shoulder to the waist) goes under the body, and above it the back of
+    the shoulder of the carry pose (`thrust_*_1`, the upper arm down the back; glued
+    at the neck like the head, `shoulder` in `SHOOT`), the clothes' own pixels, so
+    the shoulder stays round behind the neck instead of caving in. Every frame
+    built on this pose has both (the aims, the shot, the butt strike's lunge, the
+    raise's last frame);
   - walking or running towards the viewer, the rifle **across the chest**, level,
     resting in both hands (right hand at the pistol grip, left hand under the
     handguard, muzzle to the shooter's left), from LPC's spellcast pose;

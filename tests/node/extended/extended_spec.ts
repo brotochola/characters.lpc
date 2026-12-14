@@ -565,6 +565,16 @@ for (const weapon of ["shotgun", "m16", "ak47"]) {
         assert.deepEqual([near.x, near.y], [hand.x, hand.y]);
         assert.equal(Math.sign(near.x!), dir === "right" ? 1 : -1);
         assert.ok(at(".aim-back") < at(".aim-legs"));
+        // ...and above it the back of the shoulder, the carry pose's (LPC's
+        // spear, `thrust_*_1`: the upper arm down the back) glued at the neck
+        assert.ok(
+          at(".aim-shoulder") >= 0 && at(".aim-shoulder") < at(".aim-back"),
+        );
+        const shoulder = btDef.pieces[names[at(".aim-shoulder")]];
+        assert.deepEqual(
+          [shoulder.kind, shoulder.anim, shoulder.dir, shoulder.frame],
+          ["body", "thrust", dir, 1],
+        );
       }
       // walking or running towards the viewer the gun goes across the chest,
       // right-handed, at low ready: muzzle 30 degrees down to the shooter's left

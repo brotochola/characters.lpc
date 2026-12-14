@@ -902,6 +902,13 @@ class Author:
         keep = [[0, 0, 64, y0], [0, y1, 64, 64], [0, y0, x0, y1], [x1, y0, 64, y1]]
         P.append(("torso", L(self.named(pname(*B, "aim-back"), "body", *B, erase=[],
                                         whole=[r for r in keep if r[0] < r[2] and r[1] < r[3]]))))
+        # ...and above it the back of the shoulder behind the neck, the carry pose's (LPC's
+        # spear, `thrust_*_1`, glued at the neck like the head: its near upper arm hangs down
+        # the back, so the shoulder there is round and whole), the clothes' own pixels
+        # (sleeve or skin, whatever the outfit draws there)
+        U = (c["shoulder"][0], d, c["shoulder"][1])
+        sc = (0, c["shoulder"][3]) if s > 0 else (64 - c["shoulder"][3], 64)
+        P.insert(len(P) - 1, ("torso", self.shoulder_back(S, U, hyB + c["shoulder"][2], sc)))
         legs, torso, far = self.split_side(S, ring)
         P += [("legs", L(legs)), ("torso", L(torso)), ("torso", gear), ("arms", L(far))]
         P += [("arms", L(nearp, nx, ny)), ("head", head)]
@@ -922,6 +929,19 @@ class Author:
         head = self.named(pname(*W, "aim-head"), "head", *W)
         back = self.named(pname(*W, "aim-headback"), "headback", *W, fill=FILL)
         return L(head, hx, hy), L(back, hx, hy)
+
+    def shoulder_back(self, S, W, y1, cols):
+        """The back of the upper torso of frame W (rows above `y1` and columns `cols` of
+        frame S, the back) as a layer glued at S's neck: drawn under the side aim's torso,
+        it fills the notch the near arm leaves when it is moved forward."""
+        hS = head_anchor(self.bt, *S); hW = head_anchor(self.bt, *W)
+        hx, hy = hS[0] - hW[0], hS[1] - hW[1]
+        x0, x1 = cols[0] - hx, cols[1] - hx
+        y1 -= hy
+        keep = [[0, y1, 64, 64], [0, 0, x0, y1], [x1, 0, 64, y1]]
+        piece = self.named(pname(*W, "aim-shoulder"), "body", *W, erase=[],
+                           whole=[r for r in keep if r[0] < r[2] and r[1] < r[3]])
+        return L(piece, hx, hy)
 
     def split_side(self, S, near):
         """`split_pose` for the side aim: the legs, the torso without the arms, and the far
@@ -2113,9 +2133,12 @@ SHOOT = {
     # the frame, the head (the walk's: the eye open), the far fist (male), the near arm
     # (a point of it), where that arm moves, and where (once moved: from this column, and
     # this many rows under the grip row) its hand is drawn again over the gun; the frame and
-    # the rows (from the head's top) of the back of the torso drawn under it
+    # the rows (from the head's top) of the back of the torso drawn under it; the frame, the
+    # row (from the head's top) it ends above and the column it ends before (facing right)
+    # of the back of the shoulder drawn under that
     "right": dict(S=("shoot", "right", 4), head=("walk", 0), front=(48, 35), rear=(22, 37),
-                  near=(8, -2), hand=(33, 2), back=("shoot", 6), backrows=(23, 31)),
+                  near=(8, -2), hand=(33, 2), back=("shoot", 6), backrows=(23, 31),
+                  shoulder=("thrust", 1, 23, 27)),
     "down": dict(S=("shoot", "down", 6), gun="aim", at=(27, 40), port=(23, 37), arms=None),
     "up": dict(S=("shoot", "up", 6), gun="back", at=(40, 15), port=(42, 21), behind=True, arms=None,
                gunkick=-1),

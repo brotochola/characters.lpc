@@ -1878,6 +1878,18 @@
             [0, 38, 31, 46]
           ]
         },
+        "thrust_left_1.aim-shoulder": {
+          "kind": "body",
+          "anim": "thrust",
+          "dir": "left",
+          "frame": 1,
+          "erase": [],
+          "whole": [
+            [0, 38, 64, 64],
+            [0, 0, 36, 38],
+            [63, 0, 64, 38]
+          ]
+        },
         "shoot_left_4.aim-legs": {
           "kind": "body",
           "anim": "shoot",
@@ -2130,6 +2142,18 @@
             [0, 0, 64, 38],
             [0, 46, 64, 64],
             [33, 38, 64, 46]
+          ]
+        },
+        "thrust_right_1.aim-shoulder": {
+          "kind": "body",
+          "anim": "thrust",
+          "dir": "right",
+          "frame": 1,
+          "erase": [],
+          "whole": [
+            [0, 38, 64, 64],
+            [0, 0, 1, 38],
+            [28, 0, 64, 38]
           ]
         },
         "shoot_right_4.aim-legs": {
@@ -5458,6 +5482,10 @@
                     "p": "shoot_left_4.gearback"
                   },
                   {
+                    "p": "thrust_left_1.aim-shoulder",
+                    "x": 1
+                  },
+                  {
                     "p": "shoot_left_6.aim-back"
                   },
                   {
@@ -5512,6 +5540,11 @@
                   {
                     "p": "shoot_left_4.gearback",
                     "x": 3,
+                    "y": -1
+                  },
+                  {
+                    "p": "thrust_left_1.aim-shoulder",
+                    "x": 4,
                     "y": -1
                   },
                   {
@@ -5590,6 +5623,11 @@
                     "y": -1
                   },
                   {
+                    "p": "thrust_left_1.aim-shoulder",
+                    "x": 3,
+                    "y": -1
+                  },
+                  {
                     "p": "shoot_left_6.aim-back",
                     "x": 2,
                     "y": -1
@@ -5663,6 +5701,10 @@
                     "x": 1
                   },
                   {
+                    "p": "thrust_left_1.aim-shoulder",
+                    "x": 2
+                  },
+                  {
                     "p": "shoot_left_6.aim-back",
                     "x": 1
                   },
@@ -5729,6 +5771,10 @@
                     "p": "shoot_left_4.gearback"
                   },
                   {
+                    "p": "thrust_left_1.aim-shoulder",
+                    "x": 1
+                  },
+                  {
                     "p": "shoot_left_6.aim-back"
                   },
                   {
@@ -5781,6 +5827,10 @@
                   },
                   {
                     "p": "shoot_left_4.gearback"
+                  },
+                  {
+                    "p": "thrust_left_1.aim-shoulder",
+                    "x": 1
                   },
                   {
                     "p": "shoot_left_6.aim-back"
@@ -6087,6 +6137,10 @@
                     "p": "shoot_right_4.gearback"
                   },
                   {
+                    "p": "thrust_right_1.aim-shoulder",
+                    "x": -1
+                  },
+                  {
                     "p": "shoot_right_6.aim-back"
                   },
                   {
@@ -6140,6 +6194,11 @@
                   {
                     "p": "shoot_right_4.gearback",
                     "x": -3,
+                    "y": -1
+                  },
+                  {
+                    "p": "thrust_right_1.aim-shoulder",
+                    "x": -4,
                     "y": -1
                   },
                   {
@@ -6216,6 +6275,11 @@
                     "y": -1
                   },
                   {
+                    "p": "thrust_right_1.aim-shoulder",
+                    "x": -3,
+                    "y": -1
+                  },
+                  {
                     "p": "shoot_right_6.aim-back",
                     "x": -2,
                     "y": -1
@@ -6287,6 +6351,10 @@
                     "x": -1
                   },
                   {
+                    "p": "thrust_right_1.aim-shoulder",
+                    "x": -2
+                  },
+                  {
                     "p": "shoot_right_6.aim-back",
                     "x": -1
                   },
@@ -6350,6 +6418,10 @@
                     "p": "shoot_right_4.gearback"
                   },
                   {
+                    "p": "thrust_right_1.aim-shoulder",
+                    "x": -1
+                  },
+                  {
                     "p": "shoot_right_6.aim-back"
                   },
                   {
@@ -6401,6 +6473,10 @@
                   },
                   {
                     "p": "shoot_right_4.gearback"
+                  },
+                  {
+                    "p": "thrust_right_1.aim-shoulder",
+                    "x": -1
                   },
                   {
                     "p": "shoot_right_6.aim-back"
@@ -6561,6 +6637,10 @@
                     "p": "shoot_left_4.gearback"
                   },
                   {
+                    "p": "thrust_left_1.aim-shoulder",
+                    "x": 1
+                  },
+                  {
                     "p": "shoot_left_6.aim-back"
                   },
                   {
@@ -6614,6 +6694,11 @@
                   },
                   {
                     "p": "shoot_left_4.gearback",
+                    "y": 1
+                  },
+                  {
+                    "p": "thrust_left_1.aim-shoulder",
+                    "x": 1,
                     "y": 1
                   },
                   {
@@ -6757,6 +6842,10 @@
                     "p": "shoot_right_4.gearback"
                   },
                   {
+                    "p": "thrust_right_1.aim-shoulder",
+                    "x": -1
+                  },
+                  {
                     "p": "shoot_right_6.aim-back"
                   },
                   {
@@ -6809,6 +6898,11 @@
                   },
                   {
                     "p": "shoot_right_4.gearback",
+                    "y": 1
+                  },
+                  {
+                    "p": "thrust_right_1.aim-shoulder",
+                    "x": -1,
                     "y": 1
                   },
                   {
@@ -7289,6 +7383,10 @@
                     "y": 1
                   },
                   {
+                    "p": "thrust_left_1.aim-shoulder",
+                    "y": 1
+                  },
+                  {
                     "p": "shoot_left_6.aim-back",
                     "x": -1,
                     "y": 1
@@ -7357,6 +7455,9 @@
                     "x": -1
                   },
                   {
+                    "p": "thrust_left_1.aim-shoulder"
+                  },
+                  {
                     "p": "shoot_left_6.aim-back",
                     "x": -1
                   },
@@ -7418,6 +7519,9 @@
                     "x": -1
                   },
                   {
+                    "p": "thrust_left_1.aim-shoulder"
+                  },
+                  {
                     "p": "shoot_left_6.aim-back",
                     "x": -1
                   },
@@ -7474,6 +7578,9 @@
                   {
                     "p": "shoot_left_4.gearback",
                     "x": -1
+                  },
+                  {
+                    "p": "thrust_left_1.aim-shoulder"
                   },
                   {
                     "p": "shoot_left_6.aim-back",
@@ -7533,6 +7640,10 @@
                   {
                     "p": "shoot_left_4.gearback",
                     "x": -1,
+                    "y": 1
+                  },
+                  {
+                    "p": "thrust_left_1.aim-shoulder",
                     "y": 1
                   },
                   {
@@ -7600,6 +7711,9 @@
                     "x": -1
                   },
                   {
+                    "p": "thrust_left_1.aim-shoulder"
+                  },
+                  {
                     "p": "shoot_left_6.aim-back",
                     "x": -1
                   },
@@ -7658,6 +7772,9 @@
                     "x": -1
                   },
                   {
+                    "p": "thrust_left_1.aim-shoulder"
+                  },
+                  {
                     "p": "shoot_left_6.aim-back",
                     "x": -1
                   },
@@ -7714,6 +7831,9 @@
                   {
                     "p": "shoot_left_4.gearback",
                     "x": -1
+                  },
+                  {
+                    "p": "thrust_left_1.aim-shoulder"
                   },
                   {
                     "p": "shoot_left_6.aim-back",
@@ -8123,6 +8243,10 @@
                     "y": 1
                   },
                   {
+                    "p": "thrust_right_1.aim-shoulder",
+                    "y": 1
+                  },
+                  {
                     "p": "shoot_right_6.aim-back",
                     "x": 1,
                     "y": 1
@@ -8190,6 +8314,9 @@
                     "x": 1
                   },
                   {
+                    "p": "thrust_right_1.aim-shoulder"
+                  },
+                  {
                     "p": "shoot_right_6.aim-back",
                     "x": 1
                   },
@@ -8250,6 +8377,9 @@
                     "x": 1
                   },
                   {
+                    "p": "thrust_right_1.aim-shoulder"
+                  },
+                  {
                     "p": "shoot_right_6.aim-back",
                     "x": 1
                   },
@@ -8305,6 +8435,9 @@
                   {
                     "p": "shoot_right_4.gearback",
                     "x": 1
+                  },
+                  {
+                    "p": "thrust_right_1.aim-shoulder"
                   },
                   {
                     "p": "shoot_right_6.aim-back",
@@ -8363,6 +8496,10 @@
                   {
                     "p": "shoot_right_4.gearback",
                     "x": 1,
+                    "y": 1
+                  },
+                  {
+                    "p": "thrust_right_1.aim-shoulder",
                     "y": 1
                   },
                   {
@@ -8429,6 +8566,9 @@
                     "x": 1
                   },
                   {
+                    "p": "thrust_right_1.aim-shoulder"
+                  },
+                  {
                     "p": "shoot_right_6.aim-back",
                     "x": 1
                   },
@@ -8486,6 +8626,9 @@
                     "x": 1
                   },
                   {
+                    "p": "thrust_right_1.aim-shoulder"
+                  },
+                  {
                     "p": "shoot_right_6.aim-back",
                     "x": 1
                   },
@@ -8541,6 +8684,9 @@
                   {
                     "p": "shoot_right_4.gearback",
                     "x": 1
+                  },
+                  {
+                    "p": "thrust_right_1.aim-shoulder"
                   },
                   {
                     "p": "shoot_right_6.aim-back",
@@ -9019,6 +9165,9 @@
                     "x": -1
                   },
                   {
+                    "p": "thrust_left_1.aim-shoulder"
+                  },
+                  {
                     "p": "shoot_left_6.aim-back",
                     "x": -1
                   },
@@ -9080,6 +9229,9 @@
                     "x": -1
                   },
                   {
+                    "p": "thrust_left_1.aim-shoulder"
+                  },
+                  {
                     "p": "shoot_left_6.aim-back",
                     "x": -1
                   },
@@ -9136,6 +9288,9 @@
                   {
                     "p": "shoot_left_4.gearback",
                     "x": -1
+                  },
+                  {
+                    "p": "thrust_left_1.aim-shoulder"
                   },
                   {
                     "p": "shoot_left_6.aim-back",
@@ -9195,6 +9350,10 @@
                   {
                     "p": "shoot_left_4.gearback",
                     "x": -1,
+                    "y": 1
+                  },
+                  {
+                    "p": "thrust_left_1.aim-shoulder",
                     "y": 1
                   },
                   {
@@ -9262,6 +9421,9 @@
                     "x": -1
                   },
                   {
+                    "p": "thrust_left_1.aim-shoulder"
+                  },
+                  {
                     "p": "shoot_left_6.aim-back",
                     "x": -1
                   },
@@ -9320,6 +9482,9 @@
                     "x": -1
                   },
                   {
+                    "p": "thrust_left_1.aim-shoulder"
+                  },
+                  {
                     "p": "shoot_left_6.aim-back",
                     "x": -1
                   },
@@ -9376,6 +9541,9 @@
                   {
                     "p": "shoot_left_4.gearback",
                     "x": -1
+                  },
+                  {
+                    "p": "thrust_left_1.aim-shoulder"
                   },
                   {
                     "p": "shoot_left_6.aim-back",
@@ -9438,6 +9606,10 @@
                   {
                     "p": "shoot_left_4.gearback",
                     "x": -1,
+                    "y": 1
+                  },
+                  {
+                    "p": "thrust_left_1.aim-shoulder",
                     "y": 1
                   },
                   {
@@ -9853,6 +10025,9 @@
                     "x": 1
                   },
                   {
+                    "p": "thrust_right_1.aim-shoulder"
+                  },
+                  {
                     "p": "shoot_right_6.aim-back",
                     "x": 1
                   },
@@ -9913,6 +10088,9 @@
                     "x": 1
                   },
                   {
+                    "p": "thrust_right_1.aim-shoulder"
+                  },
+                  {
                     "p": "shoot_right_6.aim-back",
                     "x": 1
                   },
@@ -9968,6 +10146,9 @@
                   {
                     "p": "shoot_right_4.gearback",
                     "x": 1
+                  },
+                  {
+                    "p": "thrust_right_1.aim-shoulder"
                   },
                   {
                     "p": "shoot_right_6.aim-back",
@@ -10026,6 +10207,10 @@
                   {
                     "p": "shoot_right_4.gearback",
                     "x": 1,
+                    "y": 1
+                  },
+                  {
+                    "p": "thrust_right_1.aim-shoulder",
                     "y": 1
                   },
                   {
@@ -10092,6 +10277,9 @@
                     "x": 1
                   },
                   {
+                    "p": "thrust_right_1.aim-shoulder"
+                  },
+                  {
                     "p": "shoot_right_6.aim-back",
                     "x": 1
                   },
@@ -10149,6 +10337,9 @@
                     "x": 1
                   },
                   {
+                    "p": "thrust_right_1.aim-shoulder"
+                  },
+                  {
                     "p": "shoot_right_6.aim-back",
                     "x": 1
                   },
@@ -10204,6 +10395,9 @@
                   {
                     "p": "shoot_right_4.gearback",
                     "x": 1
+                  },
+                  {
+                    "p": "thrust_right_1.aim-shoulder"
                   },
                   {
                     "p": "shoot_right_6.aim-back",
@@ -10265,6 +10459,10 @@
                   {
                     "p": "shoot_right_4.gearback",
                     "x": 1,
+                    "y": 1
+                  },
+                  {
+                    "p": "thrust_right_1.aim-shoulder",
                     "y": 1
                   },
                   {
@@ -10598,6 +10796,10 @@
                     "p": "shoot_left_4.gearback"
                   },
                   {
+                    "p": "thrust_left_1.aim-shoulder",
+                    "x": 1
+                  },
+                  {
                     "p": "shoot_left_6.aim-back"
                   },
                   {
@@ -10650,6 +10852,10 @@
                   },
                   {
                     "p": "shoot_left_4.gearback"
+                  },
+                  {
+                    "p": "thrust_left_1.aim-shoulder",
+                    "x": 1
                   },
                   {
                     "p": "shoot_left_6.aim-back"
@@ -10945,6 +11151,10 @@
                     "p": "shoot_right_4.gearback"
                   },
                   {
+                    "p": "thrust_right_1.aim-shoulder",
+                    "x": -1
+                  },
+                  {
                     "p": "shoot_right_6.aim-back"
                   },
                   {
@@ -10996,6 +11206,10 @@
                   },
                   {
                     "p": "shoot_right_4.gearback"
+                  },
+                  {
+                    "p": "thrust_right_1.aim-shoulder",
+                    "x": -1
                   },
                   {
                     "p": "shoot_right_6.aim-back"
@@ -11231,6 +11445,10 @@
                     "p": "shoot_left_4.gearback"
                   },
                   {
+                    "p": "thrust_left_1.aim-shoulder",
+                    "x": 1
+                  },
+                  {
                     "p": "shoot_left_6.aim-back"
                   },
                   {
@@ -11283,6 +11501,10 @@
                   },
                   {
                     "p": "shoot_left_4.gearback"
+                  },
+                  {
+                    "p": "thrust_left_1.aim-shoulder",
+                    "x": 1
                   },
                   {
                     "p": "shoot_left_6.aim-back"
@@ -11580,6 +11802,10 @@
                     "p": "shoot_right_4.gearback"
                   },
                   {
+                    "p": "thrust_right_1.aim-shoulder",
+                    "x": -1
+                  },
+                  {
                     "p": "shoot_right_6.aim-back"
                   },
                   {
@@ -11631,6 +11857,10 @@
                   },
                   {
                     "p": "shoot_right_4.gearback"
+                  },
+                  {
+                    "p": "thrust_right_1.aim-shoulder",
+                    "x": -1
                   },
                   {
                     "p": "shoot_right_6.aim-back"
@@ -13497,6 +13727,18 @@
             [0, 38, 31, 46]
           ]
         },
+        "thrust_left_1.aim-shoulder": {
+          "kind": "body",
+          "anim": "thrust",
+          "dir": "left",
+          "frame": 1,
+          "erase": [],
+          "whole": [
+            [0, 38, 64, 64],
+            [0, 0, 36, 38],
+            [63, 0, 64, 38]
+          ]
+        },
         "shoot_left_4.aim-legs": {
           "kind": "body",
           "anim": "shoot",
@@ -13766,6 +14008,18 @@
             [0, 0, 64, 38],
             [0, 46, 64, 64],
             [33, 38, 64, 46]
+          ]
+        },
+        "thrust_right_1.aim-shoulder": {
+          "kind": "body",
+          "anim": "thrust",
+          "dir": "right",
+          "frame": 1,
+          "erase": [],
+          "whole": [
+            [0, 38, 64, 64],
+            [0, 0, 1, 38],
+            [28, 0, 64, 38]
           ]
         },
         "shoot_right_4.aim-legs": {
@@ -17105,6 +17359,10 @@
                     "p": "shoot_left_4.gearback"
                   },
                   {
+                    "p": "thrust_left_1.aim-shoulder",
+                    "x": 1
+                  },
+                  {
                     "p": "shoot_left_6.aim-back"
                   },
                   {
@@ -17159,6 +17417,11 @@
                   {
                     "p": "shoot_left_4.gearback",
                     "x": 3,
+                    "y": -1
+                  },
+                  {
+                    "p": "thrust_left_1.aim-shoulder",
+                    "x": 4,
                     "y": -1
                   },
                   {
@@ -17237,6 +17500,11 @@
                     "y": -1
                   },
                   {
+                    "p": "thrust_left_1.aim-shoulder",
+                    "x": 3,
+                    "y": -1
+                  },
+                  {
                     "p": "shoot_left_6.aim-back",
                     "x": 2,
                     "y": -1
@@ -17310,6 +17578,10 @@
                     "x": 1
                   },
                   {
+                    "p": "thrust_left_1.aim-shoulder",
+                    "x": 2
+                  },
+                  {
                     "p": "shoot_left_6.aim-back",
                     "x": 1
                   },
@@ -17376,6 +17648,10 @@
                     "p": "shoot_left_4.gearback"
                   },
                   {
+                    "p": "thrust_left_1.aim-shoulder",
+                    "x": 1
+                  },
+                  {
                     "p": "shoot_left_6.aim-back"
                   },
                   {
@@ -17428,6 +17704,10 @@
                   },
                   {
                     "p": "shoot_left_4.gearback"
+                  },
+                  {
+                    "p": "thrust_left_1.aim-shoulder",
+                    "x": 1
                   },
                   {
                     "p": "shoot_left_6.aim-back"
@@ -17734,6 +18014,10 @@
                     "p": "shoot_right_4.gearback"
                   },
                   {
+                    "p": "thrust_right_1.aim-shoulder",
+                    "x": -1
+                  },
+                  {
                     "p": "shoot_right_6.aim-back"
                   },
                   {
@@ -17787,6 +18071,11 @@
                   {
                     "p": "shoot_right_4.gearback",
                     "x": -3,
+                    "y": -1
+                  },
+                  {
+                    "p": "thrust_right_1.aim-shoulder",
+                    "x": -4,
                     "y": -1
                   },
                   {
@@ -17863,6 +18152,11 @@
                     "y": -1
                   },
                   {
+                    "p": "thrust_right_1.aim-shoulder",
+                    "x": -3,
+                    "y": -1
+                  },
+                  {
                     "p": "shoot_right_6.aim-back",
                     "x": -2,
                     "y": -1
@@ -17934,6 +18228,10 @@
                     "x": -1
                   },
                   {
+                    "p": "thrust_right_1.aim-shoulder",
+                    "x": -2
+                  },
+                  {
                     "p": "shoot_right_6.aim-back",
                     "x": -1
                   },
@@ -17997,6 +18295,10 @@
                     "p": "shoot_right_4.gearback"
                   },
                   {
+                    "p": "thrust_right_1.aim-shoulder",
+                    "x": -1
+                  },
+                  {
                     "p": "shoot_right_6.aim-back"
                   },
                   {
@@ -18048,6 +18350,10 @@
                   },
                   {
                     "p": "shoot_right_4.gearback"
+                  },
+                  {
+                    "p": "thrust_right_1.aim-shoulder",
+                    "x": -1
                   },
                   {
                     "p": "shoot_right_6.aim-back"
@@ -18206,6 +18512,10 @@
                     "p": "shoot_left_4.gearback"
                   },
                   {
+                    "p": "thrust_left_1.aim-shoulder",
+                    "x": 1
+                  },
+                  {
                     "p": "shoot_left_6.aim-back"
                   },
                   {
@@ -18259,6 +18569,11 @@
                   },
                   {
                     "p": "shoot_left_4.gearback",
+                    "y": 1
+                  },
+                  {
+                    "p": "thrust_left_1.aim-shoulder",
+                    "x": 1,
                     "y": 1
                   },
                   {
@@ -18402,6 +18717,10 @@
                     "p": "shoot_right_4.gearback"
                   },
                   {
+                    "p": "thrust_right_1.aim-shoulder",
+                    "x": -1
+                  },
+                  {
                     "p": "shoot_right_6.aim-back"
                   },
                   {
@@ -18454,6 +18773,11 @@
                   },
                   {
                     "p": "shoot_right_4.gearback",
+                    "y": 1
+                  },
+                  {
+                    "p": "thrust_right_1.aim-shoulder",
+                    "x": -1,
                     "y": 1
                   },
                   {
@@ -18934,6 +19258,10 @@
                     "y": 1
                   },
                   {
+                    "p": "thrust_left_1.aim-shoulder",
+                    "y": 1
+                  },
+                  {
                     "p": "shoot_left_6.aim-back",
                     "x": -1,
                     "y": 1
@@ -19002,6 +19330,9 @@
                     "x": -1
                   },
                   {
+                    "p": "thrust_left_1.aim-shoulder"
+                  },
+                  {
                     "p": "shoot_left_6.aim-back",
                     "x": -1
                   },
@@ -19063,6 +19394,9 @@
                     "x": -1
                   },
                   {
+                    "p": "thrust_left_1.aim-shoulder"
+                  },
+                  {
                     "p": "shoot_left_6.aim-back",
                     "x": -1
                   },
@@ -19119,6 +19453,9 @@
                   {
                     "p": "shoot_left_4.gearback",
                     "x": -1
+                  },
+                  {
+                    "p": "thrust_left_1.aim-shoulder"
                   },
                   {
                     "p": "shoot_left_6.aim-back",
@@ -19178,6 +19515,10 @@
                   {
                     "p": "shoot_left_4.gearback",
                     "x": -1,
+                    "y": 1
+                  },
+                  {
+                    "p": "thrust_left_1.aim-shoulder",
                     "y": 1
                   },
                   {
@@ -19245,6 +19586,9 @@
                     "x": -1
                   },
                   {
+                    "p": "thrust_left_1.aim-shoulder"
+                  },
+                  {
                     "p": "shoot_left_6.aim-back",
                     "x": -1
                   },
@@ -19303,6 +19647,9 @@
                     "x": -1
                   },
                   {
+                    "p": "thrust_left_1.aim-shoulder"
+                  },
+                  {
                     "p": "shoot_left_6.aim-back",
                     "x": -1
                   },
@@ -19359,6 +19706,9 @@
                   {
                     "p": "shoot_left_4.gearback",
                     "x": -1
+                  },
+                  {
+                    "p": "thrust_left_1.aim-shoulder"
                   },
                   {
                     "p": "shoot_left_6.aim-back",
@@ -19768,6 +20118,10 @@
                     "y": 1
                   },
                   {
+                    "p": "thrust_right_1.aim-shoulder",
+                    "y": 1
+                  },
+                  {
                     "p": "shoot_right_6.aim-back",
                     "x": 1,
                     "y": 1
@@ -19835,6 +20189,9 @@
                     "x": 1
                   },
                   {
+                    "p": "thrust_right_1.aim-shoulder"
+                  },
+                  {
                     "p": "shoot_right_6.aim-back",
                     "x": 1
                   },
@@ -19895,6 +20252,9 @@
                     "x": 1
                   },
                   {
+                    "p": "thrust_right_1.aim-shoulder"
+                  },
+                  {
                     "p": "shoot_right_6.aim-back",
                     "x": 1
                   },
@@ -19950,6 +20310,9 @@
                   {
                     "p": "shoot_right_4.gearback",
                     "x": 1
+                  },
+                  {
+                    "p": "thrust_right_1.aim-shoulder"
                   },
                   {
                     "p": "shoot_right_6.aim-back",
@@ -20008,6 +20371,10 @@
                   {
                     "p": "shoot_right_4.gearback",
                     "x": 1,
+                    "y": 1
+                  },
+                  {
+                    "p": "thrust_right_1.aim-shoulder",
                     "y": 1
                   },
                   {
@@ -20074,6 +20441,9 @@
                     "x": 1
                   },
                   {
+                    "p": "thrust_right_1.aim-shoulder"
+                  },
+                  {
                     "p": "shoot_right_6.aim-back",
                     "x": 1
                   },
@@ -20131,6 +20501,9 @@
                     "x": 1
                   },
                   {
+                    "p": "thrust_right_1.aim-shoulder"
+                  },
+                  {
                     "p": "shoot_right_6.aim-back",
                     "x": 1
                   },
@@ -20186,6 +20559,9 @@
                   {
                     "p": "shoot_right_4.gearback",
                     "x": 1
+                  },
+                  {
+                    "p": "thrust_right_1.aim-shoulder"
                   },
                   {
                     "p": "shoot_right_6.aim-back",
@@ -20664,6 +21040,9 @@
                     "x": -1
                   },
                   {
+                    "p": "thrust_left_1.aim-shoulder"
+                  },
+                  {
                     "p": "shoot_left_6.aim-back",
                     "x": -1
                   },
@@ -20725,6 +21104,9 @@
                     "x": -1
                   },
                   {
+                    "p": "thrust_left_1.aim-shoulder"
+                  },
+                  {
                     "p": "shoot_left_6.aim-back",
                     "x": -1
                   },
@@ -20781,6 +21163,9 @@
                   {
                     "p": "shoot_left_4.gearback",
                     "x": -1
+                  },
+                  {
+                    "p": "thrust_left_1.aim-shoulder"
                   },
                   {
                     "p": "shoot_left_6.aim-back",
@@ -20840,6 +21225,10 @@
                   {
                     "p": "shoot_left_4.gearback",
                     "x": -1,
+                    "y": 1
+                  },
+                  {
+                    "p": "thrust_left_1.aim-shoulder",
                     "y": 1
                   },
                   {
@@ -20907,6 +21296,9 @@
                     "x": -1
                   },
                   {
+                    "p": "thrust_left_1.aim-shoulder"
+                  },
+                  {
                     "p": "shoot_left_6.aim-back",
                     "x": -1
                   },
@@ -20965,6 +21357,9 @@
                     "x": -1
                   },
                   {
+                    "p": "thrust_left_1.aim-shoulder"
+                  },
+                  {
                     "p": "shoot_left_6.aim-back",
                     "x": -1
                   },
@@ -21021,6 +21416,9 @@
                   {
                     "p": "shoot_left_4.gearback",
                     "x": -1
+                  },
+                  {
+                    "p": "thrust_left_1.aim-shoulder"
                   },
                   {
                     "p": "shoot_left_6.aim-back",
@@ -21083,6 +21481,10 @@
                   {
                     "p": "shoot_left_4.gearback",
                     "x": -1,
+                    "y": 1
+                  },
+                  {
+                    "p": "thrust_left_1.aim-shoulder",
                     "y": 1
                   },
                   {
@@ -21498,6 +21900,9 @@
                     "x": 1
                   },
                   {
+                    "p": "thrust_right_1.aim-shoulder"
+                  },
+                  {
                     "p": "shoot_right_6.aim-back",
                     "x": 1
                   },
@@ -21558,6 +21963,9 @@
                     "x": 1
                   },
                   {
+                    "p": "thrust_right_1.aim-shoulder"
+                  },
+                  {
                     "p": "shoot_right_6.aim-back",
                     "x": 1
                   },
@@ -21613,6 +22021,9 @@
                   {
                     "p": "shoot_right_4.gearback",
                     "x": 1
+                  },
+                  {
+                    "p": "thrust_right_1.aim-shoulder"
                   },
                   {
                     "p": "shoot_right_6.aim-back",
@@ -21671,6 +22082,10 @@
                   {
                     "p": "shoot_right_4.gearback",
                     "x": 1,
+                    "y": 1
+                  },
+                  {
+                    "p": "thrust_right_1.aim-shoulder",
                     "y": 1
                   },
                   {
@@ -21737,6 +22152,9 @@
                     "x": 1
                   },
                   {
+                    "p": "thrust_right_1.aim-shoulder"
+                  },
+                  {
                     "p": "shoot_right_6.aim-back",
                     "x": 1
                   },
@@ -21794,6 +22212,9 @@
                     "x": 1
                   },
                   {
+                    "p": "thrust_right_1.aim-shoulder"
+                  },
+                  {
                     "p": "shoot_right_6.aim-back",
                     "x": 1
                   },
@@ -21849,6 +22270,9 @@
                   {
                     "p": "shoot_right_4.gearback",
                     "x": 1
+                  },
+                  {
+                    "p": "thrust_right_1.aim-shoulder"
                   },
                   {
                     "p": "shoot_right_6.aim-back",
@@ -21910,6 +22334,10 @@
                   {
                     "p": "shoot_right_4.gearback",
                     "x": 1,
+                    "y": 1
+                  },
+                  {
+                    "p": "thrust_right_1.aim-shoulder",
                     "y": 1
                   },
                   {
@@ -22241,6 +22669,10 @@
                     "p": "shoot_left_4.gearback"
                   },
                   {
+                    "p": "thrust_left_1.aim-shoulder",
+                    "x": 1
+                  },
+                  {
                     "p": "shoot_left_6.aim-back"
                   },
                   {
@@ -22293,6 +22725,10 @@
                   },
                   {
                     "p": "shoot_left_4.gearback"
+                  },
+                  {
+                    "p": "thrust_left_1.aim-shoulder",
+                    "x": 1
                   },
                   {
                     "p": "shoot_left_6.aim-back"
@@ -22588,6 +23024,10 @@
                     "p": "shoot_right_4.gearback"
                   },
                   {
+                    "p": "thrust_right_1.aim-shoulder",
+                    "x": -1
+                  },
+                  {
                     "p": "shoot_right_6.aim-back"
                   },
                   {
@@ -22639,6 +23079,10 @@
                   },
                   {
                     "p": "shoot_right_4.gearback"
+                  },
+                  {
+                    "p": "thrust_right_1.aim-shoulder",
+                    "x": -1
                   },
                   {
                     "p": "shoot_right_6.aim-back"
@@ -22872,6 +23316,10 @@
                     "p": "shoot_left_4.gearback"
                   },
                   {
+                    "p": "thrust_left_1.aim-shoulder",
+                    "x": 1
+                  },
+                  {
                     "p": "shoot_left_6.aim-back"
                   },
                   {
@@ -22924,6 +23372,10 @@
                   },
                   {
                     "p": "shoot_left_4.gearback"
+                  },
+                  {
+                    "p": "thrust_left_1.aim-shoulder",
+                    "x": 1
                   },
                   {
                     "p": "shoot_left_6.aim-back"
@@ -23221,6 +23673,10 @@
                     "p": "shoot_right_4.gearback"
                   },
                   {
+                    "p": "thrust_right_1.aim-shoulder",
+                    "x": -1
+                  },
+                  {
                     "p": "shoot_right_6.aim-back"
                   },
                   {
@@ -23272,6 +23728,10 @@
                   },
                   {
                     "p": "shoot_right_4.gearback"
+                  },
+                  {
+                    "p": "thrust_right_1.aim-shoulder",
+                    "x": -1
                   },
                   {
                     "p": "shoot_right_6.aim-back"
