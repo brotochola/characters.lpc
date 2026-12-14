@@ -37,10 +37,12 @@ down along the gun). From the back the gun is drawn
 behind the whole body: only the muzzle (walking, over the left shoulder) or the barrel
 (shooting, above the head, like LPC's bow) shows.
 
-The handguns are held in the right hand alone, so nothing of the character is cut but the
+The handguns are held in one hand alone, so nothing of the character is cut but the
 fist: walking and running are LPC's own walk/run frames, arms swinging as drawn, with the
-gun hanging from the fist found in every frame (`hand_info`); shooting is LPC's archer
-after the release (`shoot_*_10`), one arm out towards the target, the other on the hip.
+gun hanging from the fist found in every frame (`hand_info`; from the side the far fist,
+`far_hands`, the one that raises and shoots it, behind the body where LPC hides it);
+shooting is LPC's archer after the release (`shoot_*_10`), one arm out towards the
+target, the other on the hip.
 
 Aiming is the shot's held pose cut at the waist: standing it breathes (the upper body a
 pixel lower and back), walking it rides LPC's walk legs as one rigid block (arms, gun and
@@ -161,7 +163,7 @@ WEAPONS = {
         shell=["yY"],
         buttend=["wWWw", "WhhW", "WhhW", "dwwd"],
     ),
-    # Handguns (`hand=True`): carried and fired with the right hand alone. `grip` is where
+    # Handguns (`hand=True`): carried and fired with one hand alone. `grip` is where
     # the fist closes (the hand is drawn over it); `front` (muzzle towards the viewer) and
     # `back` (muzzle away) are placed by `frontgrip` / `backgrip` (outlined pixels);
     # `flips` are the muzzle-flip angles of the shot, pre-rotated around the grip.
@@ -478,8 +480,9 @@ def arm_parts(bt, anim, d, f):
 
 
 def right_arm(bt, anim, d, f):
-    """The arm that holds a handgun. From the side, the arm on the camera side (drawn over
-    the torso, the biggest part; left is right mirrored); towards the viewer the one on the
+    """The arm that holds a handgun (a bag, in `build_carry_panic.py`). From the side, the
+    arm on the camera side (drawn over the torso, the biggest part; left is right mirrored;
+    a handgun from the side is in the other one, `far_hands`); towards the viewer the one on the
     viewer's left, away from the viewer the one on the viewer's right. None when that arm
     is wholly hidden by the body (only the other one shows)."""
     parts = arm_parts(bt, anim, d, f)
@@ -512,6 +515,53 @@ def hand_info(bt, anim, d, f):
     bx = float(fist[fist[:, 0] >= by - 1][:, 1].mean())
     return {"fist": (int(round(fx)), int(round(fy))), "forearm": ang, "size": len(part),
             "bottom": (bx, by)}
+
+
+def far_hands(bt, anim, d, frames):
+    """From the side, the fist of the arm away from the camera (the one that aims and shoots
+    a handgun, `shoot_*_10`'s) in each frame, like `hand_info`: the second part of the arm
+    mask when it shows in front of the body (`size` > 0). Where it is hidden (swung behind
+    the body), the near fist mirrored through the middle of the swing (the arms swing
+    opposite), `size` 0: the gun goes behind the body there."""
+    s = -1 if d == "left" else 1
+    out = []; pairs = []
+    for f in frames:
+        parts = arm_parts(bt, anim, d, f)
+        near = hand_info(bt, anim, d, f)
+        hx, _ = head_anchor(bt, anim, d, f)
+        axis = hx + head_width(bt, anim, d, f) / 2
+        far = None
+        if len(parts) > 1 and (parts[1][:, 1].mean() - axis) * s > 0:
+            part = parts[1]
+            # the fist: the pixels furthest forward and down (the forearm comes out from
+            # behind the body, so the part has no shoulder to measure from)
+            key = part[:, 1] * s + part[:, 0]
+            fist = part[key >= key.max() - 4]
+            fore = part[(key < key.max() - 4) & (key >= key.max() - 9)]
+            fy, fx = fist.mean(0)
+            ay, ax = fore.mean(0) if len(fore) else (fy - 1, fx - s)
+            by = int(fist[:, 0].max())
+            bx = float(fist[fist[:, 0] >= by - 1][:, 1].mean())
+            far = {"fist": (int(round(fx)), int(round(fy))), "size": len(part), "bottom": (bx, by),
+                   "forearm": math.degrees(math.atan2(fy - ay, (fx - ax) * s))}
+            pairs.append((far["fist"][0], near["fist"][0]))
+        out.append((far, near))
+    mid = sum(a + b for a, b in pairs) / (2 * len(pairs)) if pairs else None
+    hands = []
+    for f, (far, near) in zip(frames, out):
+        if far is None:
+            x = int(round(2 * mid - near["fist"][0])) if mid is not None else near["fist"][0]
+            # ...kept behind the body's front edge, so the grip stays hidden with the hand
+            y = near["fist"][1]
+            body = base_cell(os.path.join(SHEETS, "body", "bodies", bt, anim + ".png"), d, f)[..., 3] > 0
+            xs = np.where(body[y - 2:y + 3].any(0))[0]
+            if len(xs):
+                front = int(xs.max()) if s > 0 else int(xs.min())
+                x = min(x * s, (front - HIDDEN_GRIP * s) * s) * s
+            far = {"fist": (x, near["fist"][1]), "size": 0, "bottom": (x, near["fist"][1] + 2),
+                   "forearm": CARRY_ANGLES[1] + CARRY_FORWARD}
+        hands.append(far)
+    return hands
 
 
 def carry_angle(forearm):
@@ -1022,9 +1072,11 @@ class Author:
 
     def carry(self, action, anim, frames, ms):
         """Walking or running with a handgun: LPC's own frames, arms swinging as drawn, and
-        the gun in the right hand, pointing down and forward. The fist is found in every
-        frame on the arm mask (`hand_info`); the gun's grip goes under it (the fist is drawn
-        again over the grip). From the side the gun turns with the forearm; towards the
+        the gun in one hand, pointing down and forward. The fist is found in every frame on
+        the arm mask (`hand_info`); the gun's grip goes under it (the fist is drawn again
+        over the grip). From the side it is the far fist (`far_hands`: the hand that raises
+        the gun and shoots it, so it never changes hands), the gun behind the body where
+        LPC hides that hand, and the gun turns with the forearm; towards the
         viewer it hangs straight down outside the leg; away from the viewer it is in front
         of the body, hidden but for the muzzle under the hand. It goes behind the body when
         the hand does (the arm swung behind it)."""
@@ -1032,11 +1084,14 @@ class Author:
         for d in DIRS:
             side = d in ("left", "right")
             seq = []
-            hands = [hand_info(self.bt, anim, d, f) for f in frames]
+            # from the side the gun is in the fist away from the camera, the one that
+            # raises it and shoots (`far_hands`); towards and away from the viewer the right
+            hands = (far_hands(self.bt, anim, d, frames) if side
+                     else [hand_info(self.bt, anim, d, f) for f in frames])
             # running from the side the gun turns with the arm's swing: level, pointing
             # where the character runs, with the arm stretched forward, 45 degrees down
             # with it back
-            reach = [h["fist"][0] * (-1 if d == "left" else 1) for h in hands if h]
+            reach = [h["fist"][0] * (-1 if d == "left" else 1) for h in hands if h and h["size"]]
             swing = (min(reach), max(reach)) if reach else None
             for i, f in enumerate(frames):
                 T = (anim, d, f)
@@ -1049,13 +1104,17 @@ class Author:
                 G = hand["fist"]
                 if side:
                     s = -1 if d == "left" else 1
-                    if anim == "run" and swing and swing[1] > swing[0]:
+                    if anim == "run" and hand["size"] == 0:
+                        # the far fist hidden by the body and the near arm pumping at the
+                        # chest: the gun level, only its muzzle out in front
+                        ang = RUN_ANGLES[0]
+                    elif anim == "run" and swing and swing[1] > swing[0]:
                         t = (G[0] * s - swing[0]) / (swing[1] - swing[0])
                         a = RUN_ANGLES[-1] + t * (RUN_ANGLES[0] - RUN_ANGLES[-1])
                         ang = min(RUN_ANGLES, key=lambda c: abs(c - a))
                     else:
                         ang = min(carry_angle(hand["forearm"]), WALK_MAX_ANGLE)
-                    behind = False
+                    behind = hand["size"] == 0
                     grip = G
                 else:
                     # straight down, seen edge-on (its flat side faces the leg): the grip
@@ -1428,7 +1487,8 @@ class Author:
         out = {}
         for d in DIRS:
             steps = RAISE["hand" if hand else "long"]["right" if d == "left" else d]
-            first = walk["directions"][d][RAISE_FROM[d] - 1]
+            start = RAISE_FROM_HAND_SIDE if hand and d in ("left", "right") else RAISE_FROM[d]
+            first = walk["directions"][d][start - 1]
             frames = [{"layers": [dict(l) for l in first["layers"]], "points": dict(first["points"])}]
             for step in steps:
                 layers, muzzle = self.raise_step(d, step)
@@ -1943,6 +2003,9 @@ STRAFE_ACTIONS = False
 # the fist (male, facing right or the viewer); `a`: the side view's angle (muzzle down
 # when positive); `at`: the gun's grip or centre from the fist.
 RAISE_FROM = {"up": 1, "down": 1, "right": 8, "left": 8}
+# ...a handgun from the side starts from the walk frame whose far fist, the one that holds
+# it, shows in front of the body (`walk_*_4`, the legs nearly as close to standing)
+RAISE_FROM_HAND_SIDE = 4
 RAISE_MS = {"hand": (60, 70, 70, 90), "long": (70, 80, 80, 100)}
 RAISE_LABELS = {"raise": "{} raise to aim", "lower": "{} lower from aim"}
 RAISE = {
@@ -2063,6 +2126,7 @@ SMEAR_RGBA = (236, 240, 244, 200)   # the 1 px smear of a swing
 SMEAR_GAP = 3                       # it stops this far from the swinging end
 SMEAR_BOW = 0.3                     # how far it bows away from the shoulders
 CARRY_BARREL = 3       # carried towards the viewer, this many rows of the gun show below the fist
+HIDDEN_GRIP = 3        # from the side a gun in the hidden far fist keeps its grip this far inside the body's front
 HIDDEN_ARM = 55        # an arm-mask part smaller than this is mostly hidden by the body
 HAND_SHOOT_FRAME = 10  # shoot_*_10: the archer's bow arm still out, the other hand on the hip
 UP_GUN = (0, 0)        # away from the viewer: the handgun's grip from the top of the raised fist

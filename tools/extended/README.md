@@ -47,20 +47,27 @@ So far, for the `male` and `female` body types:
   (`pistol.png`, a black 9 mm semi-automatic, and `revolver.png`, a steel .44
   Magnum with a wooden grip). The pistol fires a double tap and ejects a casing to
   the shooter's right with every shot; the revolver fires two heavier shots and
-  ejects nothing; no muzzle flash. A handgun is held in the right hand alone, so
+  ejects nothing; no muzzle flash. A handgun is held in one hand alone, the same
+  one walking, running, raising, aiming, shooting and striking, so
   walking and running the character is LPC's own frames as drawn (`frame`
   pieces): only the fist is cut out of the frame (`<frame>.gunhand`) and drawn
   again over the grip; shooting, the frame is drawn in its layer groups so the
   head can drop the hanging locks of hair (see below).
   - Walking and running: LPC's `walk` and `run` frames with their natural arm
-    swing. The right fist is found in every frame on the arm mask (`hand_info` in
+    swing. The fist is found in every frame on the arm mask (`hand_info` in
     `build_guns.py`: the last pixels of the arm, and the forearm before them) and
-    the gun hangs from it pointing down and forward. From the side (the arm on the
-    camera side; `left` mirrors `right`) it points forward, never straight down:
-    walking it turns with the forearm, 45° to 60° below the horizontal
-    (`WALK_MAX_ANGLE`), and running it turns with the arm's swing, level and
-    pointing where the character runs with the arm stretched forward, 45° down with
-    it back (`RUN_ANGLES`); towards the viewer
+    the gun hangs from it pointing down and forward. From the side it is the far
+    hand (`far_hands`; `left` mirrors `right`), the one the shot holds out at the
+    target, the raise lifts and the whip swings, so the gun never changes hands. It
+    points forward, never straight down: walking it turns with the forearm, 45° to
+    60° below the horizontal (`WALK_MAX_ANGLE`), and running it turns with the
+    arm's swing, level and pointing where the character runs with the arm
+    stretched forward, 45° down with it back (`RUN_ANGLES`). Where LPC hides that
+    hand behind the body (walking, `walk_*_1`, `_2` and some of `_3`, `_7`, `_8`;
+    running, all but `run_*_3` to `_5`) the gun is drawn behind the body, at the
+    near fist mirrored through the middle of the swing and kept `HIDDEN_GRIP` px
+    inside the body's front edge, so only its muzzle peeks out (running, level);
+    towards the viewer
     it hangs straight down from the hand on the viewer's left, seen edge-on (its
     flat side faces the leg, as in a PixelLab reference render), held in front of
     the hand and drawn over it, only the barrel showing below the fist
@@ -113,7 +120,8 @@ So far, for the `male` and `female` body types:
     the gun to aiming it. The first frame is a `<w>_walk` frame, pixel for pixel: the
     one whose legs are nearest to standing (`RAISE_FROM`: LPC's `walk_*_1`, the first
     frame of `<w>_walk`, towards and away from the viewer; `walk_*_8`, the last frame
-    of `<w>_walk`, from the side). Then two in-betweens on LPC's archer raising the bow
+    of `<w>_walk`, from the side; a handgun from the side `walk_*_4`, frame 3, where
+    the far fist that holds it shows: `RAISE_FROM_HAND_SIDE`). Then two in-betweens on LPC's archer raising the bow
     arm, as drawn, with the gun in the fist that rises (`shoot_*_2` and `_3` from the
     side, `_4` and `_5` away from the viewer; towards the viewer `_4` and `_5` for the
     long guns, `_2` and `_3` for the handguns); the last frame is the aim's first frame,
@@ -125,14 +133,12 @@ So far, for the `male` and `female` body types:
     handgun the muzzle-on view in the fist held out; away from the viewer the gun stays
     behind the body, rising with the raised hand until it shows over the shoulder. Each
     frame has its `muzzle` point and the last an event `ready`. 60, 70, 70, 90 ms (290)
-    for the handguns, 70, 80, 80, 100 ms (330) for the long guns (`RAISE_MS`). The
-    handguns carry in the hand on the camera side and shoot from the side with the arm
-    pointing at the target, the far one: from the side the raise moves the gun to that
-    hand on its first in-between;
+    for the handguns, 70, 80, 80, 100 ms (330) for the long guns (`RAISE_MS`). From
+    the side a handgun stays in the far hand from the walk to the shot;
   - `<w>_lower` (*lower from aim*): the same frames and times reversed, from the aim's
     first frame to the `<w>_walk` frame the raise started from (event `lowered` on it),
     so a game goes on walking from that frame: `<w>_walk` frame 0 facing up or down,
-    frame 7 facing left or right;
+    frame 7 facing left or right (frame 3 for the handguns);
   - `<w>_butt` (shotgun, M16, AK47, *butt strike*), 6 frames (120, 110, 110, 150, 130,
     130 ms). From the side it is built on the aiming pose (`Author.butt_lunge`, both
     hands on the gun at the chest and face): pulled back a pixel with the gun swinging

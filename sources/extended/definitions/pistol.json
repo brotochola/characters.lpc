@@ -48,60 +48,56 @@
         "rect": [103, 0, 12, 9],
         "pivot": [3, 5]
       },
-      "pistol_d30": {
-        "rect": [0, 13, 13, 9],
-        "pivot": [4, 5]
-      },
       "pistol_edgerim": {
-        "rect": [15, 13, 4, 8],
+        "rect": [117, 0, 4, 8],
         "pivot": [1, 0]
       },
       "pistol_smear_whip_up_male": {
-        "rect": [21, 13, 6, 19],
+        "rect": [0, 13, 6, 19],
         "pivot": [0, 0]
       },
       "pistol_d80": {
-        "rect": [29, 13, 10, 11],
+        "rect": [8, 13, 10, 11],
         "pivot": [3, 4]
       },
       "pistol_u45": {
-        "rect": [41, 13, 9, 13],
+        "rect": [20, 13, 9, 13],
         "pivot": [5, 8]
       },
       "pistol_smear_whip_left_male": {
-        "rect": [52, 13, 6, 20],
+        "rect": [31, 13, 6, 20],
         "pivot": [0, 0]
       },
       "pistol_u90": {
-        "rect": [60, 13, 9, 11],
+        "rect": [39, 13, 9, 11],
         "pivot": [5, 7]
       },
       "pistol_smear_whip_down_male": {
-        "rect": [71, 13, 17, 21],
+        "rect": [50, 13, 17, 21],
         "pivot": [0, 0]
       },
       "pistol_smear_whip_right_male": {
-        "rect": [90, 13, 6, 20],
+        "rect": [69, 13, 6, 20],
         "pivot": [0, 0]
       },
       "pistol_d20": {
-        "rect": [98, 13, 13, 9],
+        "rect": [77, 13, 13, 9],
         "pivot": [4, 5]
       },
       "pistol_smear_whip_up_female": {
-        "rect": [113, 13, 6, 19],
+        "rect": [92, 13, 6, 19],
         "pivot": [0, 0]
       },
       "pistol_smear_whip_left_female": {
-        "rect": [121, 13, 6, 20],
+        "rect": [100, 13, 6, 20],
         "pivot": [0, 0]
       },
       "pistol_smear_whip_down_female": {
-        "rect": [0, 36, 13, 21],
+        "rect": [108, 13, 13, 21],
         "pivot": [0, 0]
       },
       "pistol_smear_whip_right_female": {
-        "rect": [15, 36, 6, 20],
+        "rect": [0, 36, 6, 20],
         "pivot": [0, 0]
       }
     },
@@ -239,38 +235,17 @@
           "dir": "left",
           "frame": 1
         },
-        "walk_left_1.gunhand": {
-          "kind": "arms",
-          "anim": "walk",
-          "dir": "left",
-          "frame": 1,
-          "rects": [[28, 46, 37, 53]]
-        },
         "walk_left_2": {
           "kind": "frame",
           "anim": "walk",
           "dir": "left",
           "frame": 2
         },
-        "walk_left_2.gunhand": {
-          "kind": "arms",
-          "anim": "walk",
-          "dir": "left",
-          "frame": 2,
-          "rects": [[30, 46, 39, 53]]
-        },
         "walk_left_3": {
           "kind": "frame",
           "anim": "walk",
           "dir": "left",
           "frame": 3
-        },
-        "walk_left_3.gunhand": {
-          "kind": "arms",
-          "anim": "walk",
-          "dir": "left",
-          "frame": 3,
-          "rects": [[37, 46, 46, 53]]
         },
         "walk_left_4": {
           "kind": "frame",
@@ -283,7 +258,7 @@
           "anim": "walk",
           "dir": "left",
           "frame": 4,
-          "rects": [[38, 46, 47, 53]]
+          "rects": [[19, 45, 28, 52]]
         },
         "walk_left_5": {
           "kind": "frame",
@@ -296,7 +271,7 @@
           "anim": "walk",
           "dir": "left",
           "frame": 5,
-          "rects": [[40, 46, 49, 53]]
+          "rects": [[17, 45, 26, 52]]
         },
         "walk_left_6": {
           "kind": "frame",
@@ -309,7 +284,7 @@
           "anim": "walk",
           "dir": "left",
           "frame": 6,
-          "rects": [[38, 46, 47, 53]]
+          "rects": [[20, 45, 29, 52]]
         },
         "walk_left_7": {
           "kind": "frame",
@@ -317,25 +292,11 @@
           "dir": "left",
           "frame": 7
         },
-        "walk_left_7.gunhand": {
-          "kind": "arms",
-          "anim": "walk",
-          "dir": "left",
-          "frame": 7,
-          "rects": [[35, 46, 44, 53]]
-        },
         "walk_left_8": {
           "kind": "frame",
           "anim": "walk",
           "dir": "left",
           "frame": 8
-        },
-        "walk_left_8.gunhand": {
-          "kind": "arms",
-          "anim": "walk",
-          "dir": "left",
-          "frame": 8,
-          "rects": [[33, 45, 42, 52]]
         },
         "walk_down_1": {
           "kind": "frame",
@@ -391,38 +352,17 @@
           "dir": "right",
           "frame": 1
         },
-        "walk_right_1.gunhand": {
-          "kind": "arms",
-          "anim": "walk",
-          "dir": "right",
-          "frame": 1,
-          "rects": [[27, 46, 36, 53]]
-        },
         "walk_right_2": {
           "kind": "frame",
           "anim": "walk",
           "dir": "right",
           "frame": 2
         },
-        "walk_right_2.gunhand": {
-          "kind": "arms",
-          "anim": "walk",
-          "dir": "right",
-          "frame": 2,
-          "rects": [[25, 46, 34, 53]]
-        },
         "walk_right_3": {
           "kind": "frame",
           "anim": "walk",
           "dir": "right",
           "frame": 3
-        },
-        "walk_right_3.gunhand": {
-          "kind": "arms",
-          "anim": "walk",
-          "dir": "right",
-          "frame": 3,
-          "rects": [[18, 46, 27, 53]]
         },
         "walk_right_4": {
           "kind": "frame",
@@ -435,7 +375,7 @@
           "anim": "walk",
           "dir": "right",
           "frame": 4,
-          "rects": [[17, 46, 26, 53]]
+          "rects": [[36, 45, 45, 52]]
         },
         "walk_right_5": {
           "kind": "frame",
@@ -448,7 +388,7 @@
           "anim": "walk",
           "dir": "right",
           "frame": 5,
-          "rects": [[15, 46, 24, 53]]
+          "rects": [[38, 45, 47, 52]]
         },
         "walk_right_6": {
           "kind": "frame",
@@ -461,7 +401,7 @@
           "anim": "walk",
           "dir": "right",
           "frame": 6,
-          "rects": [[17, 46, 26, 53]]
+          "rects": [[35, 45, 44, 52]]
         },
         "walk_right_7": {
           "kind": "frame",
@@ -469,25 +409,11 @@
           "dir": "right",
           "frame": 7
         },
-        "walk_right_7.gunhand": {
-          "kind": "arms",
-          "anim": "walk",
-          "dir": "right",
-          "frame": 7,
-          "rects": [[20, 46, 29, 53]]
-        },
         "walk_right_8": {
           "kind": "frame",
           "anim": "walk",
           "dir": "right",
           "frame": 8
-        },
-        "walk_right_8.gunhand": {
-          "kind": "arms",
-          "anim": "walk",
-          "dir": "right",
-          "frame": 8,
-          "rects": [[22, 45, 31, 52]]
         },
         "run_up_0": {
           "kind": "frame",
@@ -543,38 +469,17 @@
           "dir": "left",
           "frame": 0
         },
-        "run_left_0.gunhand": {
-          "kind": "arms",
-          "anim": "run",
-          "dir": "left",
-          "frame": 0,
-          "rects": [[19, 38, 28, 45]]
-        },
         "run_left_1": {
           "kind": "frame",
           "anim": "run",
           "dir": "left",
           "frame": 1
         },
-        "run_left_1.gunhand": {
-          "kind": "arms",
-          "anim": "run",
-          "dir": "left",
-          "frame": 1,
-          "rects": [[22, 41, 31, 48]]
-        },
         "run_left_2": {
           "kind": "frame",
           "anim": "run",
           "dir": "left",
           "frame": 2
-        },
-        "run_left_2.gunhand": {
-          "kind": "arms",
-          "anim": "run",
-          "dir": "left",
-          "frame": 2,
-          "rects": [[28, 43, 37, 50]]
         },
         "run_left_3": {
           "kind": "frame",
@@ -587,7 +492,7 @@
           "anim": "run",
           "dir": "left",
           "frame": 3,
-          "rects": [[34, 38, 43, 45]]
+          "rects": [[17, 37, 26, 44]]
         },
         "run_left_4": {
           "kind": "frame",
@@ -600,7 +505,7 @@
           "anim": "run",
           "dir": "left",
           "frame": 4,
-          "rects": [[31, 40, 40, 47]]
+          "rects": [[15, 38, 24, 45]]
         },
         "run_left_5": {
           "kind": "frame",
@@ -613,7 +518,7 @@
           "anim": "run",
           "dir": "left",
           "frame": 5,
-          "rects": [[28, 43, 37, 50]]
+          "rects": [[19, 41, 28, 48]]
         },
         "run_left_6": {
           "kind": "frame",
@@ -621,25 +526,11 @@
           "dir": "left",
           "frame": 6
         },
-        "run_left_6.gunhand": {
-          "kind": "arms",
-          "anim": "run",
-          "dir": "left",
-          "frame": 6,
-          "rects": [[26, 43, 35, 50]]
-        },
         "run_left_7": {
           "kind": "frame",
           "anim": "run",
           "dir": "left",
           "frame": 7
-        },
-        "run_left_7.gunhand": {
-          "kind": "arms",
-          "anim": "run",
-          "dir": "left",
-          "frame": 7,
-          "rects": [[20, 39, 29, 46]]
         },
         "run_down_0": {
           "kind": "frame",
@@ -695,38 +586,17 @@
           "dir": "right",
           "frame": 0
         },
-        "run_right_0.gunhand": {
-          "kind": "arms",
-          "anim": "run",
-          "dir": "right",
-          "frame": 0,
-          "rects": [[36, 38, 45, 45]]
-        },
         "run_right_1": {
           "kind": "frame",
           "anim": "run",
           "dir": "right",
           "frame": 1
         },
-        "run_right_1.gunhand": {
-          "kind": "arms",
-          "anim": "run",
-          "dir": "right",
-          "frame": 1,
-          "rects": [[33, 41, 42, 48]]
-        },
         "run_right_2": {
           "kind": "frame",
           "anim": "run",
           "dir": "right",
           "frame": 2
-        },
-        "run_right_2.gunhand": {
-          "kind": "arms",
-          "anim": "run",
-          "dir": "right",
-          "frame": 2,
-          "rects": [[26, 43, 35, 50]]
         },
         "run_right_3": {
           "kind": "frame",
@@ -739,7 +609,7 @@
           "anim": "run",
           "dir": "right",
           "frame": 3,
-          "rects": [[21, 38, 30, 45]]
+          "rects": [[38, 37, 47, 44]]
         },
         "run_right_4": {
           "kind": "frame",
@@ -752,7 +622,7 @@
           "anim": "run",
           "dir": "right",
           "frame": 4,
-          "rects": [[24, 40, 33, 47]]
+          "rects": [[40, 38, 49, 45]]
         },
         "run_right_5": {
           "kind": "frame",
@@ -765,7 +635,7 @@
           "anim": "run",
           "dir": "right",
           "frame": 5,
-          "rects": [[27, 43, 36, 50]]
+          "rects": [[36, 41, 45, 48]]
         },
         "run_right_6": {
           "kind": "frame",
@@ -773,25 +643,11 @@
           "dir": "right",
           "frame": 6
         },
-        "run_right_6.gunhand": {
-          "kind": "arms",
-          "anim": "run",
-          "dir": "right",
-          "frame": 6,
-          "rects": [[29, 43, 38, 50]]
-        },
         "run_right_7": {
           "kind": "frame",
           "anim": "run",
           "dir": "right",
           "frame": 7
-        },
-        "run_right_7.gunhand": {
-          "kind": "arms",
-          "anim": "run",
-          "dir": "right",
-          "frame": 7,
-          "rects": [[35, 39, 44, 46]]
         },
         "shoot_up_10.head": {
           "kind": "head",
@@ -2628,60 +2484,51 @@
                 "t": 100,
                 "layers": [
                   {
+                    "p": "pistol_d60",
+                    "x": 30,
+                    "y": 44,
+                    "sx": -1
+                  },
+                  {
                     "p": "walk_left_1"
-                  },
-                  {
-                    "p": "pistol_d45",
-                    "x": 29,
-                    "y": 44,
-                    "sx": -1
-                  },
-                  {
-                    "p": "walk_left_1.gunhand"
                   }
                 ],
                 "points": {
-                  "muzzle": [25, 52]
+                  "muzzle": [27, 54]
                 }
               },
               {
                 "t": 100,
                 "layers": [
-                  {
-                    "p": "walk_left_2"
-                  },
-                  {
-                    "p": "pistol_d45",
-                    "x": 31,
-                    "y": 44,
-                    "sx": -1
-                  },
-                  {
-                    "p": "walk_left_2.gunhand"
-                  }
-                ],
-                "points": {
-                  "muzzle": [27, 52]
-                }
-              },
-              {
-                "t": 100,
-                "layers": [
-                  {
-                    "p": "walk_left_3"
-                  },
                   {
                     "p": "pistol_d60",
-                    "x": 38,
+                    "x": 28,
                     "y": 44,
                     "sx": -1
                   },
                   {
-                    "p": "walk_left_3.gunhand"
+                    "p": "walk_left_2"
                   }
                 ],
                 "points": {
-                  "muzzle": [35, 54]
+                  "muzzle": [25, 54]
+                }
+              },
+              {
+                "t": 100,
+                "layers": [
+                  {
+                    "p": "pistol_d60",
+                    "x": 25,
+                    "y": 44,
+                    "sx": -1
+                  },
+                  {
+                    "p": "walk_left_3"
+                  }
+                ],
+                "points": {
+                  "muzzle": [22, 54]
                 }
               },
               {
@@ -2692,8 +2539,8 @@
                   },
                   {
                     "p": "pistol_d60",
-                    "x": 39,
-                    "y": 44,
+                    "x": 20,
+                    "y": 43,
                     "sx": -1
                   },
                   {
@@ -2701,7 +2548,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [36, 54]
+                  "muzzle": [17, 53]
                 }
               },
               {
@@ -2711,9 +2558,9 @@
                     "p": "walk_left_5"
                   },
                   {
-                    "p": "pistol_d60",
-                    "x": 41,
-                    "y": 44,
+                    "p": "pistol_d45",
+                    "x": 18,
+                    "y": 43,
                     "sx": -1
                   },
                   {
@@ -2721,7 +2568,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [38, 54]
+                  "muzzle": [14, 51]
                 }
               },
               {
@@ -2732,8 +2579,8 @@
                   },
                   {
                     "p": "pistol_d60",
-                    "x": 39,
-                    "y": 44,
+                    "x": 21,
+                    "y": 43,
                     "sx": -1
                   },
                   {
@@ -2741,47 +2588,41 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [36, 54]
+                  "muzzle": [18, 53]
                 }
               },
               {
                 "t": 100,
                 "layers": [
                   {
-                    "p": "walk_left_7"
-                  },
-                  {
-                    "p": "pistol_d45",
-                    "x": 36,
+                    "p": "pistol_d60",
+                    "x": 25,
                     "y": 44,
                     "sx": -1
                   },
                   {
-                    "p": "walk_left_7.gunhand"
+                    "p": "walk_left_7"
                   }
                 ],
                 "points": {
-                  "muzzle": [32, 52]
+                  "muzzle": [22, 54]
                 }
               },
               {
                 "t": 100,
                 "layers": [
                   {
-                    "p": "walk_left_8"
-                  },
-                  {
-                    "p": "pistol_d45",
-                    "x": 34,
+                    "p": "pistol_d60",
+                    "x": 26,
                     "y": 43,
                     "sx": -1
                   },
                   {
-                    "p": "walk_left_8.gunhand"
+                    "p": "walk_left_8"
                   }
                 ],
                 "points": {
-                  "muzzle": [30, 51]
+                  "muzzle": [23, 53]
                 }
               }
             ],
@@ -2920,57 +2761,48 @@
                 "t": 100,
                 "layers": [
                   {
+                    "p": "pistol_d60",
+                    "x": 26,
+                    "y": 44
+                  },
+                  {
                     "p": "walk_right_1"
-                  },
-                  {
-                    "p": "pistol_d45",
-                    "x": 27,
-                    "y": 44
-                  },
-                  {
-                    "p": "walk_right_1.gunhand"
                   }
                 ],
                 "points": {
-                  "muzzle": [38, 52]
+                  "muzzle": [36, 54]
                 }
               },
               {
                 "t": 100,
                 "layers": [
-                  {
-                    "p": "walk_right_2"
-                  },
-                  {
-                    "p": "pistol_d45",
-                    "x": 25,
-                    "y": 44
-                  },
-                  {
-                    "p": "walk_right_2.gunhand"
-                  }
-                ],
-                "points": {
-                  "muzzle": [36, 52]
-                }
-              },
-              {
-                "t": 100,
-                "layers": [
-                  {
-                    "p": "walk_right_3"
-                  },
                   {
                     "p": "pistol_d60",
-                    "x": 18,
+                    "x": 28,
                     "y": 44
                   },
                   {
-                    "p": "walk_right_3.gunhand"
+                    "p": "walk_right_2"
                   }
                 ],
                 "points": {
-                  "muzzle": [28, 54]
+                  "muzzle": [38, 54]
+                }
+              },
+              {
+                "t": 100,
+                "layers": [
+                  {
+                    "p": "pistol_d60",
+                    "x": 31,
+                    "y": 44
+                  },
+                  {
+                    "p": "walk_right_3"
+                  }
+                ],
+                "points": {
+                  "muzzle": [41, 54]
                 }
               },
               {
@@ -2981,15 +2813,15 @@
                   },
                   {
                     "p": "pistol_d60",
-                    "x": 17,
-                    "y": 44
+                    "x": 36,
+                    "y": 43
                   },
                   {
                     "p": "walk_right_4.gunhand"
                   }
                 ],
                 "points": {
-                  "muzzle": [27, 54]
+                  "muzzle": [46, 53]
                 }
               },
               {
@@ -2999,16 +2831,16 @@
                     "p": "walk_right_5"
                   },
                   {
-                    "p": "pistol_d60",
-                    "x": 15,
-                    "y": 44
+                    "p": "pistol_d45",
+                    "x": 38,
+                    "y": 43
                   },
                   {
                     "p": "walk_right_5.gunhand"
                   }
                 ],
                 "points": {
-                  "muzzle": [25, 54]
+                  "muzzle": [49, 51]
                 }
               },
               {
@@ -3019,53 +2851,47 @@
                   },
                   {
                     "p": "pistol_d60",
-                    "x": 17,
-                    "y": 44
+                    "x": 35,
+                    "y": 43
                   },
                   {
                     "p": "walk_right_6.gunhand"
                   }
                 ],
                 "points": {
-                  "muzzle": [27, 54]
+                  "muzzle": [45, 53]
                 }
               },
               {
                 "t": 100,
                 "layers": [
                   {
-                    "p": "walk_right_7"
-                  },
-                  {
-                    "p": "pistol_d45",
-                    "x": 20,
+                    "p": "pistol_d60",
+                    "x": 31,
                     "y": 44
                   },
                   {
-                    "p": "walk_right_7.gunhand"
+                    "p": "walk_right_7"
                   }
                 ],
                 "points": {
-                  "muzzle": [31, 52]
+                  "muzzle": [41, 54]
                 }
               },
               {
                 "t": 100,
                 "layers": [
                   {
-                    "p": "walk_right_8"
-                  },
-                  {
-                    "p": "pistol_d45",
-                    "x": 22,
+                    "p": "pistol_d60",
+                    "x": 30,
                     "y": 43
                   },
                   {
-                    "p": "walk_right_8.gunhand"
+                    "p": "walk_right_8"
                   }
                 ],
                 "points": {
-                  "muzzle": [33, 51]
+                  "muzzle": [40, 53]
                 }
               }
             ]
@@ -3210,60 +3036,51 @@
                 "t": 80,
                 "layers": [
                   {
-                    "p": "run_left_0"
-                  },
-                  {
                     "p": "pistol",
-                    "x": 21,
+                    "x": 31,
                     "y": 36,
                     "sx": -1
                   },
                   {
-                    "p": "run_left_0.gunhand"
+                    "p": "run_left_0"
                   }
                 ],
                 "points": {
-                  "muzzle": [16, 38]
+                  "muzzle": [26, 38]
                 }
               },
               {
                 "t": 80,
                 "layers": [
                   {
-                    "p": "run_left_1"
-                  },
-                  {
-                    "p": "pistol_d15",
-                    "x": 24,
+                    "p": "pistol",
+                    "x": 28,
                     "y": 39,
                     "sx": -1
                   },
                   {
-                    "p": "run_left_1.gunhand"
+                    "p": "run_left_1"
                   }
                 ],
                 "points": {
-                  "muzzle": [18, 43]
+                  "muzzle": [23, 41]
                 }
               },
               {
                 "t": 80,
                 "layers": [
                   {
-                    "p": "run_left_2"
-                  },
-                  {
-                    "p": "pistol_d30",
-                    "x": 29,
+                    "p": "pistol",
+                    "x": 26,
                     "y": 41,
                     "sx": -1
                   },
                   {
-                    "p": "run_left_2.gunhand"
+                    "p": "run_left_2"
                   }
                 ],
                 "points": {
-                  "muzzle": [24, 47]
+                  "muzzle": [21, 43]
                 }
               },
               {
@@ -3273,9 +3090,9 @@
                     "p": "run_left_3"
                   },
                   {
-                    "p": "pistol_d45",
-                    "x": 35,
-                    "y": 36,
+                    "p": "pistol_d15",
+                    "x": 19,
+                    "y": 35,
                     "sx": -1
                   },
                   {
@@ -3283,7 +3100,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [31, 44]
+                  "muzzle": [13, 39]
                 }
               },
               {
@@ -3293,9 +3110,9 @@
                     "p": "run_left_4"
                   },
                   {
-                    "p": "pistol_d30",
-                    "x": 32,
-                    "y": 38,
+                    "p": "pistol",
+                    "x": 17,
+                    "y": 36,
                     "sx": -1
                   },
                   {
@@ -3303,7 +3120,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [27, 44]
+                  "muzzle": [12, 38]
                 }
               },
               {
@@ -3313,9 +3130,9 @@
                     "p": "run_left_5"
                   },
                   {
-                    "p": "pistol_d30",
-                    "x": 29,
-                    "y": 41,
+                    "p": "pistol_d45",
+                    "x": 20,
+                    "y": 39,
                     "sx": -1
                   },
                   {
@@ -3323,47 +3140,41 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [24, 47]
+                  "muzzle": [16, 47]
                 }
               },
               {
                 "t": 80,
                 "layers": [
                   {
-                    "p": "run_left_6"
-                  },
-                  {
-                    "p": "pistol_d15",
-                    "x": 28,
+                    "p": "pistol",
+                    "x": 26,
                     "y": 41,
                     "sx": -1
                   },
                   {
-                    "p": "run_left_6.gunhand"
+                    "p": "run_left_6"
                   }
                 ],
                 "points": {
-                  "muzzle": [22, 45]
+                  "muzzle": [21, 43]
                 }
               },
               {
                 "t": 80,
                 "layers": [
                   {
-                    "p": "run_left_7"
-                  },
-                  {
                     "p": "pistol",
-                    "x": 22,
+                    "x": 30,
                     "y": 37,
                     "sx": -1
                   },
                   {
-                    "p": "run_left_7.gunhand"
+                    "p": "run_left_7"
                   }
                 ],
                 "points": {
-                  "muzzle": [17, 39]
+                  "muzzle": [25, 39]
                 }
               }
             ],
@@ -3502,57 +3313,48 @@
                 "t": 80,
                 "layers": [
                   {
-                    "p": "run_right_0"
-                  },
-                  {
                     "p": "pistol",
-                    "x": 37,
+                    "x": 27,
                     "y": 36
                   },
                   {
-                    "p": "run_right_0.gunhand"
+                    "p": "run_right_0"
                   }
                 ],
                 "points": {
-                  "muzzle": [47, 38]
+                  "muzzle": [37, 38]
                 }
               },
               {
                 "t": 80,
                 "layers": [
                   {
-                    "p": "run_right_1"
-                  },
-                  {
-                    "p": "pistol_d15",
-                    "x": 34,
+                    "p": "pistol",
+                    "x": 30,
                     "y": 39
                   },
                   {
-                    "p": "run_right_1.gunhand"
+                    "p": "run_right_1"
                   }
                 ],
                 "points": {
-                  "muzzle": [45, 43]
+                  "muzzle": [40, 41]
                 }
               },
               {
                 "t": 80,
                 "layers": [
                   {
-                    "p": "run_right_2"
-                  },
-                  {
-                    "p": "pistol_d30",
-                    "x": 26,
+                    "p": "pistol",
+                    "x": 32,
                     "y": 41
                   },
                   {
-                    "p": "run_right_2.gunhand"
+                    "p": "run_right_2"
                   }
                 ],
                 "points": {
-                  "muzzle": [38, 47]
+                  "muzzle": [42, 43]
                 }
               },
               {
@@ -3562,16 +3364,16 @@
                     "p": "run_right_3"
                   },
                   {
-                    "p": "pistol_d45",
-                    "x": 21,
-                    "y": 36
+                    "p": "pistol_d15",
+                    "x": 39,
+                    "y": 35
                   },
                   {
                     "p": "run_right_3.gunhand"
                   }
                 ],
                 "points": {
-                  "muzzle": [32, 44]
+                  "muzzle": [50, 39]
                 }
               },
               {
@@ -3581,16 +3383,16 @@
                     "p": "run_right_4"
                   },
                   {
-                    "p": "pistol_d30",
-                    "x": 24,
-                    "y": 38
+                    "p": "pistol",
+                    "x": 41,
+                    "y": 36
                   },
                   {
                     "p": "run_right_4.gunhand"
                   }
                 ],
                 "points": {
-                  "muzzle": [36, 44]
+                  "muzzle": [51, 38]
                 }
               },
               {
@@ -3600,54 +3402,48 @@
                     "p": "run_right_5"
                   },
                   {
-                    "p": "pistol_d30",
-                    "x": 27,
-                    "y": 41
+                    "p": "pistol_d45",
+                    "x": 36,
+                    "y": 39
                   },
                   {
                     "p": "run_right_5.gunhand"
                   }
                 ],
                 "points": {
-                  "muzzle": [39, 47]
+                  "muzzle": [47, 47]
                 }
               },
               {
                 "t": 80,
                 "layers": [
                   {
-                    "p": "run_right_6"
-                  },
-                  {
-                    "p": "pistol_d15",
-                    "x": 30,
+                    "p": "pistol",
+                    "x": 32,
                     "y": 41
                   },
                   {
-                    "p": "run_right_6.gunhand"
+                    "p": "run_right_6"
                   }
                 ],
                 "points": {
-                  "muzzle": [41, 45]
+                  "muzzle": [42, 43]
                 }
               },
               {
                 "t": 80,
                 "layers": [
                   {
-                    "p": "run_right_7"
-                  },
-                  {
                     "p": "pistol",
-                    "x": 36,
+                    "x": 28,
                     "y": 37
                   },
                   {
-                    "p": "run_right_7.gunhand"
+                    "p": "run_right_7"
                   }
                 ],
                 "points": {
-                  "muzzle": [46, 39]
+                  "muzzle": [38, 39]
                 }
               }
             ]
@@ -8675,20 +8471,20 @@
                 "t": 60,
                 "layers": [
                   {
-                    "p": "walk_left_8"
+                    "p": "walk_left_4"
                   },
                   {
-                    "p": "pistol_d45",
-                    "x": 34,
+                    "p": "pistol_d60",
+                    "x": 20,
                     "y": 43,
                     "sx": -1
                   },
                   {
-                    "p": "walk_left_8.gunhand"
+                    "p": "walk_left_4.gunhand"
                   }
                 ],
                 "points": {
-                  "muzzle": [30, 51]
+                  "muzzle": [17, 53]
                 }
               },
               {
@@ -8911,19 +8707,19 @@
                 "t": 60,
                 "layers": [
                   {
-                    "p": "walk_right_8"
+                    "p": "walk_right_4"
                   },
                   {
-                    "p": "pistol_d45",
-                    "x": 22,
+                    "p": "pistol_d60",
+                    "x": 36,
                     "y": 43
                   },
                   {
-                    "p": "walk_right_8.gunhand"
+                    "p": "walk_right_4.gunhand"
                   }
                 ],
                 "points": {
-                  "muzzle": [33, 51]
+                  "muzzle": [46, 53]
                 }
               },
               {
@@ -9270,20 +9066,20 @@
                 "t": 60,
                 "layers": [
                   {
-                    "p": "walk_left_8"
+                    "p": "walk_left_4"
                   },
                   {
-                    "p": "pistol_d45",
-                    "x": 34,
+                    "p": "pistol_d60",
+                    "x": 20,
                     "y": 43,
                     "sx": -1
                   },
                   {
-                    "p": "walk_left_8.gunhand"
+                    "p": "walk_left_4.gunhand"
                   }
                 ],
                 "points": {
-                  "muzzle": [30, 51]
+                  "muzzle": [17, 53]
                 },
                 "events": ["lowered"]
               }
@@ -9503,19 +9299,19 @@
                 "t": 60,
                 "layers": [
                   {
-                    "p": "walk_right_8"
+                    "p": "walk_right_4"
                   },
                   {
-                    "p": "pistol_d45",
-                    "x": 22,
+                    "p": "pistol_d60",
+                    "x": 36,
                     "y": 43
                   },
                   {
-                    "p": "walk_right_8.gunhand"
+                    "p": "walk_right_4.gunhand"
                   }
                 ],
                 "points": {
-                  "muzzle": [33, 51]
+                  "muzzle": [46, 53]
                 },
                 "events": ["lowered"]
               }
@@ -10227,25 +10023,11 @@
           "dir": "left",
           "frame": 1
         },
-        "walk_left_1.gunhand": {
-          "kind": "arms",
-          "anim": "walk",
-          "dir": "left",
-          "frame": 1,
-          "rects": [[27, 46, 36, 53]]
-        },
         "walk_left_2": {
           "kind": "frame",
           "anim": "walk",
           "dir": "left",
           "frame": 2
-        },
-        "walk_left_2.gunhand": {
-          "kind": "arms",
-          "anim": "walk",
-          "dir": "left",
-          "frame": 2,
-          "rects": [[31, 46, 40, 53]]
         },
         "walk_left_3": {
           "kind": "frame",
@@ -10258,7 +10040,7 @@
           "anim": "walk",
           "dir": "left",
           "frame": 3,
-          "rects": [[36, 46, 45, 53]]
+          "rects": [[21, 46, 30, 53]]
         },
         "walk_left_4": {
           "kind": "frame",
@@ -10271,7 +10053,7 @@
           "anim": "walk",
           "dir": "left",
           "frame": 4,
-          "rects": [[38, 45, 47, 52]]
+          "rects": [[19, 45, 28, 52]]
         },
         "walk_left_5": {
           "kind": "frame",
@@ -10284,7 +10066,7 @@
           "anim": "walk",
           "dir": "left",
           "frame": 5,
-          "rects": [[39, 45, 48, 52]]
+          "rects": [[18, 45, 27, 52]]
         },
         "walk_left_6": {
           "kind": "frame",
@@ -10297,7 +10079,7 @@
           "anim": "walk",
           "dir": "left",
           "frame": 6,
-          "rects": [[38, 45, 47, 52]]
+          "rects": [[19, 45, 28, 52]]
         },
         "walk_left_7": {
           "kind": "frame",
@@ -10305,25 +10087,11 @@
           "dir": "left",
           "frame": 7
         },
-        "walk_left_7.gunhand": {
-          "kind": "arms",
-          "anim": "walk",
-          "dir": "left",
-          "frame": 7,
-          "rects": [[36, 46, 45, 53]]
-        },
         "walk_left_8": {
           "kind": "frame",
           "anim": "walk",
           "dir": "left",
           "frame": 8
-        },
-        "walk_left_8.gunhand": {
-          "kind": "arms",
-          "anim": "walk",
-          "dir": "left",
-          "frame": 8,
-          "rects": [[32, 46, 41, 53]]
         },
         "walk_down_1": {
           "kind": "frame",
@@ -10379,25 +10147,11 @@
           "dir": "right",
           "frame": 1
         },
-        "walk_right_1.gunhand": {
-          "kind": "arms",
-          "anim": "walk",
-          "dir": "right",
-          "frame": 1,
-          "rects": [[28, 46, 37, 53]]
-        },
         "walk_right_2": {
           "kind": "frame",
           "anim": "walk",
           "dir": "right",
           "frame": 2
-        },
-        "walk_right_2.gunhand": {
-          "kind": "arms",
-          "anim": "walk",
-          "dir": "right",
-          "frame": 2,
-          "rects": [[24, 46, 33, 53]]
         },
         "walk_right_3": {
           "kind": "frame",
@@ -10410,7 +10164,7 @@
           "anim": "walk",
           "dir": "right",
           "frame": 3,
-          "rects": [[19, 46, 28, 53]]
+          "rects": [[34, 46, 43, 53]]
         },
         "walk_right_4": {
           "kind": "frame",
@@ -10423,7 +10177,7 @@
           "anim": "walk",
           "dir": "right",
           "frame": 4,
-          "rects": [[17, 45, 26, 52]]
+          "rects": [[36, 45, 45, 52]]
         },
         "walk_right_5": {
           "kind": "frame",
@@ -10436,7 +10190,7 @@
           "anim": "walk",
           "dir": "right",
           "frame": 5,
-          "rects": [[16, 45, 25, 52]]
+          "rects": [[37, 45, 46, 52]]
         },
         "walk_right_6": {
           "kind": "frame",
@@ -10449,7 +10203,7 @@
           "anim": "walk",
           "dir": "right",
           "frame": 6,
-          "rects": [[17, 45, 26, 52]]
+          "rects": [[36, 45, 45, 52]]
         },
         "walk_right_7": {
           "kind": "frame",
@@ -10457,25 +10211,11 @@
           "dir": "right",
           "frame": 7
         },
-        "walk_right_7.gunhand": {
-          "kind": "arms",
-          "anim": "walk",
-          "dir": "right",
-          "frame": 7,
-          "rects": [[19, 46, 28, 53]]
-        },
         "walk_right_8": {
           "kind": "frame",
           "anim": "walk",
           "dir": "right",
           "frame": 8
-        },
-        "walk_right_8.gunhand": {
-          "kind": "arms",
-          "anim": "walk",
-          "dir": "right",
-          "frame": 8,
-          "rects": [[23, 46, 32, 53]]
         },
         "run_up_0": {
           "kind": "frame",
@@ -10531,38 +10271,17 @@
           "dir": "left",
           "frame": 0
         },
-        "run_left_0.gunhand": {
-          "kind": "arms",
-          "anim": "run",
-          "dir": "left",
-          "frame": 0,
-          "rects": [[19, 37, 28, 44]]
-        },
         "run_left_1": {
           "kind": "frame",
           "anim": "run",
           "dir": "left",
           "frame": 1
         },
-        "run_left_1.gunhand": {
-          "kind": "arms",
-          "anim": "run",
-          "dir": "left",
-          "frame": 1,
-          "rects": [[23, 40, 32, 47]]
-        },
         "run_left_2": {
           "kind": "frame",
           "anim": "run",
           "dir": "left",
           "frame": 2
-        },
-        "run_left_2.gunhand": {
-          "kind": "arms",
-          "anim": "run",
-          "dir": "left",
-          "frame": 2,
-          "rects": [[29, 41, 38, 48]]
         },
         "run_left_3": {
           "kind": "frame",
@@ -10575,7 +10294,7 @@
           "anim": "run",
           "dir": "left",
           "frame": 3,
-          "rects": [[34, 37, 43, 44]]
+          "rects": [[17, 36, 26, 43]]
         },
         "run_left_4": {
           "kind": "frame",
@@ -10588,7 +10307,7 @@
           "anim": "run",
           "dir": "left",
           "frame": 4,
-          "rects": [[32, 39, 41, 46]]
+          "rects": [[16, 37, 25, 44]]
         },
         "run_left_5": {
           "kind": "frame",
@@ -10601,7 +10320,7 @@
           "anim": "run",
           "dir": "left",
           "frame": 5,
-          "rects": [[28, 42, 37, 49]]
+          "rects": [[19, 40, 28, 47]]
         },
         "run_left_6": {
           "kind": "frame",
@@ -10609,25 +10328,11 @@
           "dir": "left",
           "frame": 6
         },
-        "run_left_6.gunhand": {
-          "kind": "arms",
-          "anim": "run",
-          "dir": "left",
-          "frame": 6,
-          "rects": [[24, 42, 33, 49]]
-        },
         "run_left_7": {
           "kind": "frame",
           "anim": "run",
           "dir": "left",
           "frame": 7
-        },
-        "run_left_7.gunhand": {
-          "kind": "arms",
-          "anim": "run",
-          "dir": "left",
-          "frame": 7,
-          "rects": [[19, 38, 28, 45]]
         },
         "run_down_0": {
           "kind": "frame",
@@ -10683,38 +10388,17 @@
           "dir": "right",
           "frame": 0
         },
-        "run_right_0.gunhand": {
-          "kind": "arms",
-          "anim": "run",
-          "dir": "right",
-          "frame": 0,
-          "rects": [[36, 37, 45, 44]]
-        },
         "run_right_1": {
           "kind": "frame",
           "anim": "run",
           "dir": "right",
           "frame": 1
         },
-        "run_right_1.gunhand": {
-          "kind": "arms",
-          "anim": "run",
-          "dir": "right",
-          "frame": 1,
-          "rects": [[32, 40, 41, 47]]
-        },
         "run_right_2": {
           "kind": "frame",
           "anim": "run",
           "dir": "right",
           "frame": 2
-        },
-        "run_right_2.gunhand": {
-          "kind": "arms",
-          "anim": "run",
-          "dir": "right",
-          "frame": 2,
-          "rects": [[26, 41, 35, 48]]
         },
         "run_right_3": {
           "kind": "frame",
@@ -10727,7 +10411,7 @@
           "anim": "run",
           "dir": "right",
           "frame": 3,
-          "rects": [[21, 37, 30, 44]]
+          "rects": [[38, 36, 47, 43]]
         },
         "run_right_4": {
           "kind": "frame",
@@ -10740,7 +10424,7 @@
           "anim": "run",
           "dir": "right",
           "frame": 4,
-          "rects": [[23, 39, 32, 46]]
+          "rects": [[39, 37, 48, 44]]
         },
         "run_right_5": {
           "kind": "frame",
@@ -10753,7 +10437,7 @@
           "anim": "run",
           "dir": "right",
           "frame": 5,
-          "rects": [[27, 42, 36, 49]]
+          "rects": [[36, 40, 45, 47]]
         },
         "run_right_6": {
           "kind": "frame",
@@ -10761,25 +10445,11 @@
           "dir": "right",
           "frame": 6
         },
-        "run_right_6.gunhand": {
-          "kind": "arms",
-          "anim": "run",
-          "dir": "right",
-          "frame": 6,
-          "rects": [[31, 42, 40, 49]]
-        },
         "run_right_7": {
           "kind": "frame",
           "anim": "run",
           "dir": "right",
           "frame": 7
-        },
-        "run_right_7.gunhand": {
-          "kind": "arms",
-          "anim": "run",
-          "dir": "right",
-          "frame": 7,
-          "rects": [[36, 38, 45, 45]]
         },
         "shoot_up_10.head": {
           "kind": "head",
@@ -12612,40 +12282,34 @@
                 "t": 100,
                 "layers": [
                   {
-                    "p": "walk_left_1"
-                  },
-                  {
-                    "p": "pistol_d45",
-                    "x": 28,
+                    "p": "pistol_d60",
+                    "x": 31,
                     "y": 44,
                     "sx": -1
                   },
                   {
-                    "p": "walk_left_1.gunhand"
+                    "p": "walk_left_1"
                   }
                 ],
                 "points": {
-                  "muzzle": [24, 52]
+                  "muzzle": [28, 54]
                 }
               },
               {
                 "t": 100,
                 "layers": [
                   {
-                    "p": "walk_left_2"
-                  },
-                  {
-                    "p": "pistol_d45",
-                    "x": 32,
+                    "p": "pistol_d60",
+                    "x": 27,
                     "y": 44,
                     "sx": -1
                   },
                   {
-                    "p": "walk_left_2.gunhand"
+                    "p": "walk_left_2"
                   }
                 ],
                 "points": {
-                  "muzzle": [28, 52]
+                  "muzzle": [24, 54]
                 }
               },
               {
@@ -12656,7 +12320,7 @@
                   },
                   {
                     "p": "pistol_d60",
-                    "x": 37,
+                    "x": 22,
                     "y": 44,
                     "sx": -1
                   },
@@ -12665,7 +12329,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [34, 54]
+                  "muzzle": [19, 54]
                 }
               },
               {
@@ -12675,8 +12339,8 @@
                     "p": "walk_left_4"
                   },
                   {
-                    "p": "pistol_d60",
-                    "x": 39,
+                    "p": "pistol_d45",
+                    "x": 20,
                     "y": 43,
                     "sx": -1
                   },
@@ -12685,7 +12349,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [36, 53]
+                  "muzzle": [16, 51]
                 }
               },
               {
@@ -12695,8 +12359,8 @@
                     "p": "walk_left_5"
                   },
                   {
-                    "p": "pistol_d60",
-                    "x": 40,
+                    "p": "pistol_d45",
+                    "x": 19,
                     "y": 43,
                     "sx": -1
                   },
@@ -12705,7 +12369,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [37, 53]
+                  "muzzle": [15, 51]
                 }
               },
               {
@@ -12716,7 +12380,7 @@
                   },
                   {
                     "p": "pistol_d60",
-                    "x": 39,
+                    "x": 20,
                     "y": 43,
                     "sx": -1
                   },
@@ -12725,47 +12389,41 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [36, 53]
+                  "muzzle": [17, 53]
                 }
               },
               {
                 "t": 100,
                 "layers": [
-                  {
-                    "p": "walk_left_7"
-                  },
                   {
                     "p": "pistol_d60",
-                    "x": 37,
+                    "x": 23,
                     "y": 44,
                     "sx": -1
                   },
                   {
-                    "p": "walk_left_7.gunhand"
+                    "p": "walk_left_7"
                   }
                 ],
                 "points": {
-                  "muzzle": [34, 54]
+                  "muzzle": [20, 54]
                 }
               },
               {
                 "t": 100,
                 "layers": [
                   {
-                    "p": "walk_left_8"
-                  },
-                  {
-                    "p": "pistol_d45",
-                    "x": 33,
+                    "p": "pistol_d60",
+                    "x": 26,
                     "y": 44,
                     "sx": -1
                   },
                   {
-                    "p": "walk_left_8.gunhand"
+                    "p": "walk_left_8"
                   }
                 ],
                 "points": {
-                  "muzzle": [29, 52]
+                  "muzzle": [23, 54]
                 }
               }
             ],
@@ -12904,38 +12562,32 @@
                 "t": 100,
                 "layers": [
                   {
-                    "p": "walk_right_1"
-                  },
-                  {
-                    "p": "pistol_d45",
-                    "x": 28,
+                    "p": "pistol_d60",
+                    "x": 25,
                     "y": 44
                   },
                   {
-                    "p": "walk_right_1.gunhand"
+                    "p": "walk_right_1"
                   }
                 ],
                 "points": {
-                  "muzzle": [39, 52]
+                  "muzzle": [35, 54]
                 }
               },
               {
                 "t": 100,
                 "layers": [
                   {
-                    "p": "walk_right_2"
-                  },
-                  {
-                    "p": "pistol_d45",
-                    "x": 24,
+                    "p": "pistol_d60",
+                    "x": 29,
                     "y": 44
                   },
                   {
-                    "p": "walk_right_2.gunhand"
+                    "p": "walk_right_2"
                   }
                 ],
                 "points": {
-                  "muzzle": [35, 52]
+                  "muzzle": [39, 54]
                 }
               },
               {
@@ -12946,7 +12598,7 @@
                   },
                   {
                     "p": "pistol_d60",
-                    "x": 19,
+                    "x": 34,
                     "y": 44
                   },
                   {
@@ -12954,7 +12606,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [29, 54]
+                  "muzzle": [44, 54]
                 }
               },
               {
@@ -12964,8 +12616,8 @@
                     "p": "walk_right_4"
                   },
                   {
-                    "p": "pistol_d60",
-                    "x": 17,
+                    "p": "pistol_d45",
+                    "x": 36,
                     "y": 43
                   },
                   {
@@ -12973,7 +12625,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [27, 53]
+                  "muzzle": [47, 51]
                 }
               },
               {
@@ -12983,8 +12635,8 @@
                     "p": "walk_right_5"
                   },
                   {
-                    "p": "pistol_d60",
-                    "x": 16,
+                    "p": "pistol_d45",
+                    "x": 37,
                     "y": 43
                   },
                   {
@@ -12992,7 +12644,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [26, 53]
+                  "muzzle": [48, 51]
                 }
               },
               {
@@ -13003,7 +12655,7 @@
                   },
                   {
                     "p": "pistol_d60",
-                    "x": 17,
+                    "x": 36,
                     "y": 43
                   },
                   {
@@ -13011,45 +12663,39 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [27, 53]
+                  "muzzle": [46, 53]
                 }
               },
               {
                 "t": 100,
                 "layers": [
-                  {
-                    "p": "walk_right_7"
-                  },
                   {
                     "p": "pistol_d60",
-                    "x": 19,
+                    "x": 33,
                     "y": 44
                   },
                   {
-                    "p": "walk_right_7.gunhand"
+                    "p": "walk_right_7"
                   }
                 ],
                 "points": {
-                  "muzzle": [29, 54]
+                  "muzzle": [43, 54]
                 }
               },
               {
                 "t": 100,
                 "layers": [
                   {
-                    "p": "walk_right_8"
-                  },
-                  {
-                    "p": "pistol_d45",
-                    "x": 23,
+                    "p": "pistol_d60",
+                    "x": 30,
                     "y": 44
                   },
                   {
-                    "p": "walk_right_8.gunhand"
+                    "p": "walk_right_8"
                   }
                 ],
                 "points": {
-                  "muzzle": [34, 52]
+                  "muzzle": [40, 54]
                 }
               }
             ]
@@ -13194,60 +12840,51 @@
                 "t": 80,
                 "layers": [
                   {
-                    "p": "run_left_0"
-                  },
-                  {
                     "p": "pistol",
-                    "x": 21,
+                    "x": 32,
                     "y": 35,
                     "sx": -1
                   },
                   {
-                    "p": "run_left_0.gunhand"
+                    "p": "run_left_0"
                   }
                 ],
                 "points": {
-                  "muzzle": [16, 37]
+                  "muzzle": [27, 37]
                 }
               },
               {
                 "t": 80,
                 "layers": [
                   {
-                    "p": "run_left_1"
-                  },
-                  {
-                    "p": "pistol_d15",
-                    "x": 25,
+                    "p": "pistol",
+                    "x": 28,
                     "y": 38,
                     "sx": -1
                   },
                   {
-                    "p": "run_left_1.gunhand"
+                    "p": "run_left_1"
                   }
                 ],
                 "points": {
-                  "muzzle": [19, 42]
+                  "muzzle": [23, 40]
                 }
               },
               {
                 "t": 80,
                 "layers": [
                   {
-                    "p": "run_left_2"
-                  },
-                  {
-                    "p": "pistol_d30",
-                    "x": 30,
+                    "p": "pistol",
+                    "x": 25,
                     "y": 39,
                     "sx": -1
                   },
                   {
-                    "p": "run_left_2.gunhand"
+                    "p": "run_left_2"
                   }
                 ],
                 "points": {
-                  "muzzle": [25, 45]
+                  "muzzle": [20, 41]
                 }
               },
               {
@@ -13257,9 +12894,9 @@
                     "p": "run_left_3"
                   },
                   {
-                    "p": "pistol_d45",
-                    "x": 35,
-                    "y": 35,
+                    "p": "pistol_d15",
+                    "x": 19,
+                    "y": 34,
                     "sx": -1
                   },
                   {
@@ -13267,7 +12904,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [31, 43]
+                  "muzzle": [13, 38]
                 }
               },
               {
@@ -13277,9 +12914,9 @@
                     "p": "run_left_4"
                   },
                   {
-                    "p": "pistol_d45",
-                    "x": 33,
-                    "y": 37,
+                    "p": "pistol",
+                    "x": 18,
+                    "y": 35,
                     "sx": -1
                   },
                   {
@@ -13287,7 +12924,7 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [29, 45]
+                  "muzzle": [13, 37]
                 }
               },
               {
@@ -13297,9 +12934,9 @@
                     "p": "run_left_5"
                   },
                   {
-                    "p": "pistol_d30",
-                    "x": 29,
-                    "y": 40,
+                    "p": "pistol_d45",
+                    "x": 20,
+                    "y": 38,
                     "sx": -1
                   },
                   {
@@ -13307,47 +12944,41 @@
                   }
                 ],
                 "points": {
-                  "muzzle": [24, 46]
+                  "muzzle": [16, 46]
                 }
               },
               {
                 "t": 80,
                 "layers": [
                   {
-                    "p": "run_left_6"
-                  },
-                  {
-                    "p": "pistol_d15",
-                    "x": 26,
+                    "p": "pistol",
+                    "x": 27,
                     "y": 40,
                     "sx": -1
                   },
                   {
-                    "p": "run_left_6.gunhand"
+                    "p": "run_left_6"
                   }
                 ],
                 "points": {
-                  "muzzle": [20, 44]
+                  "muzzle": [22, 42]
                 }
               },
               {
                 "t": 80,
                 "layers": [
                   {
-                    "p": "run_left_7"
-                  },
-                  {
                     "p": "pistol",
-                    "x": 21,
+                    "x": 32,
                     "y": 36,
                     "sx": -1
                   },
                   {
-                    "p": "run_left_7.gunhand"
+                    "p": "run_left_7"
                   }
                 ],
                 "points": {
-                  "muzzle": [16, 38]
+                  "muzzle": [27, 38]
                 }
               }
             ],
@@ -13486,57 +13117,48 @@
                 "t": 80,
                 "layers": [
                   {
-                    "p": "run_right_0"
-                  },
-                  {
                     "p": "pistol",
-                    "x": 37,
+                    "x": 26,
                     "y": 35
                   },
                   {
-                    "p": "run_right_0.gunhand"
+                    "p": "run_right_0"
                   }
                 ],
                 "points": {
-                  "muzzle": [47, 37]
+                  "muzzle": [36, 37]
                 }
               },
               {
                 "t": 80,
                 "layers": [
                   {
-                    "p": "run_right_1"
-                  },
-                  {
-                    "p": "pistol_d15",
-                    "x": 33,
+                    "p": "pistol",
+                    "x": 30,
                     "y": 38
                   },
                   {
-                    "p": "run_right_1.gunhand"
+                    "p": "run_right_1"
                   }
                 ],
                 "points": {
-                  "muzzle": [44, 42]
+                  "muzzle": [40, 40]
                 }
               },
               {
                 "t": 80,
                 "layers": [
                   {
-                    "p": "run_right_2"
-                  },
-                  {
-                    "p": "pistol_d30",
-                    "x": 26,
+                    "p": "pistol",
+                    "x": 33,
                     "y": 39
                   },
                   {
-                    "p": "run_right_2.gunhand"
+                    "p": "run_right_2"
                   }
                 ],
                 "points": {
-                  "muzzle": [38, 45]
+                  "muzzle": [43, 41]
                 }
               },
               {
@@ -13546,16 +13168,16 @@
                     "p": "run_right_3"
                   },
                   {
-                    "p": "pistol_d45",
-                    "x": 21,
-                    "y": 35
+                    "p": "pistol_d15",
+                    "x": 39,
+                    "y": 34
                   },
                   {
                     "p": "run_right_3.gunhand"
                   }
                 ],
                 "points": {
-                  "muzzle": [32, 43]
+                  "muzzle": [50, 38]
                 }
               },
               {
@@ -13565,16 +13187,16 @@
                     "p": "run_right_4"
                   },
                   {
-                    "p": "pistol_d45",
-                    "x": 23,
-                    "y": 37
+                    "p": "pistol",
+                    "x": 40,
+                    "y": 35
                   },
                   {
                     "p": "run_right_4.gunhand"
                   }
                 ],
                 "points": {
-                  "muzzle": [34, 45]
+                  "muzzle": [50, 37]
                 }
               },
               {
@@ -13584,54 +13206,48 @@
                     "p": "run_right_5"
                   },
                   {
-                    "p": "pistol_d30",
-                    "x": 27,
-                    "y": 40
+                    "p": "pistol_d45",
+                    "x": 36,
+                    "y": 38
                   },
                   {
                     "p": "run_right_5.gunhand"
                   }
                 ],
                 "points": {
-                  "muzzle": [39, 46]
+                  "muzzle": [47, 46]
                 }
               },
               {
                 "t": 80,
                 "layers": [
                   {
-                    "p": "run_right_6"
-                  },
-                  {
-                    "p": "pistol_d15",
-                    "x": 32,
+                    "p": "pistol",
+                    "x": 31,
                     "y": 40
                   },
                   {
-                    "p": "run_right_6.gunhand"
+                    "p": "run_right_6"
                   }
                 ],
                 "points": {
-                  "muzzle": [43, 44]
+                  "muzzle": [41, 42]
                 }
               },
               {
                 "t": 80,
                 "layers": [
                   {
-                    "p": "run_right_7"
-                  },
-                  {
                     "p": "pistol",
-                    "x": 37,
+                    "x": 26,
                     "y": 36
                   },
                   {
-                    "p": "run_right_7.gunhand"
+                    "p": "run_right_7"
                   }
                 ],
                 "points": {
-                  "muzzle": [47, 38]
+                  "muzzle": [36, 38]
                 }
               }
             ]
@@ -18659,20 +18275,20 @@
                 "t": 60,
                 "layers": [
                   {
-                    "p": "walk_left_8"
+                    "p": "walk_left_4"
                   },
                   {
                     "p": "pistol_d45",
-                    "x": 33,
-                    "y": 44,
+                    "x": 20,
+                    "y": 43,
                     "sx": -1
                   },
                   {
-                    "p": "walk_left_8.gunhand"
+                    "p": "walk_left_4.gunhand"
                   }
                 ],
                 "points": {
-                  "muzzle": [29, 52]
+                  "muzzle": [16, 51]
                 }
               },
               {
@@ -18895,19 +18511,19 @@
                 "t": 60,
                 "layers": [
                   {
-                    "p": "walk_right_8"
+                    "p": "walk_right_4"
                   },
                   {
                     "p": "pistol_d45",
-                    "x": 23,
-                    "y": 44
+                    "x": 36,
+                    "y": 43
                   },
                   {
-                    "p": "walk_right_8.gunhand"
+                    "p": "walk_right_4.gunhand"
                   }
                 ],
                 "points": {
-                  "muzzle": [34, 52]
+                  "muzzle": [47, 51]
                 }
               },
               {
@@ -19254,20 +18870,20 @@
                 "t": 60,
                 "layers": [
                   {
-                    "p": "walk_left_8"
+                    "p": "walk_left_4"
                   },
                   {
                     "p": "pistol_d45",
-                    "x": 33,
-                    "y": 44,
+                    "x": 20,
+                    "y": 43,
                     "sx": -1
                   },
                   {
-                    "p": "walk_left_8.gunhand"
+                    "p": "walk_left_4.gunhand"
                   }
                 ],
                 "points": {
-                  "muzzle": [29, 52]
+                  "muzzle": [16, 51]
                 },
                 "events": ["lowered"]
               }
@@ -19487,19 +19103,19 @@
                 "t": 60,
                 "layers": [
                   {
-                    "p": "walk_right_8"
+                    "p": "walk_right_4"
                   },
                   {
                     "p": "pistol_d45",
-                    "x": 23,
-                    "y": 44
+                    "x": 36,
+                    "y": 43
                   },
                   {
-                    "p": "walk_right_8.gunhand"
+                    "p": "walk_right_4.gunhand"
                   }
                 ],
                 "points": {
-                  "muzzle": [34, 52]
+                  "muzzle": [47, 51]
                 },
                 "events": ["lowered"]
               }

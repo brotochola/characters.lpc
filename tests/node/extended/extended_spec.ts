@@ -775,6 +775,14 @@ for (const weapon of ["pistol", "revolver"]) {
               const fist = names[gunAt + 1];
               assert.match(fist, /\.gunhand$/);
               assert.ok(inside(g, btDef.pieces[fist].rects![0] as RectBounds));
+              // from the side it is the far hand, the one that raises the gun
+              // and shoots it: in front of the body, not the near arm over it
+              const s = dir === "right" ? 1 : -1;
+              assert.ok((g[0] - 32) * s > 4, `${bt} ${anim} ${dir}: far hand`);
+            }
+            if (gunAt === 0 && side && anim === "run") {
+              // that hand hidden by the body: the gun behind it, level
+              assert.equal(gun.p, weapon, `${bt} run ${dir}: hidden, level`);
             }
             if (gunAt > 0 && dir === "down") {
               // towards the viewer the gun is held in front of the hand, over
@@ -789,9 +797,11 @@ for (const weapon of ["pistol", "revolver"]) {
           // running from the side the gun turns with the arm: level, pointing
           // where the character runs, with the arm forward, 45 degrees down with
           // it back
+          // (the frames where the fist shows)
           if (anim === "run" && (dir === "left" || dir === "right")) {
             const s = dir === "right" ? 1 : -1;
-            const swing = frames.map((f) => {
+            const shown = frames.filter((f) => !props[f.layers[0].p]);
+            const swing = shown.map((f) => {
               const gun = f.layers.find((l) => props[l.p])!;
               const a = /_d(\d+)$/.exec(gun.p);
               return [grip(gun)[0] * s, a ? Number(a[1]) : 0];
@@ -1065,6 +1075,9 @@ const RAISE_FROM: Record<string, number> = {
   left: 7,
   right: 7,
 };
+/** ...a handgun's from the side: the walk frame whose far fist, the one that
+ * holds it (and raises and shoots it), shows in front of the body. */
+const RAISE_FROM_HAND_SIDE = 3;
 
 for (const weapon of ["shotgun", "m16", "ak47", "pistol", "revolver"]) {
   test(`${weapon}: raising the gun from the walk to the aim, and lowering it`, () => {
@@ -1077,7 +1090,12 @@ for (const weapon of ["shotgun", "m16", "ak47", "pistol", "revolver"]) {
       for (const dir of EXTENDED_DIRECTIONS) {
         const raise = act("raise").directions[dir];
         const lower = act("lower").directions[dir];
-        const walk = act("walk").directions[dir][RAISE_FROM[dir]];
+        const hand = weapon === "pistol" || weapon === "revolver";
+        const side = dir === "left" || dir === "right";
+        const walk =
+          act("walk").directions[dir][
+            hand && side ? RAISE_FROM_HAND_SIDE : RAISE_FROM[dir]
+          ];
         const aim = act("aim").directions[dir][0];
         assert.equal(act("raise").loop, false);
         assert.equal(act("lower").loop, false);
