@@ -6,8 +6,8 @@ directions, made only of whole LPC frames, in the order the owner chose (2026-12
     jump 1            crouching a little
     emote 1           the hands behind the back
     1h backslash 0    a hand back
-    1h backslash 1    the throw: fires `release`
-    1h backslash 12   the arm out, the throw finished
+    1h backslash 1    the arm coming over
+    1h backslash 12   the arm out: fires `release`, held longest
     emote 1           where it ends
 
 The object is not drawn: every frame gives a `hand` point (where the throwing hand holds it,
@@ -90,10 +90,10 @@ SEQ = [
     ("emote", 1, 160),
     ("1h_slash", 0, 140),     # the backslash sheet: its frame names are 1h_slash_<d>_<f>
     ("1h_slash", 1, 60),
-    ("1h_slash", 12, 160),
+    ("1h_slash", 12, 300),    # the arm out: the release, held (the owner, 2026-12-14)
     ("emote", 1, 160),
 ]
-RELEASE = 3          # the frame that fires `release`
+RELEASE = 4          # the frame that fires `release`
 T = [t for _, _, t in SEQ]
 
 

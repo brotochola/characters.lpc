@@ -102,7 +102,7 @@ test("throw: the owner's recipe, whole LPC frames, in every direction", () => {
   }
 });
 
-test("throw: a hand point on every frame and one release, on the throw", () => {
+test("throw: a hand point on every frame and one release, the arm out, held", () => {
   for (const bt of ["male", "female"]) {
     for (const d of DIRS) {
       const fs = frames(bt, d);
@@ -115,8 +115,10 @@ test("throw: a hand point on every frame and one release, on the throw", () => {
         assert.ok(x >= 0 && x < 64 && y >= 0 && y < 64, `${bt} ${d}: ${hand}`);
       }
       const marked = fs.flatMap((f, i) => (f.events ? [i] : []));
-      assert.deepEqual(marked, [3], `${bt} ${d}`);
-      assert.deepEqual(fs[3].events, ["release"]);
+      assert.deepEqual(marked, [4], `${bt} ${d}`);
+      assert.deepEqual(fs[4].events, ["release"]);
+      // the release is held longest
+      assert.equal(Math.max(...fs.map((f) => f.t)), fs[4].t);
       const total = fs.reduce((n, f) => n + f.t, 0);
       assert.ok(total >= 600 && total <= 1000, `${bt} ${d}: ${total}`);
     }
@@ -129,7 +131,7 @@ test("throw: from the side the hand goes from behind to in front", () => {
       const s = d === "right" ? 1 : -1;
       const fs = frames(bt, d);
       const back = fs[2].points!.hand[0];
-      const release = fs[3].points!.hand[0];
+      const release = fs[4].points!.hand[0];
       assert.ok(
         (release - back) * s >= 10,
         `${bt} ${d}: ${back} -> ${release}`,
