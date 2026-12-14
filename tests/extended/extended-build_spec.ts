@@ -171,6 +171,14 @@ describe("extended actions", function () {
       "blast_launch",
       "blast_fly",
       "blast_land",
+      "bazooka_walk",
+      "bazooka_run",
+      "bazooka_shoot",
+      "bazooka_aim",
+      "bazooka_aim_walk",
+      "bazooka_aim_back",
+      "bazooka_raise",
+      "bazooka_lower",
     ]);
     // the falls and getting up are compositions of frames already in the sheet: no baked
     // rows, no copies

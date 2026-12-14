@@ -164,6 +164,13 @@ export const EXTENDED_DEFINITIONS: readonly DefinitionEntry[] = [
       (await import("./definitions/blast.json"))
         .default as unknown as ExtendedDefinition,
   },
+  {
+    id: "bazooka",
+    bodyTypes: ["male", "female"],
+    load: async () =>
+      (await import("./definitions/bazooka.json"))
+        .default as unknown as ExtendedDefinition,
+  },
 ];
 
 const loadedDefinitions = new Map<string, Promise<ExtendedDefinition>>();
