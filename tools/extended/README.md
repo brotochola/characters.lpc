@@ -547,6 +547,27 @@ So far, for the `male` and `female` body types:
   the hair, so it ends with its own tip and the legs show; it comes back on the hit.
   Frames have at most 12 layers, no more than other actions draw.
 
+- **Throw** (*Throw*), throwing an object (a grenade, a molotov, a stone), no weapon, in
+  the 4 directions ([`throw.json`](../../sources/extended/definitions/throw.json), no
+  baked rows, nothing drawn, nothing cut): six of LPC's own frames, whole, in the order
+  the owner chose (2026-12-14), the same in every direction. **The object is not drawn**:
+  the game spawns it. Every frame gives `points.hand`, where the throwing hand holds the
+  object (cell pixels), and the throw fires `release`: the game spawns the object at that
+  frame's `hand` and gives it its velocity. `loop: false`, 800 ms:
+  1. `jump_*_1` (crouching a little), 120 ms;
+  2. `emote_*_1` (the hands behind the back), 160 ms;
+  3. the 1-handed backslash's first frame (`1h_slash_*_0` in the pieces: a hand back),
+     140 ms;
+  4. its second (`1h_slash_*_1`, the throw), 60 ms, event `release`;
+  5. its last (`1h_slash_*_12`, the arm out, the throw finished), 160 ms;
+  6. `emote_*_1` again, 160 ms, where it ends.
+
+  The throwing hand is the one LPC's backslash swings: from the side the hand furthest back
+  on frame 3 and the one furthest forward on 4 and 5; facing the camera the one on the
+  viewer's left, away from it the one on the viewer's right. On the crouch and the hands
+  behind the back `hand` is the fist on that same side (the waist there when the arm mask
+  finds none). There is no `throw_walk`.
+
 ## What the generator does
 
 For male/female characters:
@@ -1698,6 +1719,20 @@ are named `<frame>.blast-<part>` (`jump_right_3.blast-body`,
 `idle_right_0.blast-j3head` for the head glued on that jump frame, `hurt_5.blast-armlx`
 for the rest of that arm); whole frames reuse the recipe another definition gave them
 (`SHARED`).
+
+### Throw
+
+[`throw.json`](../../sources/extended/definitions/throw.json) is written by
+[`build_throw.py`](build_throw.py); it draws and cuts nothing, so it has no props and no
+image:
+
+```bash
+python3 tools/extended/build_throw.py            # --debug prints the hand points
+```
+
+`SEQ` is the frames (animation, frame, ms) and `RELEASE` the one that fires `release`.
+`hand_points` measures `hand` on the arm masks (`build_melee.fist_of`: the pixels of an arm
+farthest from its shoulder). Whole frames reuse the recipe another definition gave them.
 
 ### Weapons
 
