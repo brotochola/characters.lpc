@@ -40,12 +40,14 @@ ignore:
   - scripts/fixture-builder.ts
   - scripts/generate-purgecss-safelist-hints.ts
   - scripts/issue382-golden-playwright.ts
+  - scripts/lpc/lpc-cli.ts
   - scripts/update_sheet_definitions.ts
   - scripts/generateSources/source_inputs_fingerprint.ts
   - vite/**
   - vite.config.ts
   - testem.cjs
   - sources/performance-profiler.ts
+  - sources/extended/cli-hooks.ts
   - sources/utils/debug.ts
   - "**/*.css"
   - "**/*.scss"

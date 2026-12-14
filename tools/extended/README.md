@@ -864,7 +864,10 @@ is saved with the character (clipboard JSON and `.lpc`).
 **Download → Character file (.lpc)** puts one character in one file: the
 extended export (atlas PNG + the JSON above) and the editor configuration that
 recreates it. A game loads it, and **Download → Open .lpc** opens it again in the
-generator, editable.
+generator, editable. `npm run lpc` makes them from the command line, through the
+same export: one character (`export`), random ones (`random`), or a whole folder
+again with the current code (`reexport`, after new actions are added); see the main
+README's "Command line".
 
 **A `.lpc` is a ZIP**, renamed: open it with any unzip tool, or read it in a game with
 any ZIP library. DEFLATE, written without dependencies

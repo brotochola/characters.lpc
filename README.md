@@ -111,6 +111,40 @@ keeps every item and animation of the generator and adds:
   Ivan Fonovich; GPL-3.0, like this project). The height map is the relief the
   normals are the slope of, stretched to 0-255; both keep the sprite's alpha.
 
+#### Command line
+
+`npm run lpc` makes `.lpc` files with no click: it starts Vite's dev server, opens
+the app in headless Chromium (Playwright's) and calls the same export as
+**Character file (.lpc)** (`currentLpcFile`), through hooks the app installs only
+when opened with `?lpc-cli`
+([`sources/extended/cli-hooks.ts`](sources/extended/cli-hooks.ts),
+[`scripts/lpc/lpc-cli.ts`](scripts/lpc/lpc-cli.ts)). The export draws the character on
+a canvas, so it cannot run in Node alone.
+
+```bash
+# one character: a character.json, a .lpc (its character.json), or a URL / #hash
+npm run lpc -- export --character saved.lpc --out guard.lpc
+npm run lpc -- export --character "#sex=female&body=Body_Color_olive&..." --out w.lpc
+# random everyday characters: m01, w01, m02... (+ the 4 police presets), and index.json
+npm run lpc -- random --men 22 --women 21 --police --out chars/ [--seed 7]
+# every .lpc of a folder again, with the current code (after new actions, say)
+npm run lpc -- reexport --in chars/ --out chars/
+```
+
+- `reexport` opens each file's `character.json` as **Open .lpc** does and writes the
+  file again under the same name (`--out` may be `--in`; `index.json` is copied).
+  A file exported with the same code comes back byte for byte.
+- `character.json`'s `url` keeps the input's address (`--site <url>` sets another);
+  a hash or a random character gets `https://brotochola.github.io/characters.lpc/`.
+- `random --seed S` makes the same characters every time; a character already made
+  (the same hash, or the same `character.json`) is rolled again.
+- `--jobs N` exports N characters at once, one browser page each (default 2; on 4
+  cores, 47 characters take about 5 min with 1, 3 min with 2, 2.4 min with 4).
+  `--url <address>` uses a generator already running instead of starting Vite,
+  `--chromium <path>` another browser (by default Playwright's, or the newest
+  `chromium-*` under `$PLAYWRIGHT_BROWSERS_PATH` when its own is missing), `--headed`
+  shows it. `npm run lpc -- help` lists them.
+
 #### Preset: Policía de la Ciudad de Buenos Aires
 
 To dress a character as an officer of the Buenos Aires City Police, paste one of
