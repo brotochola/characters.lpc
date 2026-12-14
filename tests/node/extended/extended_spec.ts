@@ -58,6 +58,8 @@ function fillRect(
 }
 /** The aiming actions every gun has, after its walk, run and shoot. */
 const AIM_ACTIONS = ["aim", "aim_walk", "aim_back"];
+/** From carrying the gun to aiming it, and back, after the aiming actions. */
+const RAISE_ACTIONS = ["raise", "lower"];
 
 function emptyCell(): SourceCell {
   return {
@@ -485,6 +487,7 @@ for (const weapon of ["shotgun", "m16", "ak47"]) {
         `${weapon}_run`,
         `${weapon}_shoot`,
         ...AIM_ACTIONS.map((a) => `${weapon}_${a}`),
+        ...RAISE_ACTIONS.map((a) => `${weapon}_${a}`),
         `${weapon}_butt`,
       ],
     );
@@ -639,6 +642,7 @@ for (const weapon of ["pistol", "revolver"]) {
         `${weapon}_run false`,
         `${weapon}_shoot false`,
         ...AIM_ACTIONS.map((a) => `${weapon}_${a} false`),
+        ...RAISE_ACTIONS.map((a) => `${weapon}_${a} false`),
         `${weapon}_whip false`,
       ],
     );
@@ -1040,6 +1044,80 @@ for (const weapon of ["shotgun", "m16", "ak47", "pistol", "revolver"]) {
         ),
       );
       assert.ok(up.some((p) => p.startsWith("walk_up_0.hairfill-")));
+    }
+  });
+}
+
+/** The `<w>_walk` frame the raise starts from and the lower ends on. */
+const RAISE_FROM: Record<string, number> = {
+  up: 0,
+  down: 0,
+  left: 7,
+  right: 7,
+};
+
+for (const weapon of ["shotgun", "m16", "ak47", "pistol", "revolver"]) {
+  test(`${weapon}: raising the gun from the walk to the aim, and lowering it`, () => {
+    const def = gunDefinition(weapon);
+    const props = def.props.pieces;
+    for (const [bt, btDef] of Object.entries(def.bodyTypes)) {
+      const act = (a: string) => btDef.actions[`${weapon}_${a}`];
+      assert.match(act("raise").label, / raise to aim$/);
+      assert.match(act("lower").label, / lower from aim$/);
+      for (const dir of EXTENDED_DIRECTIONS) {
+        const raise = act("raise").directions[dir];
+        const lower = act("lower").directions[dir];
+        const walk = act("walk").directions[dir][RAISE_FROM[dir]];
+        const aim = act("aim").directions[dir][0];
+        assert.equal(act("raise").loop, false);
+        assert.equal(act("lower").loop, false);
+        assert.equal(raise.length, 4, `${bt} ${dir}`);
+        // from the walk frame to the aim's first frame (the shot's first frame
+        // cut in parts): walk, raise, aim and shoot without a pop
+        assert.deepEqual(raise[0].layers, walk.layers);
+        assert.deepEqual(raise[0].points, walk.points);
+        assert.deepEqual(raise[3].layers, aim.layers);
+        assert.deepEqual(raise[3].points, aim.points);
+        // fast: a quarter to a third of a second
+        const total = raise.reduce((n, f) => n + f.t, 0);
+        assert.ok(total >= 250 && total <= 350, `${bt} ${dir}: ${total} ms`);
+        // one event, on the last frame
+        assert.deepEqual(
+          raise.map((f) => f.events ?? []),
+          [[], [], [], ["ready"]],
+        );
+        assert.deepEqual(
+          lower.map((f) => f.events ?? []),
+          [[], [], [], ["lowered"]],
+        );
+        // lowering is the same frames reversed, back to the walk frame
+        assert.deepEqual(
+          lower.map((f) => [f.t, f.layers, f.points]),
+          [...raise].reverse().map((f) => [f.t, f.layers, f.points]),
+        );
+        for (const frame of raise) {
+          // a gun and its muzzle on every frame, nothing of the character turned
+          assert.ok(
+            frame.layers.some((l) => props[l.p]),
+            `${bt} ${dir}`,
+          );
+          assert.equal(frame.points!.muzzle.length, 2);
+          for (const l of frame.layers) {
+            if (btDef.pieces[l.p]) assert.equal(l.r ?? 0, 0);
+          }
+        }
+        // the in-betweens: LPC's archer raising the bow arm, the gun in its
+        // fist (from the side, that fist drawn again over the gun)
+        for (const frame of raise.slice(1, 3)) {
+          const names = frame.layers.map((l) => l.p);
+          assert.ok(names.some((n) => n.startsWith(`shoot_${dir}_`)));
+          if (dir === "left" || dir === "right") {
+            const gun = names.findIndex((n) => props[n]);
+            assert.match(names[names.length - 1], /\.gunhand$/);
+            assert.ok(gun < names.length - 1);
+          }
+        }
+      }
     }
   });
 }

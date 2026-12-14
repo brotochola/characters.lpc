@@ -104,6 +104,30 @@ So far, for the `male` and `female` body types:
     `<w>_aim_back` (*aim walk backwards*) is the same frames in reverse, for
     retreating. A 4-direction game strafes with `<w>_aim_walk` while the sprite moves
     across;
+  - `<w>_raise` (*Pistol raise to aim*...), 4 frames, `loop: false`: from carrying
+    the gun to aiming it. The first frame is a `<w>_walk` frame, pixel for pixel: the
+    one whose legs are nearest to standing (`RAISE_FROM`: LPC's `walk_*_1`, the first
+    frame of `<w>_walk`, towards and away from the viewer; `walk_*_8`, the last frame
+    of `<w>_walk`, from the side). Then two in-betweens on LPC's archer raising the bow
+    arm, as drawn, with the gun in the fist that rises (`shoot_*_2` and `_3` from the
+    side, `_4` and `_5` away from the viewer; towards the viewer `_4` and `_5` for the
+    long guns, `_2` and `_3` for the handguns); the last frame is the aim's first frame,
+    pixel for pixel, so the shot follows without a pop. From the side the gun turns
+    from the carry towards level (long guns 14° then 6° muzzle down, the support fist on
+    the handguard as when aiming, drawn again over it, the stock coming up past the
+    chest; handguns 45° then 20°, the arm coming up straight); towards the viewer the
+    long gun is the aimed view leaning from the shoulder, rising with the hands, and the
+    handgun the muzzle-on view in the fist held out; away from the viewer the gun stays
+    behind the body, rising with the raised hand until it shows over the shoulder. Each
+    frame has its `muzzle` point and the last an event `ready`. 60, 70, 70, 90 ms (290)
+    for the handguns, 70, 80, 80, 100 ms (330) for the long guns (`RAISE_MS`). The
+    handguns carry in the hand on the camera side and shoot from the side with the arm
+    pointing at the target, the far one: from the side the raise moves the gun to that
+    hand on its first in-between;
+  - `<w>_lower` (*lower from aim*): the same frames and times reversed, from the aim's
+    first frame to the `<w>_walk` frame the raise started from (event `lowered` on it),
+    so a game goes on walking from that frame: `<w>_walk` frame 0 facing up or down,
+    frame 7 facing left or right;
   - `<w>_butt` (shotgun, M16, AK47, *butt strike*), 6 frames (120, 110, 110, 150, 130,
     130 ms). From the side it is built on the aiming pose (`Author.butt_lunge`, both
     hands on the gun at the chest and face): pulled back a pixel with the gun swinging
@@ -1699,6 +1723,11 @@ end-on (`<w>_buttend`) and the rimmed hanging view (`<w>_edgerim`); they go into
 PNG after the old views, which keep their place (`<w>_aim`, the rifles' view aimed at
 the viewer, is now rimmed: `rimmed`, `RIM`). Whole frames take the recipe another
 definition gave the same name (`OTHER_FRAMES`: `thrust_up_5` has the falls' pivot).
+`Author.raise_to_aim` writes `<w>_raise` and `<w>_lower` from the walk and the aim it
+was given (`RAISE_FROM`, `RAISE_MS`, `RAISE_LABELS`) and `Author.raise_step` each
+in-between (`RAISE`: for the long guns and the handguns, the frame, the fist, how the
+gun is seen and, from the side, its angle); the side views turned for them (`<w>_r14`,
+`_r6`, `<w>_d20`...) are added like the others.
 `STRAFE_ACTIONS` writes `<w>_aim_strafe_right` / `_left` (the walk legs of the
 perpendicular direction under the aimed upper body); it is off: the twist reads at full
 size, but zoomed in the waist does not match (a torso facing the viewer is 4-5 px wider
