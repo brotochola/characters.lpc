@@ -69,7 +69,7 @@ keeps every item and animation of the generator and adds:
   (looping, the arms and legs flailing) and *landing* face down in *fall
   forward*'s last pose, the game moving the character across the map while every
   frame gives the point on the ground where its feet stood and where its shadow goes; and an
-  overhand *throw* (a grenade, a molotov, a stone) that draws no object: every frame gives
+  *throw* (a grenade, a molotov, a stone; six of LPC's own frames) that draws no object: every frame gives
   the throwing hand's point and the release frame fires a `release` event, for the game to
   spawn the object there. The shotgun's walk, run
   and shoot are also baked as extra rows below the standard sheet.

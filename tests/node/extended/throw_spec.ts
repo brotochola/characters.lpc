@@ -83,7 +83,26 @@ test("throw: cut pieces have their own names, frames share the others' recipes",
   }
 });
 
-test("throw: a hand point on every frame and one release, quick in, held wind-up", () => {
+test("throw: the owner's recipe, whole LPC frames, in every direction", () => {
+  // jump 1, emote 1, the 1-handed backslash's first, second and last frames, emote 1
+  for (const bt of ["male", "female"]) {
+    for (const d of DIRS) {
+      assert.deepEqual(
+        frames(bt, d).map((f) => f.layers),
+        [
+          [{ p: `jump_${d}_1` }],
+          [{ p: `emote_${d}_1` }],
+          [{ p: `1h_slash_${d}_0` }],
+          [{ p: `1h_slash_${d}_1` }],
+          [{ p: `1h_slash_${d}_12` }],
+          [{ p: `emote_${d}_1` }],
+        ],
+      );
+    }
+  }
+});
+
+test("throw: a hand point on every frame and one release, on the throw", () => {
   for (const bt of ["male", "female"]) {
     for (const d of DIRS) {
       const fs = frames(bt, d);
@@ -96,53 +115,25 @@ test("throw: a hand point on every frame and one release, quick in, held wind-up
         assert.ok(x >= 0 && x < 64 && y >= 0 && y < 64, `${bt} ${d}: ${hand}`);
       }
       const marked = fs.flatMap((f, i) => (f.events ? [i] : []));
-      assert.equal(marked.length, 1, `${bt} ${d}`);
-      const r = marked[0];
-      assert.deepEqual(fs[r].events, ["release"]);
-      // a wind-up before it and a follow-through after it
-      assert.ok(r >= 2 && r <= fs.length - 3, `${bt} ${d}: release ${r}`);
-      // the wind-up is held, the throw is fast
-      const windup = Math.max(...fs.slice(0, r - 1).map((f) => f.t));
-      assert.ok(fs[r].t <= 70 && fs[r - 1].t <= 70, `${bt} ${d}`);
-      assert.ok(windup >= 3 * fs[r].t, `${bt} ${d}`);
-      // the whole throw well under a second
+      assert.deepEqual(marked, [3], `${bt} ${d}`);
+      assert.deepEqual(fs[3].events, ["release"]);
       const total = fs.reduce((n, f) => n + f.t, 0);
       assert.ok(total >= 600 && total <= 1000, `${bt} ${d}: ${total}`);
     }
   }
 });
 
-test("throw: the hand travels towards the target, the release at the top or front", () => {
+test("throw: from the side the hand goes from behind to in front", () => {
   for (const bt of ["male", "female"]) {
-    for (const d of DIRS) {
+    for (const d of ["left", "right"] as const) {
+      const s = d === "right" ? 1 : -1;
       const fs = frames(bt, d);
-      const r = fs.findIndex((f) => f.events?.includes("release"));
-      const [wx, wy] = fs[1].points!.hand; // cocked
-      const [rx, ry] = fs[r].points!.hand;
-      if (d === "right" || d === "left") {
-        const s = d === "right" ? 1 : -1;
-        // cocked behind the head, released well in front of the body
-        assert.ok((rx - wx) * s >= 30, `${bt} ${d}: ${wx} -> ${rx}`);
-        assert.ok(ry < 46, `${bt} ${d}: released at ${ry}`);
-      } else if (d === "up") {
-        // thrown away from the camera: released over the head
-        assert.ok(ry < wy && ry <= 16, `${bt} ${d}: ${wy} -> ${ry}`);
-      } else {
-        // thrown at the camera: cocked by the head, released by the chin
-        assert.ok(wy < 30 && ry > wy && ry < 40, `${bt} ${d}: ${wy} -> ${ry}`);
-      }
-      // the follow-through brings the hand down
-      assert.ok(fs[r + 1].points!.hand[1] > ry, `${bt} ${d}`);
-    }
-  }
-});
-
-test("throw: ends on the standing frame, so it chains", () => {
-  for (const bt of ["male", "female"]) {
-    for (const d of DIRS) {
-      const fs = frames(bt, d);
-      assert.deepEqual(fs[fs.length - 1].layers, [{ p: `idle_${d}_0` }]);
-      assert.equal(fs[fs.length - 1].events, undefined);
+      const back = fs[2].points!.hand[0];
+      const release = fs[3].points!.hand[0];
+      assert.ok(
+        (release - back) * s >= 10,
+        `${bt} ${d}: ${back} -> ${release}`,
+      );
     }
   }
 });
