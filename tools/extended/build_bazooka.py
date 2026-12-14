@@ -40,7 +40,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_guns as g  # noqa: E402
 from build_guns import (  # noqa: E402
     Author, BODY_TYPES, DEF_DIR, DIRS, FILL, L, SHEETS, AIM_WALK_MS, grid, moved, outline,
-    rimmed, rotate_ss, mask_reference, pack_props, write_json,
+    rotate_ss, mask_reference, pack_props, write_json,
 )
 
 W = "bazooka"
@@ -107,7 +107,7 @@ g.WEAPONS[W] = SPEC
 # around its middle across the chest and behind the back (inner pixels).
 CARRY_GRIPS = {"g": (30, 6), "c": (20, 2)}
 
-# Backblast: a flash and a cloud of smoke out of the rear, growing and fading.
+# Backblast: a flash out of the rear (the smoke is the game's).
 BLAST_RGB = {"Y": (255, 236, 150), "y": (250, 180, 70), "s": (226, 224, 216),
              "S": (178, 176, 170), "d": (132, 130, 126)}
 
@@ -127,12 +127,8 @@ def puff(w, h, core):
             fx = w - 1 - x
             if fx < core and abs(y - cy) < core * 0.6:
                 c = "Y" if fx < core * 0.5 else "y"
-            elif r > 0.6:
-                c = "d"
-            elif dy < -0.1:
-                c = "s"
             else:
-                c = "S"
+                continue  # only the flash: the game draws the smoke (particles)
             a[y, x] = (*BLAST_RGB[c], 255)
     return a, (w - 1, h // 2)
 
@@ -153,19 +149,17 @@ def puff_round(w, h, core):
                 c = "Y"
             elif q < core:
                 c = "y"
-            elif r > 0.6:
-                c = "d"
-            elif dy < -0.1:
-                c = "s"
             else:
-                c = "S"
+                continue  # only the flash: the game draws the smoke (particles)
             a[y, x] = (*BLAST_RGB[c], 255)
     return a, (w // 2, h // 2)
 
 
-BLASTS = [puff(10, 9, 5), puff(13, 11, 3), puff(14, 13, 0)]
-ROUND_BLASTS = [puff_round(9, 8, 4), puff_round(13, 11, 2), puff_round(16, 13, 0)]
-BLAST_ALPHA = [1, 0.9, 0.6]
+# The flash out of the rear, big then smaller; no smoke (the owner, 2026-12-14: the game
+# draws it with particles, from the `backblast` point).
+BLASTS = [puff(10, 9, 5), puff(13, 11, 3)]
+ROUND_BLASTS = [puff_round(9, 8, 4), puff_round(13, 11, 2)]
+BLAST_ALPHA = [1, 0.9]
 
 
 def build_props():
@@ -174,9 +168,11 @@ def build_props():
     inner = grid(spec["side"])
     props = {W: (outline(inner), (gx + 1, gy + 1))}
     front = grid(spec["front"])
-    props[f"{W}_front"] = rimmed(outline(front), (front.shape[1] // 2 + 1, front.shape[0] // 2 + 1))
+    # the dark outline of the side view, not the rifles' grey `RIM`: the olive tube shows on
+    # dark clothes, and the owner wanted the ends to look like the side (2026-12-14)
+    props[f"{W}_front"] = (outline(front), (front.shape[1] // 2 + 1, front.shape[0] // 2 + 1))
     back = grid(spec["back"])
-    props[f"{W}_back"] = rimmed(outline(back), (back.shape[1] // 2 + 1, back.shape[0] // 2 + 1))
+    props[f"{W}_back"] = (outline(back), (back.shape[1] // 2 + 1, back.shape[0] // 2 + 1))
     for i, (img, pv) in enumerate(BLASTS):
         props[f"{W}_blast{i + 1}"] = (img, pv)
     for i, (img, pv) in enumerate(ROUND_BLASTS):
@@ -293,15 +289,18 @@ class Bazooka(Author):
             seq = []
             for st in SHOOT_SCRIPT:
                 k = st["kick"]
-                if d == "right": kx, ky = -k, 0
-                elif d == "left": kx, ky = k, 0
-                # towards or away from the viewer the jolt is a pixel towards the shooter's
-                # back (more would open the waist)
-                elif d == "down": kx, ky = 0, -min(k, 1)
-                else: kx, ky = 0, min(k, 1)
+                # the upper body moves at most a pixel off the legs (more opens the waist);
+                # from the side the rest of the jolt moves the whole figure back, legs too
+                # (`wx`); towards or away from the viewer the jolt is that pixel alone
+                if d == "right": kx, ky, wx = -min(k, 1), 0, -(k - min(k, 1))
+                elif d == "left": kx, ky, wx = min(k, 1), 0, k - min(k, 1)
+                elif d == "down": kx, ky, wx = 0, -min(k, 1), 0
+                else: kx, ky, wx = 0, min(k, 1), 0
                 # from the side the jolt also lifts the tube a pixel
                 lift = st.get("lift", 0) if d in ("left", "right") else 0
-                layers = [l if role == "legs" else moved(l, kx, ky - lift) for role, l in parts]
+                layers = [moved(l, wx, 0) if role == "legs" else moved(l, kx + wx, ky - lift)
+                          for role, l in parts]
+                kx += wx
                 mz = [muzzle[0] + kx, muzzle[1] + ky - lift]
                 rr = [rear[0] + kx, rear[1] + ky - lift]
                 if st.get("blast"):
@@ -381,11 +380,11 @@ SHOOT_SCRIPT = [
     dict(t=150, kick=0),
     dict(t=70, kick=3, lift=1, blast=1, events=["fire"]),
     dict(t=80, kick=2, lift=1, blast=2),
-    dict(t=90, kick=1, blast=3),
+    dict(t=90, kick=1),
     dict(t=110, kick=0),
     dict(t=200, kick=0),
 ]
-BLAST_DRIFT = [0, 1, 2]       # the cloud drifts back from the rear end (and rises, from the side)
+BLAST_DRIFT = [0, 1]          # the flash drifts back from the rear end (and rises, from the side)
 # Raise / lower: 4 frames of `RAISE_MS`; the tube swings `RAISE_SWING` degrees up from the
 # carry, then the aiming pose with the arms and tube `RAISE_LOW` px lower.
 RAISE_MS = [90, 90, 90, 100]

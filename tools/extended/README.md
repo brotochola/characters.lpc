@@ -188,14 +188,17 @@ So far, for the `male` and `female` body types:
     the sight is just in front of it; the near hand on the trigger grip, the far fist
     on the front grip. Towards the viewer the tube is seen from the muzzle (the bore)
     on the right shoulder beside the face, away from the viewer from the rear (the
-    venturi) on the right shoulder; both end-on views have the mid-grey `RIM`;
+    venturi) on the right shoulder; both end-on views keep the side view's dark outline
+    (the owner, 2026-12-14: the rifles' grey `RIM` looked too light on the olive tube);
   - `bazooka_shoot` (6 frames: 150, 70, 80, 90, 110, 200 ms, `loop: false`): the aim's
     first frame pixel for pixel, then the shot (event `fire` on the second frame): the
-    backblast out of the rear (a flash and a cloud that grows, drifts and fades: layer
-    alpha 1, 0.9, 0.6) and the upper body, the arms and the tube thrown back as one
-    block (3, 2, 1 px from the side, the tube a pixel up on the first two; a pixel
-    towards the shooter's back facing or away from the viewer), then still. The rocket
-    is the game's;
+    backblast's flash out of the rear (big, then smaller and drifting: layer alpha 1,
+    0.9; no smoke, the game draws it with particles from the `backblast` point) and the
+    jolt: the upper body, the arms and the tube a pixel back from the legs, and from the
+    side the whole figure, legs too, 2 and 1 px more on the first two frames (so the
+    torso never comes off the legs), the tube a pixel up on those two; a pixel towards
+    the shooter's back facing or away from the viewer; then still. The rocket is the
+    game's;
   - `bazooka_raise` / `bazooka_lower` (4 frames: 90, 90, 90, 100 ms, `loop: false`):
     from the standing carry (the walk's pose on `walk_*_0`'s legs) the tube swings 25°
     up around the hands, then the aiming pose with the arms and the tube 2 px low,
@@ -1840,8 +1843,9 @@ overrides `held` (towards and away from the viewer: `VERTICAL`, the bow pose
 `shoot_*_6` with the end-on view at `at`), the carry (`Author.combo` with the poses of
 `WALK_BZ` / `RUN_BZ`, the views turned around `CARRY_GRIPS`: `bazooka_g<a>` around the
 front grip, `bazooka_c<a>` around the middle; `n` for muzzle up), the shot
-(`SHOOT_SCRIPT`: `kick`, `lift`, `blast`; `BLAST_DRIFT`, `BLAST_ALPHA`; the clouds are
-drawn by `puff` from the side and `puff_round` along the tube) and raising
+(`SHOOT_SCRIPT`: `kick`, `lift`, `blast`; `BLAST_DRIFT`, `BLAST_ALPHA`; the flashes are
+drawn by `puff` from the side and `puff_round` along the tube; past a pixel the `kick`
+moves the legs too) and raising
 (`RAISE_MS`, `RAISE_SWING`, `RAISE_LOW`). `build_guns.py` is not changed.
 
 ### Phone

@@ -24,44 +24,36 @@
         "rect": [81, 0, 13, 11],
         "pivot": [12, 5]
       },
-      "bazooka_blast3": {
-        "rect": [96, 0, 14, 13],
-        "pivot": [13, 6]
-      },
       "bazooka_blastround1": {
-        "rect": [112, 0, 9, 8],
+        "rect": [96, 0, 9, 8],
         "pivot": [4, 4]
       },
       "bazooka_blastround2": {
-        "rect": [0, 15, 13, 11],
+        "rect": [107, 0, 13, 11],
         "pivot": [6, 5]
       },
-      "bazooka_blastround3": {
-        "rect": [15, 15, 16, 13],
-        "pivot": [8, 6]
-      },
       "bazooka_g10": {
-        "rect": [33, 15, 43, 15],
+        "rect": [0, 15, 43, 15],
         "pivot": [30, 12]
       },
       "bazooka_c35": {
-        "rect": [78, 15, 39, 30],
+        "rect": [45, 15, 39, 30],
         "pivot": [19, 14]
       },
       "bazooka_cn35": {
-        "rect": [0, 47, 39, 30],
+        "rect": [86, 15, 39, 30],
         "pivot": [19, 14]
       },
       "bazooka_cn60": {
-        "rect": [41, 47, 28, 40],
+        "rect": [0, 47, 28, 40],
         "pivot": [13, 19]
       },
       "bazooka_gn15": {
-        "rect": [71, 47, 43, 18],
+        "rect": [30, 47, 43, 18],
         "pivot": [32, 9]
       },
       "bazooka_c10": {
-        "rect": [0, 89, 43, 14],
+        "rect": [75, 47, 43, 14],
         "pivot": [21, 6]
       }
     },
@@ -5368,12 +5360,6 @@
                     "p": "bazooka_back",
                     "x": 37,
                     "y": 25
-                  },
-                  {
-                    "p": "bazooka_blastround3",
-                    "x": 34,
-                    "y": 30,
-                    "a": 0.6
                   }
                 ],
                 "points": {
@@ -5553,7 +5539,8 @@
                     "y": -1
                   },
                   {
-                    "p": "shoot_left_4.aim-legs"
+                    "p": "shoot_left_4.aim-legs",
+                    "x": 2
                   },
                   {
                     "p": "shoot_left_4.aim-torso",
@@ -5633,7 +5620,8 @@
                     "y": -1
                   },
                   {
-                    "p": "shoot_left_4.aim-legs"
+                    "p": "shoot_left_4.aim-legs",
+                    "x": 1
                   },
                   {
                     "p": "shoot_left_4.aim-torso",
@@ -5746,13 +5734,6 @@
                     "p": "shoot_left_4.aim-nearhand",
                     "x": -7,
                     "y": -2
-                  },
-                  {
-                    "p": "bazooka_blast3",
-                    "x": 38,
-                    "y": 25,
-                    "sx": -1,
-                    "a": 0.6
                   }
                 ],
                 "points": {
@@ -6011,12 +5992,6 @@
                 "t": 90,
                 "layers": [
                   {
-                    "p": "bazooka_blastround3",
-                    "x": 14,
-                    "y": 18,
-                    "a": 0.6
-                  },
-                  {
                     "p": "shoot_down_6.headback",
                     "y": -1
                   },
@@ -6207,7 +6182,8 @@
                     "y": -1
                   },
                   {
-                    "p": "shoot_right_4.aim-legs"
+                    "p": "shoot_right_4.aim-legs",
+                    "x": -2
                   },
                   {
                     "p": "shoot_right_4.aim-torso",
@@ -6285,7 +6261,8 @@
                     "y": -1
                   },
                   {
-                    "p": "shoot_right_4.aim-legs"
+                    "p": "shoot_right_4.aim-legs",
+                    "x": -1
                   },
                   {
                     "p": "shoot_right_4.aim-torso",
@@ -6395,11 +6372,6 @@
                     "p": "shoot_right_4.aim-nearhand",
                     "x": 7,
                     "y": -2
-                  },
-                  {
-                    "p": "bazooka_blast3",
-                    "y": 25,
-                    "a": 0.6
                   }
                 ],
                 "points": {
@@ -17247,12 +17219,6 @@
                     "p": "bazooka_back",
                     "x": 37,
                     "y": 25
-                  },
-                  {
-                    "p": "bazooka_blastround3",
-                    "x": 34,
-                    "y": 30,
-                    "a": 0.6
                   }
                 ],
                 "points": {
@@ -17430,7 +17396,8 @@
                     "y": -1
                   },
                   {
-                    "p": "shoot_left_4.aim-legs"
+                    "p": "shoot_left_4.aim-legs",
+                    "x": 2
                   },
                   {
                     "p": "shoot_left_4.aim-torso",
@@ -17510,7 +17477,8 @@
                     "y": -1
                   },
                   {
-                    "p": "shoot_left_4.aim-legs"
+                    "p": "shoot_left_4.aim-legs",
+                    "x": 1
                   },
                   {
                     "p": "shoot_left_4.aim-torso",
@@ -17623,13 +17591,6 @@
                     "p": "shoot_left_4.aim-nearhand",
                     "x": -7,
                     "y": -2
-                  },
-                  {
-                    "p": "bazooka_blast3",
-                    "x": 38,
-                    "y": 25,
-                    "sx": -1,
-                    "a": 0.6
                   }
                 ],
                 "points": {
@@ -17888,12 +17849,6 @@
                 "t": 90,
                 "layers": [
                   {
-                    "p": "bazooka_blastround3",
-                    "x": 14,
-                    "y": 18,
-                    "a": 0.6
-                  },
-                  {
                     "p": "shoot_down_6.headback",
                     "y": -1
                   },
@@ -18084,7 +18039,8 @@
                     "y": -1
                   },
                   {
-                    "p": "shoot_right_4.aim-legs"
+                    "p": "shoot_right_4.aim-legs",
+                    "x": -2
                   },
                   {
                     "p": "shoot_right_4.aim-torso",
@@ -18162,7 +18118,8 @@
                     "y": -1
                   },
                   {
-                    "p": "shoot_right_4.aim-legs"
+                    "p": "shoot_right_4.aim-legs",
+                    "x": -1
                   },
                   {
                     "p": "shoot_right_4.aim-torso",
@@ -18272,11 +18229,6 @@
                     "p": "shoot_right_4.aim-nearhand",
                     "x": 7,
                     "y": -2
-                  },
-                  {
-                    "p": "bazooka_blast3",
-                    "y": 25,
-                    "a": 0.6
                   }
                 ],
                 "points": {
