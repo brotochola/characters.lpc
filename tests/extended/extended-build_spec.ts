@@ -171,6 +171,7 @@ describe("extended actions", function () {
       "blast_launch",
       "blast_fly",
       "blast_land",
+      "throw",
     ]);
     // the falls and getting up are compositions of frames already in the sheet: no baked
     // rows, no copies

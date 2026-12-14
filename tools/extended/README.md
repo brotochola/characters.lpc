@@ -491,6 +491,46 @@ So far, for the `male` and `female` body types:
   the hair, so it ends with its own tip and the legs show; it comes back on the hit.
   Frames have at most 12 layers, no more than other actions draw.
 
+- **Throw** (*Throw*), an overhand throw (a grenade, a molotov, a stone), no weapon, in
+  the 4 directions ([`throw.json`](../../sources/extended/definitions/throw.json), no
+  baked rows, nothing drawn): made of drawings the sheet already has (whole frames, and
+  pieces cut with the arm masks: the upper body, one arm, a hand, the head, back hair and
+  gear). **The object is not drawn**: the game spawns it. Every frame gives `points.hand`,
+  where the throwing hand holds the object (cell pixels), and the release frame fires
+  `release`: the game spawns the object at that frame's `hand` and gives it its velocity.
+  7 frames, `loop: false`: the wind-up (110 ms), the arm cocked behind the head (held 220
+  ms), the arm coming over (60 ms), the release (60 ms, event `release`), the
+  follow-through (110 ms), on the way back (120 ms) and LPC's standing frame `idle_*_0`
+  (140 ms), so it chains into anything that starts from standing.
+  - From the side, the throwing arm is the near one in every frame: LPC's `spellcast_*_4`
+    (the arm back, the far hand forward), `spellcast_*_5` (the arm up behind the head, the
+    far hand forward for balance) with the upper body leaning a pixel back over the legs,
+    the archer's draw `shoot_*_6` (the hand by the face, the elbow back: the arm coming
+    over) leaning a pixel forward, the half-slash lunge `1h_halfslash_*_3` (the arm
+    straight forward at shoulder height, the legs in a step; the release) drawn 3 px behind
+    where LPC draws it so the feet stay under the character (the front foot 2-3 px further
+    than standing), `1h_halfslash_*_5` (the fist back in front of the belly; the
+    follow-through) a pixel back, `slash_*_2` (standing, the legs a little apart), and
+    `idle_*_0`.
+  - Facing the camera the throwing arm is on the viewer's right: `slash_down_4` (the arm
+    out to the side), then the standing frame with its arms swapped: `spellcast_down_5`'s
+    raised arm (the hand by the head) and `spellcast_down_1`'s other arm (the hand
+    forward); the raised arm 3 px in and a pixel up (coming over the shoulder); on the
+    release only the standing frame's fist, in front of the shoulder by the chin (the arm
+    foreshortened behind it, at the viewer), the upper body a pixel towards the viewer;
+    `spellcast_down_2`'s arm across the chest (the follow-through), `spellcast_down_1`'s
+    arms, and `idle_down_0`.
+  - Away from the camera the throwing arm is on the viewer's right too: `slash_up_4`, the
+    standing frame with `spellcast_up_5`'s raised arm, then that hand alone going up past
+    the head, behind it and the body (thrown forward, away from the camera), the upper body
+    a pixel up (leaning in); the release with the hand over the top of the head; the
+    follow-through with the arm hidden in front of the body (`hand` where it would be, by
+    the left hip), `spellcast_up_1`'s arms, and `idle_up_0`.
+
+  There is no `throw_walk`: the throw's upper body leans and steps with the legs (the
+  half-slash lunge), so over LPC's walk legs it would need its own frames, not a cut of
+  these.
+
 ## What the generator does
 
 For male/female characters:
@@ -1639,6 +1679,31 @@ are named `<frame>.blast-<part>` (`jump_right_3.blast-body`,
 `idle_right_0.blast-j3head` for the head glued on that jump frame, `hurt_5.blast-armlx`
 for the rest of that arm); whole frames reuse the recipe another definition gave them
 (`SHARED`).
+
+### Throw
+
+[`throw.json`](../../sources/extended/definitions/throw.json) is written by
+[`build_throw.py`](build_throw.py); it draws nothing, so it has no props and no image:
+
+```bash
+python3 tools/extended/build_throw.py            # --debug prints the hand points
+```
+
+`T` is the timing of the 7 steps and `RELEASE` the step that fires `release`. `SIDE`
+lists the side frames facing right (left mirrors it): the frame, how far the upper body
+leans (`LEAN_BACK`, `LEAN_FORWARD`: a `Pose` of `build_melee.py`, the upper body, head,
+back hair and gear moved over the legs), how far the whole frame moves (`STEP_BACK`) and a
+hint at the throwing hand. `hand_at` finds a hand from a hint: the base body's pixels the
+reference clothes leave bare, without the head (`skin`: unlike the arm mask, it reaches a
+hand raised above row 33), the one nearest the hint and those within 2.5 px of it,
+averaged; a piece that moves carries its hand with it. Facing the camera `RAISED_DOWN` is
+the raised arm's rect, `OVER_DOWN` how far it comes in, `RELEASE_DOWN` where the fist goes
+on the release and `LEAN_DOWN` the lean; away from it `RAISED_UP` and `HAND_UP` are the
+raised arm's and its hand's rects, `OVER_UP` and `RELEASE_UP` where the hand goes,
+`LEAN_UP` the lean and `HIDDEN_UP` the hidden hand's point. Arms of spellcast 1 and 2,
+whose torsos are the standing one's, are cut with everything 2 px around their mask
+(`arm_box`), so a sleeve comes whole, as in the social pack. Cut pieces are named
+`<frame>.throw-<part>`; whole frames reuse the recipe another definition gave them.
 
 ### Weapons
 

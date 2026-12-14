@@ -1,0 +1,2458 @@
+{
+  "id": "throw",
+  "generatedBy": "tools/extended/build_throw.py",
+  "props": {
+    "image": "",
+    "pieces": {},
+    "credits": []
+  },
+  "maskReference": {
+    "male": {
+      "body": "body/bodies/male/",
+      "clothes": [
+        "torso/clothes/sleeveless/sleeveless2/male/",
+        "legs/pants/male/",
+        "feet/shoes/basic/male/"
+      ],
+      "rows": [33, 54]
+    },
+    "female": {
+      "body": "body/bodies/female/",
+      "clothes": [
+        "torso/clothes/sleeveless/sleeveless2/female/",
+        "legs/pants/thin/",
+        "feet/shoes/basic/thin/"
+      ],
+      "rows": [33, 54]
+    }
+  },
+  "actions": [
+    {
+      "id": "throw",
+      "label": "Throw",
+      "bake": false
+    }
+  ],
+  "bodyTypes": {
+    "male": {
+      "pieces": {
+        "idle_up_0.throw-headback": {
+          "kind": "headback",
+          "anim": "idle",
+          "dir": "up",
+          "frame": 0,
+          "fill": 6
+        },
+        "idle_up_0.throw-gearback": {
+          "kind": "gearback",
+          "anim": "idle",
+          "dir": "up",
+          "frame": 0,
+          "fill": 6
+        },
+        "idle_up_0.throw-gear": {
+          "kind": "gear",
+          "anim": "idle",
+          "dir": "up",
+          "frame": 0,
+          "fill": 6
+        },
+        "idle_up_0.throw-head": {
+          "kind": "head",
+          "anim": "idle",
+          "dir": "up",
+          "frame": 0
+        },
+        "idle_up_0.throw-thighs": {
+          "kind": "body",
+          "anim": "idle",
+          "dir": "up",
+          "frame": 0,
+          "erase": [[0, 0, 64, 64]],
+          "whole": [
+            [0, 0, 64, 44],
+            [0, 52, 64, 64]
+          ],
+          "fill": 6
+        },
+        "idle_up_0.throw-shins": {
+          "kind": "body",
+          "anim": "idle",
+          "dir": "up",
+          "frame": 0,
+          "erase": [[0, 0, 64, 64]],
+          "whole": [[0, 0, 64, 52]],
+          "fill": 6
+        },
+        "idle_up_0.throw-upper-noarms": {
+          "kind": "upper",
+          "anim": "idle",
+          "dir": "up",
+          "frame": 0,
+          "cut": 44,
+          "erase": [
+            [38, 32, 48, 52],
+            [16, 32, 25, 52]
+          ],
+          "fill": 6
+        },
+        "idle_up_0.throw-upper-noright": {
+          "kind": "upper",
+          "anim": "idle",
+          "dir": "up",
+          "frame": 0,
+          "cut": 44,
+          "erase": [[38, 32, 48, 52]],
+          "fill": 6
+        },
+        "spellcast_up_5.throw-raised": {
+          "kind": "arms",
+          "anim": "spellcast",
+          "dir": "up",
+          "frame": 5,
+          "rects": [[39, 20, 57, 42]],
+          "whole": [[39, 20, 57, 33]]
+        },
+        "spellcast_up_5.throw-raisedhand": {
+          "kind": "arms",
+          "anim": "spellcast",
+          "dir": "up",
+          "frame": 5,
+          "rects": [[46, 20, 57, 33]],
+          "whole": [[46, 20, 57, 33]]
+        },
+        "spellcast_up_1.throw-fwdleft": {
+          "kind": "arms",
+          "anim": "spellcast",
+          "dir": "up",
+          "frame": 1,
+          "rects": [],
+          "whole": [[16, 31, 26, 51]]
+        },
+        "spellcast_up_1.throw-fwdright": {
+          "kind": "arms",
+          "anim": "spellcast",
+          "dir": "up",
+          "frame": 1,
+          "rects": [],
+          "whole": [[37, 31, 48, 51]]
+        },
+        "slash_up_4": {
+          "kind": "frame",
+          "anim": "slash",
+          "dir": "up",
+          "frame": 4
+        },
+        "idle_up_0": {
+          "kind": "frame",
+          "anim": "idle",
+          "dir": "up",
+          "frame": 0,
+          "pivot": [32, 62]
+        },
+        "spellcast_left_4": {
+          "kind": "frame",
+          "anim": "spellcast",
+          "dir": "left",
+          "frame": 4,
+          "pivot": [34, 62]
+        },
+        "spellcast_left_5.throw-headback": {
+          "kind": "headback",
+          "anim": "spellcast",
+          "dir": "left",
+          "frame": 5,
+          "fill": 6
+        },
+        "spellcast_left_5.throw-gearback": {
+          "kind": "gearback",
+          "anim": "spellcast",
+          "dir": "left",
+          "frame": 5,
+          "fill": 6
+        },
+        "spellcast_left_5.throw-gear": {
+          "kind": "gear",
+          "anim": "spellcast",
+          "dir": "left",
+          "frame": 5,
+          "fill": 6
+        },
+        "spellcast_left_5.throw-head": {
+          "kind": "head",
+          "anim": "spellcast",
+          "dir": "left",
+          "frame": 5
+        },
+        "spellcast_left_5.throw-thighs": {
+          "kind": "body",
+          "anim": "spellcast",
+          "dir": "left",
+          "frame": 5,
+          "erase": [[0, 0, 64, 64]],
+          "whole": [
+            [0, 0, 64, 44],
+            [0, 55, 64, 64]
+          ],
+          "fill": 6
+        },
+        "spellcast_left_5.throw-shins": {
+          "kind": "body",
+          "anim": "spellcast",
+          "dir": "left",
+          "frame": 5,
+          "erase": [[0, 0, 64, 64]],
+          "whole": [[0, 0, 64, 55]],
+          "fill": 6
+        },
+        "spellcast_left_5.throw-upper": {
+          "kind": "upper",
+          "anim": "spellcast",
+          "dir": "left",
+          "frame": 5,
+          "cut": 44
+        },
+        "shoot_left_6.throw-headback": {
+          "kind": "headback",
+          "anim": "shoot",
+          "dir": "left",
+          "frame": 6,
+          "fill": 6
+        },
+        "shoot_left_6.throw-gearback": {
+          "kind": "gearback",
+          "anim": "shoot",
+          "dir": "left",
+          "frame": 6,
+          "fill": 6
+        },
+        "shoot_left_6.throw-gear": {
+          "kind": "gear",
+          "anim": "shoot",
+          "dir": "left",
+          "frame": 6,
+          "fill": 6
+        },
+        "shoot_left_6.throw-head": {
+          "kind": "head",
+          "anim": "shoot",
+          "dir": "left",
+          "frame": 6
+        },
+        "shoot_left_6.throw-thighs": {
+          "kind": "body",
+          "anim": "shoot",
+          "dir": "left",
+          "frame": 6,
+          "erase": [[0, 0, 64, 64]],
+          "whole": [
+            [0, 0, 64, 44],
+            [0, 54, 64, 64]
+          ],
+          "fill": 6
+        },
+        "shoot_left_6.throw-shins": {
+          "kind": "body",
+          "anim": "shoot",
+          "dir": "left",
+          "frame": 6,
+          "erase": [[0, 0, 64, 64]],
+          "whole": [[0, 0, 64, 54]],
+          "fill": 6
+        },
+        "shoot_left_6.throw-upper": {
+          "kind": "upper",
+          "anim": "shoot",
+          "dir": "left",
+          "frame": 6,
+          "cut": 44
+        },
+        "1h_halfslash_left_3": {
+          "kind": "frame",
+          "anim": "halfslash",
+          "dir": "left",
+          "frame": 3
+        },
+        "1h_halfslash_left_5": {
+          "kind": "frame",
+          "anim": "halfslash",
+          "dir": "left",
+          "frame": 5
+        },
+        "slash_left_2": {
+          "kind": "frame",
+          "anim": "slash",
+          "dir": "left",
+          "frame": 2
+        },
+        "idle_left_0": {
+          "kind": "frame",
+          "anim": "idle",
+          "dir": "left",
+          "frame": 0,
+          "pivot": [34, 62]
+        },
+        "idle_down_0.throw-headback": {
+          "kind": "headback",
+          "anim": "idle",
+          "dir": "down",
+          "frame": 0,
+          "fill": 6
+        },
+        "idle_down_0.throw-gearback": {
+          "kind": "gearback",
+          "anim": "idle",
+          "dir": "down",
+          "frame": 0,
+          "fill": 6
+        },
+        "idle_down_0.throw-gear": {
+          "kind": "gear",
+          "anim": "idle",
+          "dir": "down",
+          "frame": 0,
+          "fill": 6
+        },
+        "idle_down_0.throw-head": {
+          "kind": "head",
+          "anim": "idle",
+          "dir": "down",
+          "frame": 0
+        },
+        "idle_down_0.throw-thighs": {
+          "kind": "body",
+          "anim": "idle",
+          "dir": "down",
+          "frame": 0,
+          "erase": [[0, 0, 64, 64]],
+          "whole": [
+            [0, 0, 64, 44],
+            [0, 51, 64, 64]
+          ],
+          "fill": 6
+        },
+        "idle_down_0.throw-shins": {
+          "kind": "body",
+          "anim": "idle",
+          "dir": "down",
+          "frame": 0,
+          "erase": [[0, 0, 64, 64]],
+          "whole": [[0, 0, 64, 51]],
+          "fill": 6
+        },
+        "idle_down_0.throw-upper-noarms": {
+          "kind": "upper",
+          "anim": "idle",
+          "dir": "down",
+          "frame": 0,
+          "cut": 44,
+          "erase": [
+            [39, 32, 48, 52],
+            [16, 32, 25, 52]
+          ],
+          "fill": 6
+        },
+        "idle_down_0.throw-upper-noright": {
+          "kind": "upper",
+          "anim": "idle",
+          "dir": "down",
+          "frame": 0,
+          "cut": 44,
+          "erase": [[39, 32, 48, 52]],
+          "fill": 6
+        },
+        "idle_down_0.throw-leftarm": {
+          "kind": "arms",
+          "anim": "idle",
+          "dir": "down",
+          "frame": 0,
+          "rects": [],
+          "whole": [[15, 31, 26, 53]]
+        },
+        "spellcast_down_5.throw-raised": {
+          "kind": "arms",
+          "anim": "spellcast",
+          "dir": "down",
+          "frame": 5,
+          "rects": [[39, 22, 56, 41]],
+          "whole": [[39, 22, 56, 33]]
+        },
+        "spellcast_down_1.throw-fwdleft": {
+          "kind": "arms",
+          "anim": "spellcast",
+          "dir": "down",
+          "frame": 1,
+          "rects": [],
+          "whole": [[15, 31, 27, 51]]
+        },
+        "spellcast_down_1.throw-fwdright": {
+          "kind": "arms",
+          "anim": "spellcast",
+          "dir": "down",
+          "frame": 1,
+          "rects": [],
+          "whole": [[37, 31, 49, 51]]
+        },
+        "spellcast_down_2.throw-acrossright": {
+          "kind": "arms",
+          "anim": "spellcast",
+          "dir": "down",
+          "frame": 2,
+          "rects": [],
+          "whole": [[31, 31, 48, 49]]
+        },
+        "idle_down_0.throw-fist": {
+          "kind": "arms",
+          "anim": "idle",
+          "dir": "down",
+          "frame": 0,
+          "rects": [[40, 45, 47, 52]]
+        },
+        "slash_down_4": {
+          "kind": "frame",
+          "anim": "slash",
+          "dir": "down",
+          "frame": 4
+        },
+        "idle_down_0": {
+          "kind": "frame",
+          "anim": "idle",
+          "dir": "down",
+          "frame": 0,
+          "pivot": [32, 62]
+        },
+        "spellcast_right_4": {
+          "kind": "frame",
+          "anim": "spellcast",
+          "dir": "right",
+          "frame": 4,
+          "pivot": [30, 62]
+        },
+        "spellcast_right_5.throw-headback": {
+          "kind": "headback",
+          "anim": "spellcast",
+          "dir": "right",
+          "frame": 5,
+          "fill": 6
+        },
+        "spellcast_right_5.throw-gearback": {
+          "kind": "gearback",
+          "anim": "spellcast",
+          "dir": "right",
+          "frame": 5,
+          "fill": 6
+        },
+        "spellcast_right_5.throw-gear": {
+          "kind": "gear",
+          "anim": "spellcast",
+          "dir": "right",
+          "frame": 5,
+          "fill": 6
+        },
+        "spellcast_right_5.throw-head": {
+          "kind": "head",
+          "anim": "spellcast",
+          "dir": "right",
+          "frame": 5
+        },
+        "spellcast_right_5.throw-thighs": {
+          "kind": "body",
+          "anim": "spellcast",
+          "dir": "right",
+          "frame": 5,
+          "erase": [[0, 0, 64, 64]],
+          "whole": [
+            [0, 0, 64, 44],
+            [0, 55, 64, 64]
+          ],
+          "fill": 6
+        },
+        "spellcast_right_5.throw-shins": {
+          "kind": "body",
+          "anim": "spellcast",
+          "dir": "right",
+          "frame": 5,
+          "erase": [[0, 0, 64, 64]],
+          "whole": [[0, 0, 64, 55]],
+          "fill": 6
+        },
+        "spellcast_right_5.throw-upper": {
+          "kind": "upper",
+          "anim": "spellcast",
+          "dir": "right",
+          "frame": 5,
+          "cut": 44
+        },
+        "shoot_right_6.throw-headback": {
+          "kind": "headback",
+          "anim": "shoot",
+          "dir": "right",
+          "frame": 6,
+          "fill": 6
+        },
+        "shoot_right_6.throw-gearback": {
+          "kind": "gearback",
+          "anim": "shoot",
+          "dir": "right",
+          "frame": 6,
+          "fill": 6
+        },
+        "shoot_right_6.throw-gear": {
+          "kind": "gear",
+          "anim": "shoot",
+          "dir": "right",
+          "frame": 6,
+          "fill": 6
+        },
+        "shoot_right_6.throw-head": {
+          "kind": "head",
+          "anim": "shoot",
+          "dir": "right",
+          "frame": 6
+        },
+        "shoot_right_6.throw-thighs": {
+          "kind": "body",
+          "anim": "shoot",
+          "dir": "right",
+          "frame": 6,
+          "erase": [[0, 0, 64, 64]],
+          "whole": [
+            [0, 0, 64, 44],
+            [0, 54, 64, 64]
+          ],
+          "fill": 6
+        },
+        "shoot_right_6.throw-shins": {
+          "kind": "body",
+          "anim": "shoot",
+          "dir": "right",
+          "frame": 6,
+          "erase": [[0, 0, 64, 64]],
+          "whole": [[0, 0, 64, 54]],
+          "fill": 6
+        },
+        "shoot_right_6.throw-upper": {
+          "kind": "upper",
+          "anim": "shoot",
+          "dir": "right",
+          "frame": 6,
+          "cut": 44
+        },
+        "1h_halfslash_right_3": {
+          "kind": "frame",
+          "anim": "halfslash",
+          "dir": "right",
+          "frame": 3
+        },
+        "1h_halfslash_right_5": {
+          "kind": "frame",
+          "anim": "halfslash",
+          "dir": "right",
+          "frame": 5
+        },
+        "slash_right_2": {
+          "kind": "frame",
+          "anim": "slash",
+          "dir": "right",
+          "frame": 2
+        },
+        "idle_right_0": {
+          "kind": "frame",
+          "anim": "idle",
+          "dir": "right",
+          "frame": 0,
+          "pivot": [30, 62]
+        }
+      },
+      "actions": {
+        "throw": {
+          "label": "Throw",
+          "loop": false,
+          "directions": {
+            "up": [
+              {
+                "t": 110,
+                "layers": [
+                  {
+                    "p": "slash_up_4"
+                  }
+                ],
+                "points": {
+                  "hand": [50, 29]
+                }
+              },
+              {
+                "t": 220,
+                "layers": [
+                  {
+                    "p": "idle_up_0.throw-headback"
+                  },
+                  {
+                    "p": "idle_up_0.throw-gearback"
+                  },
+                  {
+                    "p": "idle_up_0.throw-shins"
+                  },
+                  {
+                    "p": "idle_up_0.throw-thighs"
+                  },
+                  {
+                    "p": "idle_up_0.throw-upper-noarms"
+                  },
+                  {
+                    "p": "idle_up_0.throw-gear"
+                  },
+                  {
+                    "p": "spellcast_up_1.throw-fwdleft"
+                  },
+                  {
+                    "p": "spellcast_up_5.throw-raised"
+                  },
+                  {
+                    "p": "idle_up_0.throw-head"
+                  }
+                ],
+                "points": {
+                  "hand": [52, 24]
+                }
+              },
+              {
+                "t": 60,
+                "layers": [
+                  {
+                    "p": "spellcast_up_5.throw-raisedhand",
+                    "x": -8,
+                    "y": -6
+                  },
+                  {
+                    "p": "idle_up_0.throw-headback",
+                    "y": -1
+                  },
+                  {
+                    "p": "idle_up_0.throw-gearback",
+                    "y": -1
+                  },
+                  {
+                    "p": "idle_up_0.throw-shins"
+                  },
+                  {
+                    "p": "idle_up_0.throw-thighs"
+                  },
+                  {
+                    "p": "idle_up_0.throw-upper-noright",
+                    "y": -1
+                  },
+                  {
+                    "p": "idle_up_0.throw-gear",
+                    "y": -1
+                  },
+                  {
+                    "p": "idle_up_0.throw-head",
+                    "y": -1
+                  }
+                ],
+                "points": {
+                  "hand": [44, 18]
+                }
+              },
+              {
+                "t": 60,
+                "layers": [
+                  {
+                    "p": "spellcast_up_5.throw-raisedhand",
+                    "x": -13,
+                    "y": -12
+                  },
+                  {
+                    "p": "idle_up_0.throw-headback",
+                    "y": -1
+                  },
+                  {
+                    "p": "idle_up_0.throw-gearback",
+                    "y": -1
+                  },
+                  {
+                    "p": "idle_up_0.throw-shins"
+                  },
+                  {
+                    "p": "idle_up_0.throw-thighs"
+                  },
+                  {
+                    "p": "idle_up_0.throw-upper-noright",
+                    "y": -1
+                  },
+                  {
+                    "p": "idle_up_0.throw-gear",
+                    "y": -1
+                  },
+                  {
+                    "p": "idle_up_0.throw-head",
+                    "y": -1
+                  }
+                ],
+                "points": {
+                  "hand": [39, 12]
+                },
+                "events": ["release"]
+              },
+              {
+                "t": 110,
+                "layers": [
+                  {
+                    "p": "idle_up_0.throw-headback"
+                  },
+                  {
+                    "p": "idle_up_0.throw-gearback"
+                  },
+                  {
+                    "p": "idle_up_0.throw-shins"
+                  },
+                  {
+                    "p": "idle_up_0.throw-thighs"
+                  },
+                  {
+                    "p": "idle_up_0.throw-upper-noright"
+                  },
+                  {
+                    "p": "idle_up_0.throw-gear"
+                  },
+                  {
+                    "p": "idle_up_0.throw-head"
+                  }
+                ],
+                "points": {
+                  "hand": [29, 44]
+                }
+              },
+              {
+                "t": 120,
+                "layers": [
+                  {
+                    "p": "idle_up_0.throw-headback"
+                  },
+                  {
+                    "p": "idle_up_0.throw-gearback"
+                  },
+                  {
+                    "p": "idle_up_0.throw-shins"
+                  },
+                  {
+                    "p": "idle_up_0.throw-thighs"
+                  },
+                  {
+                    "p": "idle_up_0.throw-upper-noarms"
+                  },
+                  {
+                    "p": "idle_up_0.throw-gear"
+                  },
+                  {
+                    "p": "spellcast_up_1.throw-fwdleft"
+                  },
+                  {
+                    "p": "spellcast_up_1.throw-fwdright"
+                  },
+                  {
+                    "p": "idle_up_0.throw-head"
+                  }
+                ],
+                "points": {
+                  "hand": [42, 46]
+                }
+              },
+              {
+                "t": 140,
+                "layers": [
+                  {
+                    "p": "idle_up_0"
+                  }
+                ],
+                "points": {
+                  "hand": [44, 48]
+                }
+              }
+            ],
+            "left": [
+              {
+                "t": 110,
+                "layers": [
+                  {
+                    "p": "spellcast_left_4"
+                  }
+                ],
+                "points": {
+                  "hand": [49, 36]
+                }
+              },
+              {
+                "t": 220,
+                "layers": [
+                  {
+                    "p": "spellcast_left_5.throw-headback",
+                    "x": 1
+                  },
+                  {
+                    "p": "spellcast_left_5.throw-gearback",
+                    "x": 1
+                  },
+                  {
+                    "p": "spellcast_left_5.throw-shins"
+                  },
+                  {
+                    "p": "spellcast_left_5.throw-thighs"
+                  },
+                  {
+                    "p": "spellcast_left_5.throw-upper",
+                    "x": 1
+                  },
+                  {
+                    "p": "spellcast_left_5.throw-gear",
+                    "x": 1
+                  },
+                  {
+                    "p": "spellcast_left_5.throw-head",
+                    "x": 1
+                  }
+                ],
+                "points": {
+                  "hand": [49, 27]
+                }
+              },
+              {
+                "t": 60,
+                "layers": [
+                  {
+                    "p": "shoot_left_6.throw-headback",
+                    "x": -1
+                  },
+                  {
+                    "p": "shoot_left_6.throw-gearback",
+                    "x": -1
+                  },
+                  {
+                    "p": "shoot_left_6.throw-shins"
+                  },
+                  {
+                    "p": "shoot_left_6.throw-thighs"
+                  },
+                  {
+                    "p": "shoot_left_6.throw-upper",
+                    "x": -1
+                  },
+                  {
+                    "p": "shoot_left_6.throw-gear",
+                    "x": -1
+                  },
+                  {
+                    "p": "shoot_left_6.throw-head",
+                    "x": -1
+                  }
+                ],
+                "points": {
+                  "hand": [31, 30]
+                }
+              },
+              {
+                "t": 60,
+                "layers": [
+                  {
+                    "p": "1h_halfslash_left_3",
+                    "x": 3
+                  }
+                ],
+                "points": {
+                  "hand": [7, 41]
+                },
+                "events": ["release"]
+              },
+              {
+                "t": 110,
+                "layers": [
+                  {
+                    "p": "1h_halfslash_left_5",
+                    "x": 1
+                  }
+                ],
+                "points": {
+                  "hand": [26, 45]
+                }
+              },
+              {
+                "t": 120,
+                "layers": [
+                  {
+                    "p": "slash_left_2"
+                  }
+                ],
+                "points": {
+                  "hand": [41, 48]
+                }
+              },
+              {
+                "t": 140,
+                "layers": [
+                  {
+                    "p": "idle_left_0"
+                  }
+                ],
+                "points": {
+                  "hand": [39, 48]
+                }
+              }
+            ],
+            "down": [
+              {
+                "t": 110,
+                "layers": [
+                  {
+                    "p": "slash_down_4"
+                  }
+                ],
+                "points": {
+                  "hand": [52, 42]
+                }
+              },
+              {
+                "t": 220,
+                "layers": [
+                  {
+                    "p": "idle_down_0.throw-headback"
+                  },
+                  {
+                    "p": "idle_down_0.throw-gearback"
+                  },
+                  {
+                    "p": "idle_down_0.throw-shins"
+                  },
+                  {
+                    "p": "idle_down_0.throw-thighs"
+                  },
+                  {
+                    "p": "idle_down_0.throw-upper-noarms"
+                  },
+                  {
+                    "p": "idle_down_0.throw-gear"
+                  },
+                  {
+                    "p": "spellcast_down_1.throw-fwdleft"
+                  },
+                  {
+                    "p": "spellcast_down_5.throw-raised"
+                  },
+                  {
+                    "p": "idle_down_0.throw-head"
+                  }
+                ],
+                "points": {
+                  "hand": [52, 24]
+                }
+              },
+              {
+                "t": 60,
+                "layers": [
+                  {
+                    "p": "idle_down_0.throw-headback"
+                  },
+                  {
+                    "p": "idle_down_0.throw-gearback"
+                  },
+                  {
+                    "p": "idle_down_0.throw-shins"
+                  },
+                  {
+                    "p": "idle_down_0.throw-thighs"
+                  },
+                  {
+                    "p": "idle_down_0.throw-upper-noarms"
+                  },
+                  {
+                    "p": "idle_down_0.throw-gear"
+                  },
+                  {
+                    "p": "spellcast_down_1.throw-fwdleft"
+                  },
+                  {
+                    "p": "spellcast_down_5.throw-raised",
+                    "x": -3,
+                    "y": -1
+                  },
+                  {
+                    "p": "idle_down_0.throw-head"
+                  }
+                ],
+                "points": {
+                  "hand": [49, 23]
+                }
+              },
+              {
+                "t": 60,
+                "layers": [
+                  {
+                    "p": "idle_down_0.throw-headback",
+                    "y": 1
+                  },
+                  {
+                    "p": "idle_down_0.throw-gearback",
+                    "y": 1
+                  },
+                  {
+                    "p": "idle_down_0.throw-shins"
+                  },
+                  {
+                    "p": "idle_down_0.throw-thighs"
+                  },
+                  {
+                    "p": "idle_down_0.throw-upper-noright",
+                    "y": 1
+                  },
+                  {
+                    "p": "idle_down_0.throw-gear",
+                    "y": 1
+                  },
+                  {
+                    "p": "idle_down_0.throw-head",
+                    "y": 1
+                  },
+                  {
+                    "p": "idle_down_0.throw-fist",
+                    "x": -2,
+                    "y": -14
+                  }
+                ],
+                "points": {
+                  "hand": [41, 34]
+                },
+                "events": ["release"]
+              },
+              {
+                "t": 110,
+                "layers": [
+                  {
+                    "p": "idle_down_0.throw-headback",
+                    "y": 1
+                  },
+                  {
+                    "p": "idle_down_0.throw-gearback",
+                    "y": 1
+                  },
+                  {
+                    "p": "idle_down_0.throw-shins"
+                  },
+                  {
+                    "p": "idle_down_0.throw-thighs"
+                  },
+                  {
+                    "p": "idle_down_0.throw-upper-noarms",
+                    "y": 1
+                  },
+                  {
+                    "p": "idle_down_0.throw-gear",
+                    "y": 1
+                  },
+                  {
+                    "p": "idle_down_0.throw-leftarm",
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_down_2.throw-acrossright",
+                    "y": 1
+                  },
+                  {
+                    "p": "idle_down_0.throw-head",
+                    "y": 1
+                  }
+                ],
+                "points": {
+                  "hand": [34, 45]
+                }
+              },
+              {
+                "t": 120,
+                "layers": [
+                  {
+                    "p": "idle_down_0.throw-headback"
+                  },
+                  {
+                    "p": "idle_down_0.throw-gearback"
+                  },
+                  {
+                    "p": "idle_down_0.throw-shins"
+                  },
+                  {
+                    "p": "idle_down_0.throw-thighs"
+                  },
+                  {
+                    "p": "idle_down_0.throw-upper-noarms"
+                  },
+                  {
+                    "p": "idle_down_0.throw-gear"
+                  },
+                  {
+                    "p": "spellcast_down_1.throw-fwdleft"
+                  },
+                  {
+                    "p": "spellcast_down_1.throw-fwdright"
+                  },
+                  {
+                    "p": "idle_down_0.throw-head"
+                  }
+                ],
+                "points": {
+                  "hand": [42, 46]
+                }
+              },
+              {
+                "t": 140,
+                "layers": [
+                  {
+                    "p": "idle_down_0"
+                  }
+                ],
+                "points": {
+                  "hand": [44, 48]
+                }
+              }
+            ],
+            "right": [
+              {
+                "t": 110,
+                "layers": [
+                  {
+                    "p": "spellcast_right_4"
+                  }
+                ],
+                "points": {
+                  "hand": [14, 36]
+                }
+              },
+              {
+                "t": 220,
+                "layers": [
+                  {
+                    "p": "spellcast_right_5.throw-headback",
+                    "x": -1
+                  },
+                  {
+                    "p": "spellcast_right_5.throw-gearback",
+                    "x": -1
+                  },
+                  {
+                    "p": "spellcast_right_5.throw-shins"
+                  },
+                  {
+                    "p": "spellcast_right_5.throw-thighs"
+                  },
+                  {
+                    "p": "spellcast_right_5.throw-upper",
+                    "x": -1
+                  },
+                  {
+                    "p": "spellcast_right_5.throw-gear",
+                    "x": -1
+                  },
+                  {
+                    "p": "spellcast_right_5.throw-head",
+                    "x": -1
+                  }
+                ],
+                "points": {
+                  "hand": [14, 27]
+                }
+              },
+              {
+                "t": 60,
+                "layers": [
+                  {
+                    "p": "shoot_right_6.throw-headback",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_right_6.throw-gearback",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_right_6.throw-shins"
+                  },
+                  {
+                    "p": "shoot_right_6.throw-thighs"
+                  },
+                  {
+                    "p": "shoot_right_6.throw-upper",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_right_6.throw-gear",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_right_6.throw-head",
+                    "x": 1
+                  }
+                ],
+                "points": {
+                  "hand": [32, 30]
+                }
+              },
+              {
+                "t": 60,
+                "layers": [
+                  {
+                    "p": "1h_halfslash_right_3",
+                    "x": -3
+                  }
+                ],
+                "points": {
+                  "hand": [56, 41]
+                },
+                "events": ["release"]
+              },
+              {
+                "t": 110,
+                "layers": [
+                  {
+                    "p": "1h_halfslash_right_5",
+                    "x": -1
+                  }
+                ],
+                "points": {
+                  "hand": [37, 45]
+                }
+              },
+              {
+                "t": 120,
+                "layers": [
+                  {
+                    "p": "slash_right_2"
+                  }
+                ],
+                "points": {
+                  "hand": [22, 48]
+                }
+              },
+              {
+                "t": 140,
+                "layers": [
+                  {
+                    "p": "idle_right_0"
+                  }
+                ],
+                "points": {
+                  "hand": [24, 48]
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "female": {
+      "pieces": {
+        "idle_up_0.throw-headback": {
+          "kind": "headback",
+          "anim": "idle",
+          "dir": "up",
+          "frame": 0,
+          "fill": 6
+        },
+        "idle_up_0.throw-gearback": {
+          "kind": "gearback",
+          "anim": "idle",
+          "dir": "up",
+          "frame": 0,
+          "fill": 6
+        },
+        "idle_up_0.throw-gear": {
+          "kind": "gear",
+          "anim": "idle",
+          "dir": "up",
+          "frame": 0,
+          "fill": 6
+        },
+        "idle_up_0.throw-head": {
+          "kind": "head",
+          "anim": "idle",
+          "dir": "up",
+          "frame": 0
+        },
+        "idle_up_0.throw-thighs": {
+          "kind": "body",
+          "anim": "idle",
+          "dir": "up",
+          "frame": 0,
+          "erase": [[0, 0, 64, 64]],
+          "whole": [
+            [0, 0, 64, 45],
+            [0, 52, 64, 64]
+          ],
+          "fill": 6
+        },
+        "idle_up_0.throw-shins": {
+          "kind": "body",
+          "anim": "idle",
+          "dir": "up",
+          "frame": 0,
+          "erase": [[0, 0, 64, 64]],
+          "whole": [[0, 0, 64, 52]],
+          "fill": 6
+        },
+        "idle_up_0.throw-upper-noarms": {
+          "kind": "upper",
+          "anim": "idle",
+          "dir": "up",
+          "frame": 0,
+          "cut": 45,
+          "erase": [
+            [38, 33, 47, 52],
+            [17, 33, 26, 52]
+          ],
+          "fill": 6
+        },
+        "idle_up_0.throw-upper-noright": {
+          "kind": "upper",
+          "anim": "idle",
+          "dir": "up",
+          "frame": 0,
+          "cut": 45,
+          "erase": [[38, 33, 47, 52]],
+          "fill": 6
+        },
+        "spellcast_up_5.throw-raised": {
+          "kind": "arms",
+          "anim": "spellcast",
+          "dir": "up",
+          "frame": 5,
+          "rects": [[39, 20, 57, 42]],
+          "whole": [[39, 20, 57, 33]]
+        },
+        "spellcast_up_5.throw-raisedhand": {
+          "kind": "arms",
+          "anim": "spellcast",
+          "dir": "up",
+          "frame": 5,
+          "rects": [[46, 20, 57, 33]],
+          "whole": [[46, 20, 57, 33]]
+        },
+        "spellcast_up_1.throw-fwdleft": {
+          "kind": "arms",
+          "anim": "spellcast",
+          "dir": "up",
+          "frame": 1,
+          "rects": [],
+          "whole": [[19, 32, 27, 49]]
+        },
+        "spellcast_up_1.throw-fwdright": {
+          "kind": "arms",
+          "anim": "spellcast",
+          "dir": "up",
+          "frame": 1,
+          "rects": [],
+          "whole": [[37, 32, 45, 49]]
+        },
+        "slash_up_4": {
+          "kind": "frame",
+          "anim": "slash",
+          "dir": "up",
+          "frame": 4
+        },
+        "idle_up_0": {
+          "kind": "frame",
+          "anim": "idle",
+          "dir": "up",
+          "frame": 0,
+          "pivot": [32, 62]
+        },
+        "spellcast_left_4": {
+          "kind": "frame",
+          "anim": "spellcast",
+          "dir": "left",
+          "frame": 4,
+          "pivot": [35, 62]
+        },
+        "spellcast_left_5.throw-headback": {
+          "kind": "headback",
+          "anim": "spellcast",
+          "dir": "left",
+          "frame": 5,
+          "fill": 6
+        },
+        "spellcast_left_5.throw-gearback": {
+          "kind": "gearback",
+          "anim": "spellcast",
+          "dir": "left",
+          "frame": 5,
+          "fill": 6
+        },
+        "spellcast_left_5.throw-gear": {
+          "kind": "gear",
+          "anim": "spellcast",
+          "dir": "left",
+          "frame": 5,
+          "fill": 6
+        },
+        "spellcast_left_5.throw-head": {
+          "kind": "head",
+          "anim": "spellcast",
+          "dir": "left",
+          "frame": 5
+        },
+        "spellcast_left_5.throw-thighs": {
+          "kind": "body",
+          "anim": "spellcast",
+          "dir": "left",
+          "frame": 5,
+          "erase": [[0, 0, 64, 64]],
+          "whole": [
+            [0, 0, 64, 46],
+            [0, 55, 64, 64]
+          ],
+          "fill": 6
+        },
+        "spellcast_left_5.throw-shins": {
+          "kind": "body",
+          "anim": "spellcast",
+          "dir": "left",
+          "frame": 5,
+          "erase": [[0, 0, 64, 64]],
+          "whole": [[0, 0, 64, 55]],
+          "fill": 6
+        },
+        "spellcast_left_5.throw-upper": {
+          "kind": "upper",
+          "anim": "spellcast",
+          "dir": "left",
+          "frame": 5,
+          "cut": 46
+        },
+        "shoot_left_6.throw-headback": {
+          "kind": "headback",
+          "anim": "shoot",
+          "dir": "left",
+          "frame": 6,
+          "fill": 6
+        },
+        "shoot_left_6.throw-gearback": {
+          "kind": "gearback",
+          "anim": "shoot",
+          "dir": "left",
+          "frame": 6,
+          "fill": 6
+        },
+        "shoot_left_6.throw-gear": {
+          "kind": "gear",
+          "anim": "shoot",
+          "dir": "left",
+          "frame": 6,
+          "fill": 6
+        },
+        "shoot_left_6.throw-head": {
+          "kind": "head",
+          "anim": "shoot",
+          "dir": "left",
+          "frame": 6
+        },
+        "shoot_left_6.throw-thighs": {
+          "kind": "body",
+          "anim": "shoot",
+          "dir": "left",
+          "frame": 6,
+          "erase": [[0, 0, 64, 64]],
+          "whole": [
+            [0, 0, 64, 46],
+            [0, 55, 64, 64]
+          ],
+          "fill": 6
+        },
+        "shoot_left_6.throw-shins": {
+          "kind": "body",
+          "anim": "shoot",
+          "dir": "left",
+          "frame": 6,
+          "erase": [[0, 0, 64, 64]],
+          "whole": [[0, 0, 64, 55]],
+          "fill": 6
+        },
+        "shoot_left_6.throw-upper": {
+          "kind": "upper",
+          "anim": "shoot",
+          "dir": "left",
+          "frame": 6,
+          "cut": 46
+        },
+        "1h_halfslash_left_3": {
+          "kind": "frame",
+          "anim": "halfslash",
+          "dir": "left",
+          "frame": 3
+        },
+        "1h_halfslash_left_5": {
+          "kind": "frame",
+          "anim": "halfslash",
+          "dir": "left",
+          "frame": 5
+        },
+        "slash_left_2": {
+          "kind": "frame",
+          "anim": "slash",
+          "dir": "left",
+          "frame": 2
+        },
+        "idle_left_0": {
+          "kind": "frame",
+          "anim": "idle",
+          "dir": "left",
+          "frame": 0,
+          "pivot": [35, 62]
+        },
+        "idle_down_0.throw-headback": {
+          "kind": "headback",
+          "anim": "idle",
+          "dir": "down",
+          "frame": 0,
+          "fill": 6
+        },
+        "idle_down_0.throw-gearback": {
+          "kind": "gearback",
+          "anim": "idle",
+          "dir": "down",
+          "frame": 0,
+          "fill": 6
+        },
+        "idle_down_0.throw-gear": {
+          "kind": "gear",
+          "anim": "idle",
+          "dir": "down",
+          "frame": 0,
+          "fill": 6
+        },
+        "idle_down_0.throw-head": {
+          "kind": "head",
+          "anim": "idle",
+          "dir": "down",
+          "frame": 0
+        },
+        "idle_down_0.throw-thighs": {
+          "kind": "body",
+          "anim": "idle",
+          "dir": "down",
+          "frame": 0,
+          "erase": [[0, 0, 64, 64]],
+          "whole": [
+            [0, 0, 64, 46],
+            [0, 51, 64, 64]
+          ],
+          "fill": 6
+        },
+        "idle_down_0.throw-shins": {
+          "kind": "body",
+          "anim": "idle",
+          "dir": "down",
+          "frame": 0,
+          "erase": [[0, 0, 64, 64]],
+          "whole": [[0, 0, 64, 51]],
+          "fill": 6
+        },
+        "idle_down_0.throw-upper-noarms": {
+          "kind": "upper",
+          "anim": "idle",
+          "dir": "down",
+          "frame": 0,
+          "cut": 46,
+          "erase": [
+            [38, 33, 47, 52],
+            [17, 33, 26, 52]
+          ],
+          "fill": 6
+        },
+        "idle_down_0.throw-upper-noright": {
+          "kind": "upper",
+          "anim": "idle",
+          "dir": "down",
+          "frame": 0,
+          "cut": 46,
+          "erase": [[38, 33, 47, 52]],
+          "fill": 6
+        },
+        "idle_down_0.throw-leftarm": {
+          "kind": "arms",
+          "anim": "idle",
+          "dir": "down",
+          "frame": 0,
+          "rects": [],
+          "whole": [[16, 32, 27, 53]]
+        },
+        "spellcast_down_5.throw-raised": {
+          "kind": "arms",
+          "anim": "spellcast",
+          "dir": "down",
+          "frame": 5,
+          "rects": [[39, 22, 56, 41]],
+          "whole": [[39, 22, 56, 33]]
+        },
+        "spellcast_down_1.throw-fwdleft": {
+          "kind": "arms",
+          "anim": "spellcast",
+          "dir": "down",
+          "frame": 1,
+          "rects": [],
+          "whole": [[16, 32, 28, 51]]
+        },
+        "spellcast_down_1.throw-fwdright": {
+          "kind": "arms",
+          "anim": "spellcast",
+          "dir": "down",
+          "frame": 1,
+          "rects": [],
+          "whole": [[36, 32, 48, 51]]
+        },
+        "spellcast_down_2.throw-acrossright": {
+          "kind": "arms",
+          "anim": "spellcast",
+          "dir": "down",
+          "frame": 2,
+          "rects": [],
+          "whole": [[31, 32, 47, 49]]
+        },
+        "idle_down_0.throw-fist": {
+          "kind": "arms",
+          "anim": "idle",
+          "dir": "down",
+          "frame": 0,
+          "rects": [[39, 45, 46, 52]]
+        },
+        "slash_down_4": {
+          "kind": "frame",
+          "anim": "slash",
+          "dir": "down",
+          "frame": 4
+        },
+        "idle_down_0": {
+          "kind": "frame",
+          "anim": "idle",
+          "dir": "down",
+          "frame": 0,
+          "pivot": [32, 62]
+        },
+        "spellcast_right_4": {
+          "kind": "frame",
+          "anim": "spellcast",
+          "dir": "right",
+          "frame": 4,
+          "pivot": [29, 62]
+        },
+        "spellcast_right_5.throw-headback": {
+          "kind": "headback",
+          "anim": "spellcast",
+          "dir": "right",
+          "frame": 5,
+          "fill": 6
+        },
+        "spellcast_right_5.throw-gearback": {
+          "kind": "gearback",
+          "anim": "spellcast",
+          "dir": "right",
+          "frame": 5,
+          "fill": 6
+        },
+        "spellcast_right_5.throw-gear": {
+          "kind": "gear",
+          "anim": "spellcast",
+          "dir": "right",
+          "frame": 5,
+          "fill": 6
+        },
+        "spellcast_right_5.throw-head": {
+          "kind": "head",
+          "anim": "spellcast",
+          "dir": "right",
+          "frame": 5
+        },
+        "spellcast_right_5.throw-thighs": {
+          "kind": "body",
+          "anim": "spellcast",
+          "dir": "right",
+          "frame": 5,
+          "erase": [[0, 0, 64, 64]],
+          "whole": [
+            [0, 0, 64, 46],
+            [0, 55, 64, 64]
+          ],
+          "fill": 6
+        },
+        "spellcast_right_5.throw-shins": {
+          "kind": "body",
+          "anim": "spellcast",
+          "dir": "right",
+          "frame": 5,
+          "erase": [[0, 0, 64, 64]],
+          "whole": [[0, 0, 64, 55]],
+          "fill": 6
+        },
+        "spellcast_right_5.throw-upper": {
+          "kind": "upper",
+          "anim": "spellcast",
+          "dir": "right",
+          "frame": 5,
+          "cut": 46
+        },
+        "shoot_right_6.throw-headback": {
+          "kind": "headback",
+          "anim": "shoot",
+          "dir": "right",
+          "frame": 6,
+          "fill": 6
+        },
+        "shoot_right_6.throw-gearback": {
+          "kind": "gearback",
+          "anim": "shoot",
+          "dir": "right",
+          "frame": 6,
+          "fill": 6
+        },
+        "shoot_right_6.throw-gear": {
+          "kind": "gear",
+          "anim": "shoot",
+          "dir": "right",
+          "frame": 6,
+          "fill": 6
+        },
+        "shoot_right_6.throw-head": {
+          "kind": "head",
+          "anim": "shoot",
+          "dir": "right",
+          "frame": 6
+        },
+        "shoot_right_6.throw-thighs": {
+          "kind": "body",
+          "anim": "shoot",
+          "dir": "right",
+          "frame": 6,
+          "erase": [[0, 0, 64, 64]],
+          "whole": [
+            [0, 0, 64, 46],
+            [0, 55, 64, 64]
+          ],
+          "fill": 6
+        },
+        "shoot_right_6.throw-shins": {
+          "kind": "body",
+          "anim": "shoot",
+          "dir": "right",
+          "frame": 6,
+          "erase": [[0, 0, 64, 64]],
+          "whole": [[0, 0, 64, 55]],
+          "fill": 6
+        },
+        "shoot_right_6.throw-upper": {
+          "kind": "upper",
+          "anim": "shoot",
+          "dir": "right",
+          "frame": 6,
+          "cut": 46
+        },
+        "1h_halfslash_right_3": {
+          "kind": "frame",
+          "anim": "halfslash",
+          "dir": "right",
+          "frame": 3
+        },
+        "1h_halfslash_right_5": {
+          "kind": "frame",
+          "anim": "halfslash",
+          "dir": "right",
+          "frame": 5
+        },
+        "slash_right_2": {
+          "kind": "frame",
+          "anim": "slash",
+          "dir": "right",
+          "frame": 2
+        },
+        "idle_right_0": {
+          "kind": "frame",
+          "anim": "idle",
+          "dir": "right",
+          "frame": 0,
+          "pivot": [29, 62]
+        }
+      },
+      "actions": {
+        "throw": {
+          "label": "Throw",
+          "loop": false,
+          "directions": {
+            "up": [
+              {
+                "t": 110,
+                "layers": [
+                  {
+                    "p": "slash_up_4"
+                  }
+                ],
+                "points": {
+                  "hand": [50, 29]
+                }
+              },
+              {
+                "t": 220,
+                "layers": [
+                  {
+                    "p": "idle_up_0.throw-headback"
+                  },
+                  {
+                    "p": "idle_up_0.throw-gearback"
+                  },
+                  {
+                    "p": "idle_up_0.throw-shins"
+                  },
+                  {
+                    "p": "idle_up_0.throw-thighs"
+                  },
+                  {
+                    "p": "idle_up_0.throw-upper-noarms"
+                  },
+                  {
+                    "p": "idle_up_0.throw-gear"
+                  },
+                  {
+                    "p": "spellcast_up_1.throw-fwdleft"
+                  },
+                  {
+                    "p": "spellcast_up_5.throw-raised"
+                  },
+                  {
+                    "p": "idle_up_0.throw-head"
+                  }
+                ],
+                "points": {
+                  "hand": [50, 26]
+                }
+              },
+              {
+                "t": 60,
+                "layers": [
+                  {
+                    "p": "spellcast_up_5.throw-raisedhand",
+                    "x": -6,
+                    "y": -8
+                  },
+                  {
+                    "p": "idle_up_0.throw-headback",
+                    "y": -1
+                  },
+                  {
+                    "p": "idle_up_0.throw-gearback",
+                    "y": -1
+                  },
+                  {
+                    "p": "idle_up_0.throw-shins"
+                  },
+                  {
+                    "p": "idle_up_0.throw-thighs"
+                  },
+                  {
+                    "p": "idle_up_0.throw-upper-noright",
+                    "y": -1
+                  },
+                  {
+                    "p": "idle_up_0.throw-gear",
+                    "y": -1
+                  },
+                  {
+                    "p": "idle_up_0.throw-head",
+                    "y": -1
+                  }
+                ],
+                "points": {
+                  "hand": [44, 18]
+                }
+              },
+              {
+                "t": 60,
+                "layers": [
+                  {
+                    "p": "spellcast_up_5.throw-raisedhand",
+                    "x": -11,
+                    "y": -14
+                  },
+                  {
+                    "p": "idle_up_0.throw-headback",
+                    "y": -1
+                  },
+                  {
+                    "p": "idle_up_0.throw-gearback",
+                    "y": -1
+                  },
+                  {
+                    "p": "idle_up_0.throw-shins"
+                  },
+                  {
+                    "p": "idle_up_0.throw-thighs"
+                  },
+                  {
+                    "p": "idle_up_0.throw-upper-noright",
+                    "y": -1
+                  },
+                  {
+                    "p": "idle_up_0.throw-gear",
+                    "y": -1
+                  },
+                  {
+                    "p": "idle_up_0.throw-head",
+                    "y": -1
+                  }
+                ],
+                "points": {
+                  "hand": [39, 12]
+                },
+                "events": ["release"]
+              },
+              {
+                "t": 110,
+                "layers": [
+                  {
+                    "p": "idle_up_0.throw-headback"
+                  },
+                  {
+                    "p": "idle_up_0.throw-gearback"
+                  },
+                  {
+                    "p": "idle_up_0.throw-shins"
+                  },
+                  {
+                    "p": "idle_up_0.throw-thighs"
+                  },
+                  {
+                    "p": "idle_up_0.throw-upper-noright"
+                  },
+                  {
+                    "p": "idle_up_0.throw-gear"
+                  },
+                  {
+                    "p": "idle_up_0.throw-head"
+                  }
+                ],
+                "points": {
+                  "hand": [29, 44]
+                }
+              },
+              {
+                "t": 120,
+                "layers": [
+                  {
+                    "p": "idle_up_0.throw-headback"
+                  },
+                  {
+                    "p": "idle_up_0.throw-gearback"
+                  },
+                  {
+                    "p": "idle_up_0.throw-shins"
+                  },
+                  {
+                    "p": "idle_up_0.throw-thighs"
+                  },
+                  {
+                    "p": "idle_up_0.throw-upper-noarms"
+                  },
+                  {
+                    "p": "idle_up_0.throw-gear"
+                  },
+                  {
+                    "p": "spellcast_up_1.throw-fwdleft"
+                  },
+                  {
+                    "p": "spellcast_up_1.throw-fwdright"
+                  },
+                  {
+                    "p": "idle_up_0.throw-head"
+                  }
+                ],
+                "points": {
+                  "hand": [40, 44]
+                }
+              },
+              {
+                "t": 140,
+                "layers": [
+                  {
+                    "p": "idle_up_0"
+                  }
+                ],
+                "points": {
+                  "hand": [43, 48]
+                }
+              }
+            ],
+            "left": [
+              {
+                "t": 110,
+                "layers": [
+                  {
+                    "p": "spellcast_left_4"
+                  }
+                ],
+                "points": {
+                  "hand": [48, 36]
+                }
+              },
+              {
+                "t": 220,
+                "layers": [
+                  {
+                    "p": "spellcast_left_5.throw-headback",
+                    "x": 1
+                  },
+                  {
+                    "p": "spellcast_left_5.throw-gearback",
+                    "x": 1
+                  },
+                  {
+                    "p": "spellcast_left_5.throw-shins"
+                  },
+                  {
+                    "p": "spellcast_left_5.throw-thighs"
+                  },
+                  {
+                    "p": "spellcast_left_5.throw-upper",
+                    "x": 1
+                  },
+                  {
+                    "p": "spellcast_left_5.throw-gear",
+                    "x": 1
+                  },
+                  {
+                    "p": "spellcast_left_5.throw-head",
+                    "x": 1
+                  }
+                ],
+                "points": {
+                  "hand": [48, 28]
+                }
+              },
+              {
+                "t": 60,
+                "layers": [
+                  {
+                    "p": "shoot_left_6.throw-headback",
+                    "x": -1
+                  },
+                  {
+                    "p": "shoot_left_6.throw-gearback",
+                    "x": -1
+                  },
+                  {
+                    "p": "shoot_left_6.throw-shins"
+                  },
+                  {
+                    "p": "shoot_left_6.throw-thighs"
+                  },
+                  {
+                    "p": "shoot_left_6.throw-upper",
+                    "x": -1
+                  },
+                  {
+                    "p": "shoot_left_6.throw-gear",
+                    "x": -1
+                  },
+                  {
+                    "p": "shoot_left_6.throw-head",
+                    "x": -1
+                  }
+                ],
+                "points": {
+                  "hand": [31, 30]
+                }
+              },
+              {
+                "t": 60,
+                "layers": [
+                  {
+                    "p": "1h_halfslash_left_3",
+                    "x": 3
+                  }
+                ],
+                "points": {
+                  "hand": [7, 41]
+                },
+                "events": ["release"]
+              },
+              {
+                "t": 110,
+                "layers": [
+                  {
+                    "p": "1h_halfslash_left_5",
+                    "x": 1
+                  }
+                ],
+                "points": {
+                  "hand": [26, 45]
+                }
+              },
+              {
+                "t": 120,
+                "layers": [
+                  {
+                    "p": "slash_left_2"
+                  }
+                ],
+                "points": {
+                  "hand": [41, 49]
+                }
+              },
+              {
+                "t": 140,
+                "layers": [
+                  {
+                    "p": "idle_left_0"
+                  }
+                ],
+                "points": {
+                  "hand": [40, 48]
+                }
+              }
+            ],
+            "down": [
+              {
+                "t": 110,
+                "layers": [
+                  {
+                    "p": "slash_down_4"
+                  }
+                ],
+                "points": {
+                  "hand": [52, 42]
+                }
+              },
+              {
+                "t": 220,
+                "layers": [
+                  {
+                    "p": "idle_down_0.throw-headback"
+                  },
+                  {
+                    "p": "idle_down_0.throw-gearback"
+                  },
+                  {
+                    "p": "idle_down_0.throw-shins"
+                  },
+                  {
+                    "p": "idle_down_0.throw-thighs"
+                  },
+                  {
+                    "p": "idle_down_0.throw-upper-noarms"
+                  },
+                  {
+                    "p": "idle_down_0.throw-gear"
+                  },
+                  {
+                    "p": "spellcast_down_1.throw-fwdleft"
+                  },
+                  {
+                    "p": "spellcast_down_5.throw-raised"
+                  },
+                  {
+                    "p": "idle_down_0.throw-head"
+                  }
+                ],
+                "points": {
+                  "hand": [50, 26]
+                }
+              },
+              {
+                "t": 60,
+                "layers": [
+                  {
+                    "p": "idle_down_0.throw-headback"
+                  },
+                  {
+                    "p": "idle_down_0.throw-gearback"
+                  },
+                  {
+                    "p": "idle_down_0.throw-shins"
+                  },
+                  {
+                    "p": "idle_down_0.throw-thighs"
+                  },
+                  {
+                    "p": "idle_down_0.throw-upper-noarms"
+                  },
+                  {
+                    "p": "idle_down_0.throw-gear"
+                  },
+                  {
+                    "p": "spellcast_down_1.throw-fwdleft"
+                  },
+                  {
+                    "p": "spellcast_down_5.throw-raised",
+                    "x": -3,
+                    "y": -1
+                  },
+                  {
+                    "p": "idle_down_0.throw-head"
+                  }
+                ],
+                "points": {
+                  "hand": [47, 25]
+                }
+              },
+              {
+                "t": 60,
+                "layers": [
+                  {
+                    "p": "idle_down_0.throw-headback",
+                    "y": 1
+                  },
+                  {
+                    "p": "idle_down_0.throw-gearback",
+                    "y": 1
+                  },
+                  {
+                    "p": "idle_down_0.throw-shins"
+                  },
+                  {
+                    "p": "idle_down_0.throw-thighs"
+                  },
+                  {
+                    "p": "idle_down_0.throw-upper-noright",
+                    "y": 1
+                  },
+                  {
+                    "p": "idle_down_0.throw-gear",
+                    "y": 1
+                  },
+                  {
+                    "p": "idle_down_0.throw-head",
+                    "y": 1
+                  },
+                  {
+                    "p": "idle_down_0.throw-fist",
+                    "x": -1,
+                    "y": -14
+                  }
+                ],
+                "points": {
+                  "hand": [41, 34]
+                },
+                "events": ["release"]
+              },
+              {
+                "t": 110,
+                "layers": [
+                  {
+                    "p": "idle_down_0.throw-headback",
+                    "y": 1
+                  },
+                  {
+                    "p": "idle_down_0.throw-gearback",
+                    "y": 1
+                  },
+                  {
+                    "p": "idle_down_0.throw-shins"
+                  },
+                  {
+                    "p": "idle_down_0.throw-thighs"
+                  },
+                  {
+                    "p": "idle_down_0.throw-upper-noarms",
+                    "y": 1
+                  },
+                  {
+                    "p": "idle_down_0.throw-gear",
+                    "y": 1
+                  },
+                  {
+                    "p": "idle_down_0.throw-leftarm",
+                    "y": 1
+                  },
+                  {
+                    "p": "spellcast_down_2.throw-acrossright",
+                    "y": 1
+                  },
+                  {
+                    "p": "idle_down_0.throw-head",
+                    "y": 1
+                  }
+                ],
+                "points": {
+                  "hand": [34, 45]
+                }
+              },
+              {
+                "t": 120,
+                "layers": [
+                  {
+                    "p": "idle_down_0.throw-headback"
+                  },
+                  {
+                    "p": "idle_down_0.throw-gearback"
+                  },
+                  {
+                    "p": "idle_down_0.throw-shins"
+                  },
+                  {
+                    "p": "idle_down_0.throw-thighs"
+                  },
+                  {
+                    "p": "idle_down_0.throw-upper-noarms"
+                  },
+                  {
+                    "p": "idle_down_0.throw-gear"
+                  },
+                  {
+                    "p": "spellcast_down_1.throw-fwdleft"
+                  },
+                  {
+                    "p": "spellcast_down_1.throw-fwdright"
+                  },
+                  {
+                    "p": "idle_down_0.throw-head"
+                  }
+                ],
+                "points": {
+                  "hand": [42, 46]
+                }
+              },
+              {
+                "t": 140,
+                "layers": [
+                  {
+                    "p": "idle_down_0"
+                  }
+                ],
+                "points": {
+                  "hand": [43, 48]
+                }
+              }
+            ],
+            "right": [
+              {
+                "t": 110,
+                "layers": [
+                  {
+                    "p": "spellcast_right_4"
+                  }
+                ],
+                "points": {
+                  "hand": [15, 36]
+                }
+              },
+              {
+                "t": 220,
+                "layers": [
+                  {
+                    "p": "spellcast_right_5.throw-headback",
+                    "x": -1
+                  },
+                  {
+                    "p": "spellcast_right_5.throw-gearback",
+                    "x": -1
+                  },
+                  {
+                    "p": "spellcast_right_5.throw-shins"
+                  },
+                  {
+                    "p": "spellcast_right_5.throw-thighs"
+                  },
+                  {
+                    "p": "spellcast_right_5.throw-upper",
+                    "x": -1
+                  },
+                  {
+                    "p": "spellcast_right_5.throw-gear",
+                    "x": -1
+                  },
+                  {
+                    "p": "spellcast_right_5.throw-head",
+                    "x": -1
+                  }
+                ],
+                "points": {
+                  "hand": [15, 28]
+                }
+              },
+              {
+                "t": 60,
+                "layers": [
+                  {
+                    "p": "shoot_right_6.throw-headback",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_right_6.throw-gearback",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_right_6.throw-shins"
+                  },
+                  {
+                    "p": "shoot_right_6.throw-thighs"
+                  },
+                  {
+                    "p": "shoot_right_6.throw-upper",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_right_6.throw-gear",
+                    "x": 1
+                  },
+                  {
+                    "p": "shoot_right_6.throw-head",
+                    "x": 1
+                  }
+                ],
+                "points": {
+                  "hand": [32, 30]
+                }
+              },
+              {
+                "t": 60,
+                "layers": [
+                  {
+                    "p": "1h_halfslash_right_3",
+                    "x": -3
+                  }
+                ],
+                "points": {
+                  "hand": [56, 41]
+                },
+                "events": ["release"]
+              },
+              {
+                "t": 110,
+                "layers": [
+                  {
+                    "p": "1h_halfslash_right_5",
+                    "x": -1
+                  }
+                ],
+                "points": {
+                  "hand": [37, 45]
+                }
+              },
+              {
+                "t": 120,
+                "layers": [
+                  {
+                    "p": "slash_right_2"
+                  }
+                ],
+                "points": {
+                  "hand": [22, 49]
+                }
+              },
+              {
+                "t": 140,
+                "layers": [
+                  {
+                    "p": "idle_right_0"
+                  }
+                ],
+                "points": {
+                  "hand": [23, 48]
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}
