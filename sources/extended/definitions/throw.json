@@ -176,7 +176,7 @@
                 }
               },
               {
-                "t": 160,
+                "t": 50,
                 "layers": [
                   {
                     "p": "emote_up_1"
@@ -187,7 +187,7 @@
                 }
               },
               {
-                "t": 140,
+                "t": 150,
                 "layers": [
                   {
                     "p": "1h_slash_up_0"
@@ -198,7 +198,7 @@
                 }
               },
               {
-                "t": 60,
+                "t": 300,
                 "layers": [
                   {
                     "p": "1h_slash_up_1"
@@ -206,10 +206,11 @@
                 ],
                 "points": {
                   "hand": [46, 41]
-                }
+                },
+                "events": ["release"]
               },
               {
-                "t": 300,
+                "t": 20,
                 "layers": [
                   {
                     "p": "1h_slash_up_12"
@@ -217,11 +218,10 @@
                 ],
                 "points": {
                   "hand": [52, 38]
-                },
-                "events": ["release"]
+                }
               },
               {
-                "t": 160,
+                "t": 20,
                 "layers": [
                   {
                     "p": "emote_up_1"
@@ -245,7 +245,7 @@
                 }
               },
               {
-                "t": 160,
+                "t": 50,
                 "layers": [
                   {
                     "p": "emote_left_1"
@@ -256,7 +256,7 @@
                 }
               },
               {
-                "t": 140,
+                "t": 150,
                 "layers": [
                   {
                     "p": "1h_slash_left_0"
@@ -267,7 +267,7 @@
                 }
               },
               {
-                "t": 60,
+                "t": 300,
                 "layers": [
                   {
                     "p": "1h_slash_left_1"
@@ -275,10 +275,11 @@
                 ],
                 "points": {
                   "hand": [14, 41]
-                }
+                },
+                "events": ["release"]
               },
               {
-                "t": 300,
+                "t": 20,
                 "layers": [
                   {
                     "p": "1h_slash_left_12"
@@ -286,11 +287,10 @@
                 ],
                 "points": {
                   "hand": [22, 41]
-                },
-                "events": ["release"]
+                }
               },
               {
-                "t": 160,
+                "t": 20,
                 "layers": [
                   {
                     "p": "emote_left_1"
@@ -314,7 +314,7 @@
                 }
               },
               {
-                "t": 160,
+                "t": 50,
                 "layers": [
                   {
                     "p": "emote_down_1"
@@ -325,7 +325,7 @@
                 }
               },
               {
-                "t": 140,
+                "t": 150,
                 "layers": [
                   {
                     "p": "1h_slash_down_0"
@@ -336,7 +336,7 @@
                 }
               },
               {
-                "t": 60,
+                "t": 300,
                 "layers": [
                   {
                     "p": "1h_slash_down_1"
@@ -344,10 +344,11 @@
                 ],
                 "points": {
                   "hand": [19, 43]
-                }
+                },
+                "events": ["release"]
               },
               {
-                "t": 300,
+                "t": 20,
                 "layers": [
                   {
                     "p": "1h_slash_down_12"
@@ -355,11 +356,10 @@
                 ],
                 "points": {
                   "hand": [11, 37]
-                },
-                "events": ["release"]
+                }
               },
               {
-                "t": 160,
+                "t": 20,
                 "layers": [
                   {
                     "p": "emote_down_1"
@@ -383,7 +383,7 @@
                 }
               },
               {
-                "t": 160,
+                "t": 50,
                 "layers": [
                   {
                     "p": "emote_right_1"
@@ -394,7 +394,7 @@
                 }
               },
               {
-                "t": 140,
+                "t": 150,
                 "layers": [
                   {
                     "p": "1h_slash_right_0"
@@ -405,7 +405,7 @@
                 }
               },
               {
-                "t": 60,
+                "t": 300,
                 "layers": [
                   {
                     "p": "1h_slash_right_1"
@@ -413,10 +413,11 @@
                 ],
                 "points": {
                   "hand": [48, 41]
-                }
+                },
+                "events": ["release"]
               },
               {
-                "t": 300,
+                "t": 20,
                 "layers": [
                   {
                     "p": "1h_slash_right_12"
@@ -424,11 +425,10 @@
                 ],
                 "points": {
                   "hand": [41, 41]
-                },
-                "events": ["release"]
+                }
               },
               {
-                "t": 160,
+                "t": 20,
                 "layers": [
                   {
                     "p": "emote_right_1"
@@ -585,7 +585,7 @@
                 }
               },
               {
-                "t": 160,
+                "t": 50,
                 "layers": [
                   {
                     "p": "emote_up_1"
@@ -596,7 +596,7 @@
                 }
               },
               {
-                "t": 140,
+                "t": 150,
                 "layers": [
                   {
                     "p": "1h_slash_up_0"
@@ -607,7 +607,7 @@
                 }
               },
               {
-                "t": 60,
+                "t": 300,
                 "layers": [
                   {
                     "p": "1h_slash_up_1"
@@ -615,10 +615,11 @@
                 ],
                 "points": {
                   "hand": [46, 41]
-                }
+                },
+                "events": ["release"]
               },
               {
-                "t": 300,
+                "t": 20,
                 "layers": [
                   {
                     "p": "1h_slash_up_12"
@@ -626,11 +627,10 @@
                 ],
                 "points": {
                   "hand": [52, 38]
-                },
-                "events": ["release"]
+                }
               },
               {
-                "t": 160,
+                "t": 20,
                 "layers": [
                   {
                     "p": "emote_up_1"
@@ -654,7 +654,7 @@
                 }
               },
               {
-                "t": 160,
+                "t": 50,
                 "layers": [
                   {
                     "p": "emote_left_1"
@@ -665,7 +665,7 @@
                 }
               },
               {
-                "t": 140,
+                "t": 150,
                 "layers": [
                   {
                     "p": "1h_slash_left_0"
@@ -676,7 +676,7 @@
                 }
               },
               {
-                "t": 60,
+                "t": 300,
                 "layers": [
                   {
                     "p": "1h_slash_left_1"
@@ -684,10 +684,11 @@
                 ],
                 "points": {
                   "hand": [14, 41]
-                }
+                },
+                "events": ["release"]
               },
               {
-                "t": 300,
+                "t": 20,
                 "layers": [
                   {
                     "p": "1h_slash_left_12"
@@ -695,11 +696,10 @@
                 ],
                 "points": {
                   "hand": [22, 41]
-                },
-                "events": ["release"]
+                }
               },
               {
-                "t": 160,
+                "t": 20,
                 "layers": [
                   {
                     "p": "emote_left_1"
@@ -723,7 +723,7 @@
                 }
               },
               {
-                "t": 160,
+                "t": 50,
                 "layers": [
                   {
                     "p": "emote_down_1"
@@ -734,7 +734,7 @@
                 }
               },
               {
-                "t": 140,
+                "t": 150,
                 "layers": [
                   {
                     "p": "1h_slash_down_0"
@@ -745,7 +745,7 @@
                 }
               },
               {
-                "t": 60,
+                "t": 300,
                 "layers": [
                   {
                     "p": "1h_slash_down_1"
@@ -753,10 +753,11 @@
                 ],
                 "points": {
                   "hand": [19, 43]
-                }
+                },
+                "events": ["release"]
               },
               {
-                "t": 300,
+                "t": 20,
                 "layers": [
                   {
                     "p": "1h_slash_down_12"
@@ -764,11 +765,10 @@
                 ],
                 "points": {
                   "hand": [11, 37]
-                },
-                "events": ["release"]
+                }
               },
               {
-                "t": 160,
+                "t": 20,
                 "layers": [
                   {
                     "p": "emote_down_1"
@@ -792,7 +792,7 @@
                 }
               },
               {
-                "t": 160,
+                "t": 50,
                 "layers": [
                   {
                     "p": "emote_right_1"
@@ -803,7 +803,7 @@
                 }
               },
               {
-                "t": 140,
+                "t": 150,
                 "layers": [
                   {
                     "p": "1h_slash_right_0"
@@ -814,7 +814,7 @@
                 }
               },
               {
-                "t": 60,
+                "t": 300,
                 "layers": [
                   {
                     "p": "1h_slash_right_1"
@@ -822,10 +822,11 @@
                 ],
                 "points": {
                   "hand": [48, 41]
-                }
+                },
+                "events": ["release"]
               },
               {
-                "t": 300,
+                "t": 20,
                 "layers": [
                   {
                     "p": "1h_slash_right_12"
@@ -833,11 +834,10 @@
                 ],
                 "points": {
                   "hand": [41, 41]
-                },
-                "events": ["release"]
+                }
               },
               {
-                "t": 160,
+                "t": 20,
                 "layers": [
                   {
                     "p": "emote_right_1"

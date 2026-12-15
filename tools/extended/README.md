@@ -582,15 +582,15 @@ So far, for the `male` and `female` body types:
   the owner chose (2026-12-14), the same in every direction. **The object is not drawn**:
   the game spawns it. Every frame gives `points.hand`, where the throwing hand holds the
   object (cell pixels), and the throw fires `release`: the game spawns the object at that
-  frame's `hand` and gives it its velocity. `loop: false`, 940 ms:
+  frame's `hand` and gives it its velocity. `loop: false`, 660 ms, the times the owner
+  chose (2026-12-14):
   1. `jump_*_1` (crouching a little), 120 ms;
-  2. `emote_*_1` (the hands behind the back), 160 ms;
+  2. `emote_*_1` (the hands behind the back), 50 ms;
   3. the 1-handed backslash's first frame (`1h_slash_*_0` in the pieces: a hand back),
-     140 ms;
-  4. its second (`1h_slash_*_1`, the arm coming over), 60 ms;
-  5. its last (`1h_slash_*_12`, the arm out), 300 ms, event `release`: held longest, as
-     the owner asked;
-  6. `emote_*_1` again, 160 ms, where it ends.
+     150 ms;
+  4. its second (`1h_slash_*_1`, the throw), 300 ms, event `release`;
+  5. its last (`1h_slash_*_12`, the arm out), 20 ms;
+  6. `emote_*_1` again, 20 ms, where it ends.
 
   The throwing hand is the one LPC's backslash swings: from the side the hand furthest back
   on frame 3 and the one furthest forward on 4 and 5; facing the camera the one on the
