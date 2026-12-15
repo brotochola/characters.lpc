@@ -205,3 +205,29 @@ test("bazooka: aim, shoot, raise and lower meet on the same frame", () => {
     }
   }
 });
+
+test("bazooka: facing left the tube is on the far shoulder, behind the head", () => {
+  const at = (f: ExtendedFrame, pred: (p: string) => boolean): number =>
+    f.layers.findIndex((l) => pred(l.p));
+  const isTube = (p: string) => p === "bazooka";
+  const isHead = (p: string) => p.endsWith(".aim-head");
+  const isNear = (p: string) => p.endsWith(".aim-near");
+  for (const bt of Object.keys(def.bodyTypes)) {
+    for (const id of ["bazooka_aim", "bazooka_shoot", "bazooka_aim_walk"]) {
+      for (const f of frames(bt, id, "left")) {
+        // over the torso, under the near arm and the head (the fists over it)
+        assert.ok(at(f, isTube) < at(f, isNear), `${bt} ${id}`);
+        assert.ok(at(f, isTube) < at(f, isHead), `${bt} ${id}`);
+        assert.ok(at(f, (p) => p.endsWith(".aim-torso")) < at(f, isTube));
+        assert.ok(at(f, (p) => p.endsWith(".gunfist")) > at(f, isTube));
+        // the flash of the backblast with it, behind the head
+        const blast = at(f, (p) => p.startsWith("bazooka_blast"));
+        if (blast >= 0) assert.equal(blast, at(f, isTube) + 1);
+      }
+      // facing right it is on the near shoulder, in front of the head
+      for (const f of frames(bt, id, "right")) {
+        assert.ok(at(f, isTube) > at(f, isHead), `${bt} ${id}`);
+      }
+    }
+  }
+});

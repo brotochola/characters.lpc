@@ -20,9 +20,11 @@ puts the tube on the shoulder instead of against the cheek.
     (`CARRY_GRIP`), muzzle forward and a little down from the side, across the chest
     facing the viewer, behind the back seen from behind.
   * Aiming (`bazooka_aim`, `bazooka_aim_walk`, `bazooka_aim_back`): the rifles' aiming
-    pose, the tube on the near shoulder, the sight at the eye. Facing the viewer the tube
-    is seen from the muzzle on the right shoulder (beside the face); away from the viewer
-    from the rear (the venturi) on the right shoulder.
+    pose, the tube on the right shoulder, the sight at the eye: facing right the near
+    shoulder (the tube in front of the head), facing left the far one (behind the head
+    and the near arm). Facing the viewer the tube is seen from the muzzle on the right
+    shoulder (beside the face); away from the viewer from the rear (the venturi) on the
+    right shoulder.
   * Shooting (`bazooka_shoot`): one shot (event `fire`), the backblast behind the tube,
     a strong jolt back that settles. Every frame has the `muzzle` and `backblast` points.
   * `bazooka_raise` / `bazooka_lower`: from the standing carry to the aim's first frame
@@ -241,6 +243,14 @@ class Bazooka(Author):
         if d in ("left", "right"):
             P, G, S = self.side_pose(d)
             s = 1 if d == "right" else -1
+            if d == "left":
+                # the tube is on the right shoulder: facing left the far one, so it goes
+                # behind the head and the near arm (over the torso, under the far fist and
+                # the near hand that hold it)
+                gun = [x for x in P if x[0] == "gun"]
+                rest = [x for x in P if x[0] != "gun"]
+                at = max(i for i, (role, _) in enumerate(rest) if role == "torso") + 1
+                P = rest[:at] + gun + rest[at:]
             self.rear = self.art_point(0, G, s, SPEC["rear"])
             return P, self.art_point(0, G, s, SPEC["muzzle"]), S, False
         c = VERTICAL[d]; S = c["S"]
@@ -325,6 +335,10 @@ class Bazooka(Author):
             x = rr[0] + 1 - drift if s > 0 else rr[0] - 1 + drift
             lay = L(name, x - pv[0] + (1 if s < 0 else 0), rr[1] - pv[1] - drift, 0, -1 if s < 0 else 1)
             if a < 1: lay["a"] = a
+            if s < 0:
+                # facing left the tube is behind the head (`held`): the flash with it
+                at = max(k for k, l in enumerate(layers) if l["p"] == W) + 1
+                return layers[:at] + [lay] + layers[at:]
             return layers + [lay]
         # along the tube the cloud is round, drifting away from the shooter's back
         name = f"{W}_blastround{i}"

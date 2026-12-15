@@ -5488,6 +5488,12 @@
                     "p": "shoot_left_10.gear"
                   },
                   {
+                    "p": "bazooka",
+                    "x": -9,
+                    "y": 30,
+                    "sx": -1
+                  },
+                  {
                     "p": "shoot_left_10.aim-far"
                   },
                   {
@@ -5498,12 +5504,6 @@
                   {
                     "p": "walk_left_0.aim-head",
                     "x": 1
-                  },
-                  {
-                    "p": "bazooka",
-                    "x": -9,
-                    "y": 30,
-                    "sx": -1
                   },
                   {
                     "p": "shoot_left_10.gunfist"
@@ -5552,6 +5552,18 @@
                     "y": -1
                   },
                   {
+                    "p": "bazooka",
+                    "x": -6,
+                    "y": 29,
+                    "sx": -1
+                  },
+                  {
+                    "p": "bazooka_blast1",
+                    "x": 42,
+                    "y": 28,
+                    "sx": -1
+                  },
+                  {
                     "p": "shoot_left_10.aim-far",
                     "x": 3,
                     "y": -1
@@ -5567,12 +5579,6 @@
                     "y": -1
                   },
                   {
-                    "p": "bazooka",
-                    "x": -6,
-                    "y": 29,
-                    "sx": -1
-                  },
-                  {
                     "p": "shoot_left_10.gunfist",
                     "x": 3,
                     "y": -1
@@ -5581,12 +5587,6 @@
                     "p": "run_left_7.aim-nearhand",
                     "x": 10,
                     "y": -3
-                  },
-                  {
-                    "p": "bazooka_blast1",
-                    "x": 42,
-                    "y": 28,
-                    "sx": -1
                   }
                 ],
                 "points": {
@@ -5628,6 +5628,19 @@
                     "y": -1
                   },
                   {
+                    "p": "bazooka",
+                    "x": -7,
+                    "y": 29,
+                    "sx": -1
+                  },
+                  {
+                    "p": "bazooka_blast2",
+                    "x": 39,
+                    "y": 26,
+                    "sx": -1,
+                    "a": 0.9
+                  },
+                  {
                     "p": "shoot_left_10.aim-far",
                     "x": 2,
                     "y": -1
@@ -5643,12 +5656,6 @@
                     "y": -1
                   },
                   {
-                    "p": "bazooka",
-                    "x": -7,
-                    "y": 29,
-                    "sx": -1
-                  },
-                  {
                     "p": "shoot_left_10.gunfist",
                     "x": 2,
                     "y": -1
@@ -5657,13 +5664,6 @@
                     "p": "run_left_7.aim-nearhand",
                     "x": 9,
                     "y": -3
-                  },
-                  {
-                    "p": "bazooka_blast2",
-                    "x": 39,
-                    "y": 26,
-                    "sx": -1,
-                    "a": 0.9
                   }
                 ],
                 "points": {
@@ -5698,6 +5698,12 @@
                     "x": 1
                   },
                   {
+                    "p": "bazooka",
+                    "x": -8,
+                    "y": 30,
+                    "sx": -1
+                  },
+                  {
                     "p": "shoot_left_10.aim-far",
                     "x": 1
                   },
@@ -5709,12 +5715,6 @@
                   {
                     "p": "walk_left_0.aim-head",
                     "x": 2
-                  },
-                  {
-                    "p": "bazooka",
-                    "x": -8,
-                    "y": 30,
-                    "sx": -1
                   },
                   {
                     "p": "shoot_left_10.gunfist",
@@ -5754,6 +5754,12 @@
                     "p": "shoot_left_10.gear"
                   },
                   {
+                    "p": "bazooka",
+                    "x": -9,
+                    "y": 30,
+                    "sx": -1
+                  },
+                  {
                     "p": "shoot_left_10.aim-far"
                   },
                   {
@@ -5764,12 +5770,6 @@
                   {
                     "p": "walk_left_0.aim-head",
                     "x": 1
-                  },
-                  {
-                    "p": "bazooka",
-                    "x": -9,
-                    "y": 30,
-                    "sx": -1
                   },
                   {
                     "p": "shoot_left_10.gunfist"
@@ -5808,6 +5808,12 @@
                     "p": "shoot_left_10.gear"
                   },
                   {
+                    "p": "bazooka",
+                    "x": -9,
+                    "y": 30,
+                    "sx": -1
+                  },
+                  {
                     "p": "shoot_left_10.aim-far"
                   },
                   {
@@ -5818,12 +5824,6 @@
                   {
                     "p": "walk_left_0.aim-head",
                     "x": 1
-                  },
-                  {
-                    "p": "bazooka",
-                    "x": -9,
-                    "y": 30,
-                    "sx": -1
                   },
                   {
                     "p": "shoot_left_10.gunfist"
@@ -6577,6 +6577,12 @@
                     "p": "shoot_left_10.gear"
                   },
                   {
+                    "p": "bazooka",
+                    "x": -9,
+                    "y": 30,
+                    "sx": -1
+                  },
+                  {
                     "p": "shoot_left_10.aim-far"
                   },
                   {
@@ -6587,12 +6593,6 @@
                   {
                     "p": "walk_left_0.aim-head",
                     "x": 1
-                  },
-                  {
-                    "p": "bazooka",
-                    "x": -9,
-                    "y": 30,
-                    "sx": -1
                   },
                   {
                     "p": "shoot_left_10.gunfist"
@@ -6636,6 +6636,12 @@
                     "y": 1
                   },
                   {
+                    "p": "bazooka",
+                    "x": -9,
+                    "y": 31,
+                    "sx": -1
+                  },
+                  {
                     "p": "shoot_left_10.aim-far",
                     "y": 1
                   },
@@ -6648,12 +6654,6 @@
                     "p": "walk_left_0.aim-head",
                     "x": 1,
                     "y": 1
-                  },
-                  {
-                    "p": "bazooka",
-                    "x": -9,
-                    "y": 31,
-                    "sx": -1
                   },
                   {
                     "p": "shoot_left_10.gunfist",
@@ -7315,6 +7315,12 @@
                     "p": "walk_left_1.lower"
                   },
                   {
+                    "p": "bazooka",
+                    "x": -10,
+                    "y": 31,
+                    "sx": -1
+                  },
+                  {
                     "p": "shoot_left_10.aim-far",
                     "x": -1,
                     "y": 1
@@ -7327,12 +7333,6 @@
                   {
                     "p": "walk_left_0.aim-head",
                     "y": 1
-                  },
-                  {
-                    "p": "bazooka",
-                    "x": -10,
-                    "y": 31,
-                    "sx": -1
                   },
                   {
                     "p": "shoot_left_10.gunfist",
@@ -7379,6 +7379,12 @@
                     "p": "walk_left_2.lower"
                   },
                   {
+                    "p": "bazooka",
+                    "x": -10,
+                    "y": 30,
+                    "sx": -1
+                  },
+                  {
                     "p": "shoot_left_10.aim-far",
                     "x": -1
                   },
@@ -7389,12 +7395,6 @@
                   },
                   {
                     "p": "walk_left_0.aim-head"
-                  },
-                  {
-                    "p": "bazooka",
-                    "x": -10,
-                    "y": 30,
-                    "sx": -1
                   },
                   {
                     "p": "shoot_left_10.gunfist",
@@ -7437,6 +7437,12 @@
                     "p": "walk_left_3.lower"
                   },
                   {
+                    "p": "bazooka",
+                    "x": -10,
+                    "y": 30,
+                    "sx": -1
+                  },
+                  {
                     "p": "shoot_left_10.aim-far",
                     "x": -1
                   },
@@ -7447,12 +7453,6 @@
                   },
                   {
                     "p": "walk_left_0.aim-head"
-                  },
-                  {
-                    "p": "bazooka",
-                    "x": -10,
-                    "y": 30,
-                    "sx": -1
                   },
                   {
                     "p": "shoot_left_10.gunfist",
@@ -7495,6 +7495,12 @@
                     "p": "walk_left_4.lower"
                   },
                   {
+                    "p": "bazooka",
+                    "x": -10,
+                    "y": 30,
+                    "sx": -1
+                  },
+                  {
                     "p": "shoot_left_10.aim-far",
                     "x": -1
                   },
@@ -7505,12 +7511,6 @@
                   },
                   {
                     "p": "walk_left_0.aim-head"
-                  },
-                  {
-                    "p": "bazooka",
-                    "x": -10,
-                    "y": 30,
-                    "sx": -1
                   },
                   {
                     "p": "shoot_left_10.gunfist",
@@ -7558,6 +7558,12 @@
                     "p": "walk_left_5.lower"
                   },
                   {
+                    "p": "bazooka",
+                    "x": -10,
+                    "y": 31,
+                    "sx": -1
+                  },
+                  {
                     "p": "shoot_left_10.aim-far",
                     "x": -1,
                     "y": 1
@@ -7570,12 +7576,6 @@
                   {
                     "p": "walk_left_0.aim-head",
                     "y": 1
-                  },
-                  {
-                    "p": "bazooka",
-                    "x": -10,
-                    "y": 31,
-                    "sx": -1
                   },
                   {
                     "p": "shoot_left_10.gunfist",
@@ -7619,6 +7619,12 @@
                     "p": "walk_left_6.lower"
                   },
                   {
+                    "p": "bazooka",
+                    "x": -10,
+                    "y": 30,
+                    "sx": -1
+                  },
+                  {
                     "p": "shoot_left_10.aim-far",
                     "x": -1
                   },
@@ -7629,12 +7635,6 @@
                   },
                   {
                     "p": "walk_left_0.aim-head"
-                  },
-                  {
-                    "p": "bazooka",
-                    "x": -10,
-                    "y": 30,
-                    "sx": -1
                   },
                   {
                     "p": "shoot_left_10.gunfist",
@@ -7677,6 +7677,12 @@
                     "p": "walk_left_7.lower"
                   },
                   {
+                    "p": "bazooka",
+                    "x": -10,
+                    "y": 30,
+                    "sx": -1
+                  },
+                  {
                     "p": "shoot_left_10.aim-far",
                     "x": -1
                   },
@@ -7687,12 +7693,6 @@
                   },
                   {
                     "p": "walk_left_0.aim-head"
-                  },
-                  {
-                    "p": "bazooka",
-                    "x": -10,
-                    "y": 30,
-                    "sx": -1
                   },
                   {
                     "p": "shoot_left_10.gunfist",
@@ -7738,6 +7738,12 @@
                     "p": "walk_left_8.lower"
                   },
                   {
+                    "p": "bazooka",
+                    "x": -10,
+                    "y": 30,
+                    "sx": -1
+                  },
+                  {
                     "p": "shoot_left_10.aim-far",
                     "x": -1
                   },
@@ -7748,12 +7754,6 @@
                   },
                   {
                     "p": "walk_left_0.aim-head"
-                  },
-                  {
-                    "p": "bazooka",
-                    "x": -10,
-                    "y": 30,
-                    "sx": -1
                   },
                   {
                     "p": "shoot_left_10.gunfist",
@@ -9041,6 +9041,12 @@
                     "p": "walk_left_8.lower"
                   },
                   {
+                    "p": "bazooka",
+                    "x": -10,
+                    "y": 30,
+                    "sx": -1
+                  },
+                  {
                     "p": "shoot_left_10.aim-far",
                     "x": -1
                   },
@@ -9051,12 +9057,6 @@
                   },
                   {
                     "p": "walk_left_0.aim-head"
-                  },
-                  {
-                    "p": "bazooka",
-                    "x": -10,
-                    "y": 30,
-                    "sx": -1
                   },
                   {
                     "p": "shoot_left_10.gunfist",
@@ -9099,6 +9099,12 @@
                     "p": "walk_left_7.lower"
                   },
                   {
+                    "p": "bazooka",
+                    "x": -10,
+                    "y": 30,
+                    "sx": -1
+                  },
+                  {
                     "p": "shoot_left_10.aim-far",
                     "x": -1
                   },
@@ -9109,12 +9115,6 @@
                   },
                   {
                     "p": "walk_left_0.aim-head"
-                  },
-                  {
-                    "p": "bazooka",
-                    "x": -10,
-                    "y": 30,
-                    "sx": -1
                   },
                   {
                     "p": "shoot_left_10.gunfist",
@@ -9157,6 +9157,12 @@
                     "p": "walk_left_6.lower"
                   },
                   {
+                    "p": "bazooka",
+                    "x": -10,
+                    "y": 30,
+                    "sx": -1
+                  },
+                  {
                     "p": "shoot_left_10.aim-far",
                     "x": -1
                   },
@@ -9167,12 +9173,6 @@
                   },
                   {
                     "p": "walk_left_0.aim-head"
-                  },
-                  {
-                    "p": "bazooka",
-                    "x": -10,
-                    "y": 30,
-                    "sx": -1
                   },
                   {
                     "p": "shoot_left_10.gunfist",
@@ -9220,6 +9220,12 @@
                     "p": "walk_left_5.lower"
                   },
                   {
+                    "p": "bazooka",
+                    "x": -10,
+                    "y": 31,
+                    "sx": -1
+                  },
+                  {
                     "p": "shoot_left_10.aim-far",
                     "x": -1,
                     "y": 1
@@ -9232,12 +9238,6 @@
                   {
                     "p": "walk_left_0.aim-head",
                     "y": 1
-                  },
-                  {
-                    "p": "bazooka",
-                    "x": -10,
-                    "y": 31,
-                    "sx": -1
                   },
                   {
                     "p": "shoot_left_10.gunfist",
@@ -9281,6 +9281,12 @@
                     "p": "walk_left_4.lower"
                   },
                   {
+                    "p": "bazooka",
+                    "x": -10,
+                    "y": 30,
+                    "sx": -1
+                  },
+                  {
                     "p": "shoot_left_10.aim-far",
                     "x": -1
                   },
@@ -9291,12 +9297,6 @@
                   },
                   {
                     "p": "walk_left_0.aim-head"
-                  },
-                  {
-                    "p": "bazooka",
-                    "x": -10,
-                    "y": 30,
-                    "sx": -1
                   },
                   {
                     "p": "shoot_left_10.gunfist",
@@ -9339,6 +9339,12 @@
                     "p": "walk_left_3.lower"
                   },
                   {
+                    "p": "bazooka",
+                    "x": -10,
+                    "y": 30,
+                    "sx": -1
+                  },
+                  {
                     "p": "shoot_left_10.aim-far",
                     "x": -1
                   },
@@ -9349,12 +9355,6 @@
                   },
                   {
                     "p": "walk_left_0.aim-head"
-                  },
-                  {
-                    "p": "bazooka",
-                    "x": -10,
-                    "y": 30,
-                    "sx": -1
                   },
                   {
                     "p": "shoot_left_10.gunfist",
@@ -9400,6 +9400,12 @@
                     "p": "walk_left_2.lower"
                   },
                   {
+                    "p": "bazooka",
+                    "x": -10,
+                    "y": 30,
+                    "sx": -1
+                  },
+                  {
                     "p": "shoot_left_10.aim-far",
                     "x": -1
                   },
@@ -9410,12 +9416,6 @@
                   },
                   {
                     "p": "walk_left_0.aim-head"
-                  },
-                  {
-                    "p": "bazooka",
-                    "x": -10,
-                    "y": 30,
-                    "sx": -1
                   },
                   {
                     "p": "shoot_left_10.gunfist",
@@ -9467,6 +9467,12 @@
                     "p": "walk_left_1.lower"
                   },
                   {
+                    "p": "bazooka",
+                    "x": -10,
+                    "y": 31,
+                    "sx": -1
+                  },
+                  {
                     "p": "shoot_left_10.aim-far",
                     "x": -1,
                     "y": 1
@@ -9479,12 +9485,6 @@
                   {
                     "p": "walk_left_0.aim-head",
                     "y": 1
-                  },
-                  {
-                    "p": "bazooka",
-                    "x": -10,
-                    "y": 31,
-                    "sx": -1
                   },
                   {
                     "p": "shoot_left_10.gunfist",
@@ -10614,6 +10614,12 @@
                     "p": "shoot_left_10.gear"
                   },
                   {
+                    "p": "bazooka",
+                    "x": -9,
+                    "y": 32,
+                    "sx": -1
+                  },
+                  {
                     "p": "shoot_left_10.aim-far",
                     "y": 2
                   },
@@ -10624,12 +10630,6 @@
                   {
                     "p": "walk_left_0.aim-head",
                     "x": 1
-                  },
-                  {
-                    "p": "bazooka",
-                    "x": -9,
-                    "y": 32,
-                    "sx": -1
                   },
                   {
                     "p": "shoot_left_10.gunfist",
@@ -10668,6 +10668,12 @@
                     "p": "shoot_left_10.gear"
                   },
                   {
+                    "p": "bazooka",
+                    "x": -9,
+                    "y": 30,
+                    "sx": -1
+                  },
+                  {
                     "p": "shoot_left_10.aim-far"
                   },
                   {
@@ -10678,12 +10684,6 @@
                   {
                     "p": "walk_left_0.aim-head",
                     "x": 1
-                  },
-                  {
-                    "p": "bazooka",
-                    "x": -9,
-                    "y": 30,
-                    "sx": -1
                   },
                   {
                     "p": "shoot_left_10.gunfist"
@@ -11247,6 +11247,12 @@
                     "p": "shoot_left_10.gear"
                   },
                   {
+                    "p": "bazooka",
+                    "x": -9,
+                    "y": 30,
+                    "sx": -1
+                  },
+                  {
                     "p": "shoot_left_10.aim-far"
                   },
                   {
@@ -11257,12 +11263,6 @@
                   {
                     "p": "walk_left_0.aim-head",
                     "x": 1
-                  },
-                  {
-                    "p": "bazooka",
-                    "x": -9,
-                    "y": 30,
-                    "sx": -1
                   },
                   {
                     "p": "shoot_left_10.gunfist"
@@ -11301,6 +11301,12 @@
                     "p": "shoot_left_10.gear"
                   },
                   {
+                    "p": "bazooka",
+                    "x": -9,
+                    "y": 32,
+                    "sx": -1
+                  },
+                  {
                     "p": "shoot_left_10.aim-far",
                     "y": 2
                   },
@@ -11311,12 +11317,6 @@
                   {
                     "p": "walk_left_0.aim-head",
                     "x": 1
-                  },
-                  {
-                    "p": "bazooka",
-                    "x": -9,
-                    "y": 32,
-                    "sx": -1
                   },
                   {
                     "p": "shoot_left_10.gunfist",
@@ -17111,6 +17111,12 @@
                     "p": "shoot_left_10.gear"
                   },
                   {
+                    "p": "bazooka",
+                    "x": -9,
+                    "y": 30,
+                    "sx": -1
+                  },
+                  {
                     "p": "shoot_left_10.aim-far"
                   },
                   {
@@ -17121,12 +17127,6 @@
                   {
                     "p": "walk_left_0.aim-head",
                     "x": 1
-                  },
-                  {
-                    "p": "bazooka",
-                    "x": -9,
-                    "y": 30,
-                    "sx": -1
                   },
                   {
                     "p": "shoot_left_10.gunfist"
@@ -17175,6 +17175,18 @@
                     "y": -1
                   },
                   {
+                    "p": "bazooka",
+                    "x": -6,
+                    "y": 29,
+                    "sx": -1
+                  },
+                  {
+                    "p": "bazooka_blast1",
+                    "x": 42,
+                    "y": 28,
+                    "sx": -1
+                  },
+                  {
                     "p": "shoot_left_10.aim-far",
                     "x": 3,
                     "y": -1
@@ -17190,12 +17202,6 @@
                     "y": -1
                   },
                   {
-                    "p": "bazooka",
-                    "x": -6,
-                    "y": 29,
-                    "sx": -1
-                  },
-                  {
                     "p": "shoot_left_10.gunfist",
                     "x": 3,
                     "y": -1
@@ -17204,12 +17210,6 @@
                     "p": "run_left_7.aim-nearhand",
                     "x": 11,
                     "y": -4
-                  },
-                  {
-                    "p": "bazooka_blast1",
-                    "x": 42,
-                    "y": 28,
-                    "sx": -1
                   }
                 ],
                 "points": {
@@ -17251,6 +17251,19 @@
                     "y": -1
                   },
                   {
+                    "p": "bazooka",
+                    "x": -7,
+                    "y": 29,
+                    "sx": -1
+                  },
+                  {
+                    "p": "bazooka_blast2",
+                    "x": 39,
+                    "y": 26,
+                    "sx": -1,
+                    "a": 0.9
+                  },
+                  {
                     "p": "shoot_left_10.aim-far",
                     "x": 2,
                     "y": -1
@@ -17266,12 +17279,6 @@
                     "y": -1
                   },
                   {
-                    "p": "bazooka",
-                    "x": -7,
-                    "y": 29,
-                    "sx": -1
-                  },
-                  {
                     "p": "shoot_left_10.gunfist",
                     "x": 2,
                     "y": -1
@@ -17280,13 +17287,6 @@
                     "p": "run_left_7.aim-nearhand",
                     "x": 10,
                     "y": -4
-                  },
-                  {
-                    "p": "bazooka_blast2",
-                    "x": 39,
-                    "y": 26,
-                    "sx": -1,
-                    "a": 0.9
                   }
                 ],
                 "points": {
@@ -17321,6 +17321,12 @@
                     "x": 1
                   },
                   {
+                    "p": "bazooka",
+                    "x": -8,
+                    "y": 30,
+                    "sx": -1
+                  },
+                  {
                     "p": "shoot_left_10.aim-far",
                     "x": 1
                   },
@@ -17332,12 +17338,6 @@
                   {
                     "p": "walk_left_0.aim-head",
                     "x": 2
-                  },
-                  {
-                    "p": "bazooka",
-                    "x": -8,
-                    "y": 30,
-                    "sx": -1
                   },
                   {
                     "p": "shoot_left_10.gunfist",
@@ -17377,6 +17377,12 @@
                     "p": "shoot_left_10.gear"
                   },
                   {
+                    "p": "bazooka",
+                    "x": -9,
+                    "y": 30,
+                    "sx": -1
+                  },
+                  {
                     "p": "shoot_left_10.aim-far"
                   },
                   {
@@ -17387,12 +17393,6 @@
                   {
                     "p": "walk_left_0.aim-head",
                     "x": 1
-                  },
-                  {
-                    "p": "bazooka",
-                    "x": -9,
-                    "y": 30,
-                    "sx": -1
                   },
                   {
                     "p": "shoot_left_10.gunfist"
@@ -17431,6 +17431,12 @@
                     "p": "shoot_left_10.gear"
                   },
                   {
+                    "p": "bazooka",
+                    "x": -9,
+                    "y": 30,
+                    "sx": -1
+                  },
+                  {
                     "p": "shoot_left_10.aim-far"
                   },
                   {
@@ -17441,12 +17447,6 @@
                   {
                     "p": "walk_left_0.aim-head",
                     "x": 1
-                  },
-                  {
-                    "p": "bazooka",
-                    "x": -9,
-                    "y": 30,
-                    "sx": -1
                   },
                   {
                     "p": "shoot_left_10.gunfist"
@@ -18198,6 +18198,12 @@
                     "p": "shoot_left_10.gear"
                   },
                   {
+                    "p": "bazooka",
+                    "x": -9,
+                    "y": 30,
+                    "sx": -1
+                  },
+                  {
                     "p": "shoot_left_10.aim-far"
                   },
                   {
@@ -18208,12 +18214,6 @@
                   {
                     "p": "walk_left_0.aim-head",
                     "x": 1
-                  },
-                  {
-                    "p": "bazooka",
-                    "x": -9,
-                    "y": 30,
-                    "sx": -1
                   },
                   {
                     "p": "shoot_left_10.gunfist"
@@ -18257,6 +18257,12 @@
                     "y": 1
                   },
                   {
+                    "p": "bazooka",
+                    "x": -9,
+                    "y": 31,
+                    "sx": -1
+                  },
+                  {
                     "p": "shoot_left_10.aim-far",
                     "y": 1
                   },
@@ -18269,12 +18275,6 @@
                     "p": "walk_left_0.aim-head",
                     "x": 1,
                     "y": 1
-                  },
-                  {
-                    "p": "bazooka",
-                    "x": -9,
-                    "y": 31,
-                    "sx": -1
                   },
                   {
                     "p": "shoot_left_10.gunfist",
@@ -18936,6 +18936,12 @@
                     "p": "walk_left_1.lower"
                   },
                   {
+                    "p": "bazooka",
+                    "x": -10,
+                    "y": 31,
+                    "sx": -1
+                  },
+                  {
                     "p": "shoot_left_10.aim-far",
                     "x": -1,
                     "y": 1
@@ -18948,12 +18954,6 @@
                   {
                     "p": "walk_left_0.aim-head",
                     "y": 1
-                  },
-                  {
-                    "p": "bazooka",
-                    "x": -10,
-                    "y": 31,
-                    "sx": -1
                   },
                   {
                     "p": "shoot_left_10.gunfist",
@@ -19000,6 +19000,12 @@
                     "p": "walk_left_2.lower"
                   },
                   {
+                    "p": "bazooka",
+                    "x": -10,
+                    "y": 30,
+                    "sx": -1
+                  },
+                  {
                     "p": "shoot_left_10.aim-far",
                     "x": -1
                   },
@@ -19010,12 +19016,6 @@
                   },
                   {
                     "p": "walk_left_0.aim-head"
-                  },
-                  {
-                    "p": "bazooka",
-                    "x": -10,
-                    "y": 30,
-                    "sx": -1
                   },
                   {
                     "p": "shoot_left_10.gunfist",
@@ -19058,6 +19058,12 @@
                     "p": "walk_left_3.lower"
                   },
                   {
+                    "p": "bazooka",
+                    "x": -10,
+                    "y": 30,
+                    "sx": -1
+                  },
+                  {
                     "p": "shoot_left_10.aim-far",
                     "x": -1
                   },
@@ -19068,12 +19074,6 @@
                   },
                   {
                     "p": "walk_left_0.aim-head"
-                  },
-                  {
-                    "p": "bazooka",
-                    "x": -10,
-                    "y": 30,
-                    "sx": -1
                   },
                   {
                     "p": "shoot_left_10.gunfist",
@@ -19116,6 +19116,12 @@
                     "p": "walk_left_4.lower"
                   },
                   {
+                    "p": "bazooka",
+                    "x": -10,
+                    "y": 30,
+                    "sx": -1
+                  },
+                  {
                     "p": "shoot_left_10.aim-far",
                     "x": -1
                   },
@@ -19126,12 +19132,6 @@
                   },
                   {
                     "p": "walk_left_0.aim-head"
-                  },
-                  {
-                    "p": "bazooka",
-                    "x": -10,
-                    "y": 30,
-                    "sx": -1
                   },
                   {
                     "p": "shoot_left_10.gunfist",
@@ -19179,6 +19179,12 @@
                     "p": "walk_left_5.lower"
                   },
                   {
+                    "p": "bazooka",
+                    "x": -10,
+                    "y": 31,
+                    "sx": -1
+                  },
+                  {
                     "p": "shoot_left_10.aim-far",
                     "x": -1,
                     "y": 1
@@ -19191,12 +19197,6 @@
                   {
                     "p": "walk_left_0.aim-head",
                     "y": 1
-                  },
-                  {
-                    "p": "bazooka",
-                    "x": -10,
-                    "y": 31,
-                    "sx": -1
                   },
                   {
                     "p": "shoot_left_10.gunfist",
@@ -19240,6 +19240,12 @@
                     "p": "walk_left_6.lower"
                   },
                   {
+                    "p": "bazooka",
+                    "x": -10,
+                    "y": 30,
+                    "sx": -1
+                  },
+                  {
                     "p": "shoot_left_10.aim-far",
                     "x": -1
                   },
@@ -19250,12 +19256,6 @@
                   },
                   {
                     "p": "walk_left_0.aim-head"
-                  },
-                  {
-                    "p": "bazooka",
-                    "x": -10,
-                    "y": 30,
-                    "sx": -1
                   },
                   {
                     "p": "shoot_left_10.gunfist",
@@ -19298,6 +19298,12 @@
                     "p": "walk_left_7.lower"
                   },
                   {
+                    "p": "bazooka",
+                    "x": -10,
+                    "y": 30,
+                    "sx": -1
+                  },
+                  {
                     "p": "shoot_left_10.aim-far",
                     "x": -1
                   },
@@ -19308,12 +19314,6 @@
                   },
                   {
                     "p": "walk_left_0.aim-head"
-                  },
-                  {
-                    "p": "bazooka",
-                    "x": -10,
-                    "y": 30,
-                    "sx": -1
                   },
                   {
                     "p": "shoot_left_10.gunfist",
@@ -19359,6 +19359,12 @@
                     "p": "walk_left_8.lower"
                   },
                   {
+                    "p": "bazooka",
+                    "x": -10,
+                    "y": 30,
+                    "sx": -1
+                  },
+                  {
                     "p": "shoot_left_10.aim-far",
                     "x": -1
                   },
@@ -19369,12 +19375,6 @@
                   },
                   {
                     "p": "walk_left_0.aim-head"
-                  },
-                  {
-                    "p": "bazooka",
-                    "x": -10,
-                    "y": 30,
-                    "sx": -1
                   },
                   {
                     "p": "shoot_left_10.gunfist",
@@ -20662,6 +20662,12 @@
                     "p": "walk_left_8.lower"
                   },
                   {
+                    "p": "bazooka",
+                    "x": -10,
+                    "y": 30,
+                    "sx": -1
+                  },
+                  {
                     "p": "shoot_left_10.aim-far",
                     "x": -1
                   },
@@ -20672,12 +20678,6 @@
                   },
                   {
                     "p": "walk_left_0.aim-head"
-                  },
-                  {
-                    "p": "bazooka",
-                    "x": -10,
-                    "y": 30,
-                    "sx": -1
                   },
                   {
                     "p": "shoot_left_10.gunfist",
@@ -20720,6 +20720,12 @@
                     "p": "walk_left_7.lower"
                   },
                   {
+                    "p": "bazooka",
+                    "x": -10,
+                    "y": 30,
+                    "sx": -1
+                  },
+                  {
                     "p": "shoot_left_10.aim-far",
                     "x": -1
                   },
@@ -20730,12 +20736,6 @@
                   },
                   {
                     "p": "walk_left_0.aim-head"
-                  },
-                  {
-                    "p": "bazooka",
-                    "x": -10,
-                    "y": 30,
-                    "sx": -1
                   },
                   {
                     "p": "shoot_left_10.gunfist",
@@ -20778,6 +20778,12 @@
                     "p": "walk_left_6.lower"
                   },
                   {
+                    "p": "bazooka",
+                    "x": -10,
+                    "y": 30,
+                    "sx": -1
+                  },
+                  {
                     "p": "shoot_left_10.aim-far",
                     "x": -1
                   },
@@ -20788,12 +20794,6 @@
                   },
                   {
                     "p": "walk_left_0.aim-head"
-                  },
-                  {
-                    "p": "bazooka",
-                    "x": -10,
-                    "y": 30,
-                    "sx": -1
                   },
                   {
                     "p": "shoot_left_10.gunfist",
@@ -20841,6 +20841,12 @@
                     "p": "walk_left_5.lower"
                   },
                   {
+                    "p": "bazooka",
+                    "x": -10,
+                    "y": 31,
+                    "sx": -1
+                  },
+                  {
                     "p": "shoot_left_10.aim-far",
                     "x": -1,
                     "y": 1
@@ -20853,12 +20859,6 @@
                   {
                     "p": "walk_left_0.aim-head",
                     "y": 1
-                  },
-                  {
-                    "p": "bazooka",
-                    "x": -10,
-                    "y": 31,
-                    "sx": -1
                   },
                   {
                     "p": "shoot_left_10.gunfist",
@@ -20902,6 +20902,12 @@
                     "p": "walk_left_4.lower"
                   },
                   {
+                    "p": "bazooka",
+                    "x": -10,
+                    "y": 30,
+                    "sx": -1
+                  },
+                  {
                     "p": "shoot_left_10.aim-far",
                     "x": -1
                   },
@@ -20912,12 +20918,6 @@
                   },
                   {
                     "p": "walk_left_0.aim-head"
-                  },
-                  {
-                    "p": "bazooka",
-                    "x": -10,
-                    "y": 30,
-                    "sx": -1
                   },
                   {
                     "p": "shoot_left_10.gunfist",
@@ -20960,6 +20960,12 @@
                     "p": "walk_left_3.lower"
                   },
                   {
+                    "p": "bazooka",
+                    "x": -10,
+                    "y": 30,
+                    "sx": -1
+                  },
+                  {
                     "p": "shoot_left_10.aim-far",
                     "x": -1
                   },
@@ -20970,12 +20976,6 @@
                   },
                   {
                     "p": "walk_left_0.aim-head"
-                  },
-                  {
-                    "p": "bazooka",
-                    "x": -10,
-                    "y": 30,
-                    "sx": -1
                   },
                   {
                     "p": "shoot_left_10.gunfist",
@@ -21021,6 +21021,12 @@
                     "p": "walk_left_2.lower"
                   },
                   {
+                    "p": "bazooka",
+                    "x": -10,
+                    "y": 30,
+                    "sx": -1
+                  },
+                  {
                     "p": "shoot_left_10.aim-far",
                     "x": -1
                   },
@@ -21031,12 +21037,6 @@
                   },
                   {
                     "p": "walk_left_0.aim-head"
-                  },
-                  {
-                    "p": "bazooka",
-                    "x": -10,
-                    "y": 30,
-                    "sx": -1
                   },
                   {
                     "p": "shoot_left_10.gunfist",
@@ -21088,6 +21088,12 @@
                     "p": "walk_left_1.lower"
                   },
                   {
+                    "p": "bazooka",
+                    "x": -10,
+                    "y": 31,
+                    "sx": -1
+                  },
+                  {
                     "p": "shoot_left_10.aim-far",
                     "x": -1,
                     "y": 1
@@ -21100,12 +21106,6 @@
                   {
                     "p": "walk_left_0.aim-head",
                     "y": 1
-                  },
-                  {
-                    "p": "bazooka",
-                    "x": -10,
-                    "y": 31,
-                    "sx": -1
                   },
                   {
                     "p": "shoot_left_10.gunfist",
@@ -22233,6 +22233,12 @@
                     "p": "shoot_left_10.gear"
                   },
                   {
+                    "p": "bazooka",
+                    "x": -9,
+                    "y": 32,
+                    "sx": -1
+                  },
+                  {
                     "p": "shoot_left_10.aim-far",
                     "y": 2
                   },
@@ -22244,12 +22250,6 @@
                   {
                     "p": "walk_left_0.aim-head",
                     "x": 1
-                  },
-                  {
-                    "p": "bazooka",
-                    "x": -9,
-                    "y": 32,
-                    "sx": -1
                   },
                   {
                     "p": "shoot_left_10.gunfist",
@@ -22289,6 +22289,12 @@
                     "p": "shoot_left_10.gear"
                   },
                   {
+                    "p": "bazooka",
+                    "x": -9,
+                    "y": 30,
+                    "sx": -1
+                  },
+                  {
                     "p": "shoot_left_10.aim-far"
                   },
                   {
@@ -22299,12 +22305,6 @@
                   {
                     "p": "walk_left_0.aim-head",
                     "x": 1
-                  },
-                  {
-                    "p": "bazooka",
-                    "x": -9,
-                    "y": 30,
-                    "sx": -1
                   },
                   {
                     "p": "shoot_left_10.gunfist"
@@ -22868,6 +22868,12 @@
                     "p": "shoot_left_10.gear"
                   },
                   {
+                    "p": "bazooka",
+                    "x": -9,
+                    "y": 30,
+                    "sx": -1
+                  },
+                  {
                     "p": "shoot_left_10.aim-far"
                   },
                   {
@@ -22878,12 +22884,6 @@
                   {
                     "p": "walk_left_0.aim-head",
                     "x": 1
-                  },
-                  {
-                    "p": "bazooka",
-                    "x": -9,
-                    "y": 30,
-                    "sx": -1
                   },
                   {
                     "p": "shoot_left_10.gunfist"
@@ -22922,6 +22922,12 @@
                     "p": "shoot_left_10.gear"
                   },
                   {
+                    "p": "bazooka",
+                    "x": -9,
+                    "y": 32,
+                    "sx": -1
+                  },
+                  {
                     "p": "shoot_left_10.aim-far",
                     "y": 2
                   },
@@ -22933,12 +22939,6 @@
                   {
                     "p": "walk_left_0.aim-head",
                     "x": 1
-                  },
-                  {
-                    "p": "bazooka",
-                    "x": -9,
-                    "y": 32,
-                    "sx": -1
                   },
                   {
                     "p": "shoot_left_10.gunfist",
