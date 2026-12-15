@@ -196,10 +196,15 @@ So far, for the `male` and `female` body types:
     front of the head; facing left the far one, so it is drawn over the torso but
     behind the near arm and the head (the fists drawn again over it, the backblast's
     flash behind the head with it; the owner, 2026-12-15). Towards the viewer the tube
-    is seen from the muzzle (the bore) on the right shoulder beside the face, away from
-    the viewer from the rear (the venturi) on the right shoulder; both end-on views keep
-    the side view's dark outline (the owner, 2026-12-14: the rifles' grey `RIM` looked
-    too light on the olive tube);
+    is seen from the muzzle (the bore) on the right shoulder beside the jaw, held with
+    both hands: LPC's thrust (`thrust_down_3`, both arms across the chest, the hands
+    under that shoulder) with its arms drawn again over the tube from 3 rows under its
+    centre down (`thrust_down_3.bz-hands`), so the right fist holds it from below and
+    outside and the left one from below and in front, as a soldier holds an RPG-7 or an
+    AT4 (the owner, 2026-12-15: no hand hanging under it). Away from the viewer it is
+    seen from the rear (the venturi) on the right shoulder; both end-on views keep the
+    side view's dark outline (the owner, 2026-12-14: the rifles' grey `RIM` looked too
+    light on the olive tube);
   - `bazooka_shoot` (6 frames: 150, 70, 80, 90, 110, 200 ms, `loop: false`): the aim's
     first frame pixel for pixel, then the shot (event `fire` on the second frame): the
     backblast's flash out of the rear (big, then smaller and drifting: layer alpha 1,
@@ -1855,8 +1860,10 @@ fist holds the front grip, `muzzle` and `rear` the ends of the tube; `front` and
 the end-on views), so `Author.side_pose`, `split_pose`, `aim` and `aim_walk` build the
 aiming pose as for the rifles (piece names and recipes shared with them). `Bazooka`
 overrides `held` (from the side the rifles' pose, the tube moved behind the head
-facing left; towards and away from the viewer: `VERTICAL`, the bow pose `shoot_*_6`
-with the end-on view at `at`), the carry (`Author.combo` with the poses of
+facing left; towards and away from the viewer: `VERTICAL`, the end-on view at `at`, on
+LPC's thrust towards the viewer with the arms from `hands` rows under the tube's centre
+drawn again over it, `hands_over`, and on the bow pose `shoot_up_6` away from it), the
+carry (`Author.combo` with the poses of
 `WALK_BZ` / `RUN_BZ`, the views turned around `CARRY_GRIPS`: `bazooka_g<a>` around the
 front grip, `bazooka_c<a>` around the middle; `n` for muzzle up), the shot
 (`SHOOT_SCRIPT`: `kick`, `lift`, `blast`; `BLAST_DRIFT`, `BLAST_ALPHA`; the flashes are

@@ -231,3 +231,27 @@ test("bazooka: facing left the tube is on the far shoulder, behind the head", ()
     }
   }
 });
+
+test("bazooka: facing the viewer both hands hold the tube", () => {
+  for (const [bt, { pieces }] of Object.entries(def.bodyTypes)) {
+    for (const id of ["bazooka_aim", "bazooka_shoot", "bazooka_aim_walk"]) {
+      for (const f of frames(bt, id, "down")) {
+        const names = f.layers.map((l) => l.p);
+        // LPC's thrust towards the viewer (both arms across the chest, the
+        // hands under the right shoulder), the tube end-on on that shoulder
+        assert.ok(names.includes("thrust_down_3.aim-arms"), `${bt} ${id}`);
+        const t = names.indexOf("bazooka_front");
+        // the hands again over its bottom: the arms from 3 rows under its
+        // centre down
+        const hands = names.indexOf("thrust_down_3.bz-hands");
+        assert.ok(t >= 0 && hands > t, `${bt} ${id}`);
+        const recipe = pieces["thrust_down_3.bz-hands"];
+        assert.equal(recipe.kind, "arms");
+        const top = Math.min(...recipe.whole!.map((r) => r[1]));
+        const py = def.props.pieces.bazooka_front.pivot[1];
+        const hy = f.layers[hands].y ?? 0;
+        assert.equal(top + hy, (f.layers[t].y ?? 0) + py + 3, `${bt} ${id}`);
+      }
+    }
+  }
+});

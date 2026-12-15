@@ -23,7 +23,8 @@ puts the tube on the shoulder instead of against the cheek.
     pose, the tube on the right shoulder, the sight at the eye: facing right the near
     shoulder (the tube in front of the head), facing left the far one (behind the head
     and the near arm). Facing the viewer the tube is seen from the muzzle on the right
-    shoulder (beside the face); away from the viewer from the rear (the venturi) on the
+    shoulder (beside the jaw), both hands on it (LPC's thrust, its hands drawn again over
+    the bottom of the tube); away from the viewer from the rear (the venturi) on the
     right shoulder.
   * Shooting (`bazooka_shoot`): one shot (event `fire`), the backblast behind the tube,
     a strong jolt back that settles. Every frame has the `muzzle` and `backblast` points.
@@ -266,8 +267,23 @@ class Bazooka(Author):
             P.append(("head", self.hair_fill(S)))
         P.append(("head", L(self.head_piece(S))))
         P.append(("gun", gun))
+        if c.get("hands") is not None:
+            # both hands on the tube: the arms again over it from `hands` rows under its
+            # centre down (the bottom of the tube in the fists)
+            P.append(("arms", L(self.hands_over(S, c["at"][1] + c["hands"]))))
         self.rear = [c["at"][0] + c["rear"][0], c["at"][1] + c["rear"][1]]
         return P, [c["at"][0] + c["muzzle"][0], c["at"][1] + c["muzzle"][1]], S, False
+
+    def hands_over(self, S, cut):
+        """The arms of frame S (with the pixel around them) from row `cut` down: drawn
+        over the tube, the hands hold its bottom."""
+        m = g.bare_arms(self.bt, *S)
+        ring = m.copy()
+        for dy in (-1, 0, 1):
+            for dx in (-1, 0, 1):
+                ring |= np.roll(np.roll(m, dy, 0), dx, 1)
+        ring[:cut] = False
+        return self.named(g.pname(*S, "bz-hands"), "arms", *S, rects=[], whole=g.mask_runs(ring))
 
     def aim(self):
         act = Author.aim(self)
@@ -416,10 +432,14 @@ RUN_BZ = {
     "down": dict(g.LOW_DOWN, gun="c35"),
     "up": dict(g.PORT_UP, gun="cn35"),
 }
-# Towards and away from the viewer: the rifles' bow pose (`shoot_*_6`); `at` is the centre
-# of the end-on view, `muzzle` / `rear` the ends of the tube from it.
+# Towards and away from the viewer: `at` is the centre of the end-on view, `muzzle` /
+# `rear` the ends of the tube from it. Towards the viewer LPC's thrust (both arms across the
+# chest, the hands under the right shoulder), the tube on that shoulder and the arms drawn
+# again over it from `hands` rows under its centre down: the fists hold its bottom, the
+# right one from outside, the left one in front (an RPG-7 or an AT4 aimed at the camera).
+# Away from the viewer the rifles' bow pose (`shoot_up_6`).
 VERTICAL = {
-    "down": dict(S=("shoot", "down", 6), view="front", at=(22, 33), muzzle=(0, 3), rear=(0, -6)),
+    "down": dict(S=("thrust", "down", 3), view="front", at=(21, 34), muzzle=(0, 3), rear=(0, -6), hands=3),
     "up": dict(S=("shoot", "up", 6), view="back", at=(42, 30), muzzle=(0, -6), rear=(0, 3)),
 }
 
