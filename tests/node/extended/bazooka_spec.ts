@@ -117,6 +117,31 @@ test("bazooka: every layer draws a known piece, shared names keep one recipe", (
   }
 });
 
+test("bazooka: from the side, aimed with the rifles' pose", () => {
+  // the same cut-up body as an M16 aimed from the side (LPC's archer after
+  // the release, the running near arm glued at its shoulder, the fists drawn
+  // again over the weapon), with the tube instead of the rifle
+  const m16 = load("m16.json");
+  for (const bt of Object.keys(def.bodyTypes)) {
+    for (const d of ["left", "right"] as const) {
+      const body = (layers: ExtendedLayer[], props: Record<string, unknown>) =>
+        layers.filter((l) => !props[l.p]);
+      const rifle = m16.bodyTypes[bt].actions.m16_aim.directions[d][0];
+      assert.deepEqual(
+        body(frames(bt, "bazooka_aim", d)[0].layers, def.props.pieces),
+        body(rifle.layers, m16.props.pieces),
+        `${bt} ${d}`,
+      );
+      const near = rifle.layers.find((l) => l.p.endsWith(".aim-near"))!;
+      assert.equal(near.p, `run_${d}_7.aim-near`);
+      assert.deepEqual(
+        def.bodyTypes[bt].pieces[near.p],
+        m16.bodyTypes[bt].pieces[near.p],
+      );
+    }
+  }
+});
+
 test("bazooka: aim, shoot, raise and lower meet on the same frame", () => {
   for (const bt of Object.keys(def.bodyTypes)) {
     for (const d of DIRS) {

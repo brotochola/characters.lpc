@@ -560,9 +560,11 @@ for (const weapon of ["shotgun", "m16", "ak47"]) {
           dir
         ][0].layers.map((l) => l.p);
         // shooting from the side: the rifle at the shoulder in front of the
-        // face (over the walk's head, the eye open over it), LPC's archer
-        // nocking cut up as for aiming, its near arm moved forward under the
-        // head, the support fist and the near hand drawn again over the gun
+        // face (over the walk's head, the eye open over it), LPC's archer after
+        // the release cut up as for aiming (`shoot_*_10`), its near arm (on the
+        // hip) replaced by the running one swung forward (`run_*_7`) glued at
+        // the shoulder, the support fist and the near hand drawn again over the
+        // gun
         const at = (end: string) => names.findIndex((p) => p.endsWith(end));
         const gun = names.indexOf(weapon);
         assert.ok(at(".aim-torso") < at(".aim-far"));
@@ -570,7 +572,7 @@ for (const weapon of ["shotgun", "m16", "ak47"]) {
         assert.ok(at(".aim-near") < at(".aim-head") && at(".aim-head") < gun);
         assert.ok(gun < at(".gunfist") && gun < at(".aim-nearhand"));
         const recipe = btDef.pieces[names[at(".aim-torso")]];
-        assert.deepEqual([recipe.anim, recipe.frame], ["shoot", 4]);
+        assert.deepEqual([recipe.anim, recipe.frame], ["shoot", 10]);
         const head = btDef.pieces[names[at(".aim-head")]];
         assert.deepEqual(
           [head.kind, head.anim, head.frame],
@@ -578,25 +580,25 @@ for (const weapon of ["shotgun", "m16", "ak47"]) {
         );
         // the hair as it hangs walking (a ponytail behind the head included)
         assert.equal(head.onBody, undefined, `${bt} ${dir}: walk's hair`);
-        // the moved arm and its hand move together; the back of the torso
-        // LPC leaves undrawn behind that arm goes under the body
+        // the borrowed arm and its hand move together, back to the archer's
+        // shoulder; drawn over another torso, its back is outlined
         const layer = (end: string) => frame0.layers[at(end)];
         const frame0 = btDef.actions[`${weapon}_shoot`].directions[dir][0];
         const near = layer(".aim-near");
         const hand = layer(".aim-nearhand");
         assert.deepEqual([near.x, near.y], [hand.x, hand.y]);
-        assert.equal(Math.sign(near.x!), dir === "right" ? 1 : -1);
-        assert.ok(at(".aim-back") < at(".aim-legs"));
-        // ...and above it the back of the shoulder, the carry pose's (LPC's
-        // spear, `thrust_*_1`: the upper arm down the back) glued at the neck
-        assert.ok(
-          at(".aim-shoulder") >= 0 && at(".aim-shoulder") < at(".aim-back"),
-        );
-        const shoulder = btDef.pieces[names[at(".aim-shoulder")]];
+        assert.equal(Math.sign(near.x!), dir === "right" ? -1 : 1);
+        const arm = btDef.pieces[near.p];
         assert.deepEqual(
-          [shoulder.kind, shoulder.anim, shoulder.dir, shoulder.frame],
-          ["body", "thrust", dir, 1],
+          [arm.kind, arm.anim, arm.dir, arm.frame],
+          ["arms", "run", dir, 7],
         );
+        assert.equal(arm.outline?.length, 1, `${bt} ${dir}: outlined back`);
+        // the back of the torso LPC leaves undrawn behind the archer's arm
+        // goes under the body; no arm is moved off its shoulder, so nothing
+        // else is patched behind it
+        assert.ok(at(".aim-back") < at(".aim-legs"));
+        assert.equal(at(".aim-shoulder"), -1);
       }
       // walking or running towards the viewer the gun goes across the chest,
       // right-handed, at low ready: muzzle 30 degrees down to the shooter's left

@@ -12,26 +12,32 @@ So far, for the `male` and `female` body types:
   burst, a casing per shot). The weapon art lives in
   [`spritesheets/extended/`](../../spritesheets/extended/) (`shotgun.png`,
   `m16.png`, `ak47.png`). How the gun is held: LPC poses with the arms as drawn
-  (none turned; from the side one moved), checked against how LPC's own artists
-  hold the crossbow and the bow, and against a PixelLab render of the character
-  with a rifle and an edit of an exported frame (used only as references):
+  (none turned; aiming from the side, one borrowed from another frame and glued
+  at the shoulder), checked against how LPC's own artists hold the crossbow and
+  the bow, and against a PixelLab render of the character with a rifle and an
+  edit of an exported frame (used only as references):
   - walking and running from the side, low ready, the muzzle forward (running too:
     `RUN` holds the gun at the chest turned 20° down, the stock behind), the far
     hand's fist drawn again over the handguard when walking (`gripfist`), so it
     closes on the gun; shooting from the side, at the
     shoulder: the whole gun **in front of the face**, its top just under the eye
     and the stock against the cheek, with the walk's head (`walk_*_0`, the eye
-    open; glued at the neck) on LPC's archer nocking (`shoot_*_4`): the far arm
-    forward under the handguard (that fist drawn again over the gun), the near
-    arm, folded at the chest, moved 8 px forward and 2 up, under the head, its
-    hand drawn again over the pistol grip. LPC never draws the back of the torso
-    behind that arm: the archer's back once the elbow is up (`shoot_*_6`, from
-    under the shoulder to the waist) goes under the body, and above it the back of
-    the shoulder of the carry pose (`thrust_*_1`, the upper arm down the back; glued
-    at the neck like the head, `shoulder` in `SHOOT`), the clothes' own pixels, so
-    the shoulder stays round behind the neck instead of caving in. Every frame
-    built on this pose has both (the aims, the shot, the butt strike's lunge, the
-    raise's last frame);
+    open; glued at the neck) on LPC's archer after the release (`shoot_*_10`: the
+    shoulders and the torso clean, the far arm straight out at shoulder height,
+    under the handguard, that fist drawn again over the gun). The archer's near
+    arm, on the hip, gives way to LPC's running near arm swung forward
+    (`run_*_7`: the elbow down by the ribs, the forearm up, the fist in front of
+    the chest), as drawn, glued at the shoulder (the top of that arm on the top of
+    the archer's, `Author.near_glue`: 7 px back and 2 up for the male, 8 and 3 for
+    the female), its fist drawn again over the pistol grip. No arm leaves its
+    shoulder, so there is one elbow per arm and nothing to patch behind the
+    shoulder. Two things LPC never drew are added: the back of the torso behind
+    the archer's arm on the hip (the archer's back once the elbow is up,
+    `shoot_*_6`, from under the shoulder to the waist, goes under the body), and
+    the outline of the borrowed arm's back, which LPC drew over its own torso
+    (`outline` on its piece: from its top down to that back, its edge takes its
+    darkest colour). Every frame built on this pose has them (the aims, the shot,
+    the butt strike, the raise's last frame, the bazooka's aim and shot);
   - walking or running towards the viewer, the rifle **across the chest**, level,
     resting in both hands (right hand at the pistol grip, left hand under the
     handguard, muzzle to the shooter's left), from LPC's spellcast pose;
@@ -1788,11 +1794,12 @@ torso (`WALK_WAIST`). From the side the shots and aims of every gun take the wal
 and back hair glued at the neck (`Author.walk_head`: `walk_*_0.aim-head`, the hair as
 it hangs walking, a ponytail included). `AIM_SCRIPT` is the breathing,
 `AIM_WALK_MS` the walk timing. From the side the long guns' pose is `Author.side_pose`
-(`SHOOT["right"]`: the frame, the head's frame, where the fists are, how far the near
-arm moves, where its hand is drawn again over the gun, and the frame and rows of the
-back under the torso), cut the same way for the shot and the aim (`split_side`:
-`.aim-far` and `.aim-near`, `.aim-nearhand`, `.aim-back`, the walk's `.aim-head` and
-`.aim-headback`).
+(`SHOOT["right"]`: the frame, the head's frame, where the far fist is, a point of the
+frame's own near arm and of the borrowed one (`near`, glued by `near_glue`), where its
+hand is drawn again over the gun, the frame and rows of the back under the torso, and
+how far into the borrowed arm its back is outlined), cut the same way for the shot and
+the aim (`split_side`: `.aim-far`, `run_*_7.aim-near` and `.aim-nearhand`, `.aim-back`,
+the walk's `.aim-head` and `.aim-headback`).
 Borrowed arms (`Author.borrowed_arm`): the handguns' gun arm away from the viewer
 (`up_gun_arm`, `UP_ARM_INSET`, `UP_GUN`), the rifles' left elbow (`up_elbow`,
 `UP_ELBOW_OUT`) and the whip's arm across the chest; `Author.hair_fill`
