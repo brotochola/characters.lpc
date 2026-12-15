@@ -12,6 +12,7 @@ import {
   extractMaskCell,
   makeRgba,
   opaqueBounds,
+  outlineEdge,
   shiftRows,
   type Rgba,
   type SourceCell,
@@ -152,6 +153,27 @@ test("a head thrown back: hair and face pieces, eyes moved up, neck dropped", ()
   assert.equal(alpha(locks, 45, 30), 255, "above the row: kept");
   assert.equal(alpha(locks, 45, 40), 0, "in the air: dropped");
   assert.equal(alpha(locks, 42, 40), 255, "over the body: kept");
+
+  // an arm drawn over another torso gets an outline on its back: inside the
+  // rects, its edge takes its darkest colour; its inside and the rest stay
+  cell.body = makeRgba(64, 64);
+  fillRect(cell.body, 20, 30, 30, 50, [200, 150, 120, 255]);
+  fillRect(cell.body, 29, 30, 30, 50, [40, 20, 10, 255]); // its front outline
+  const arm = buildPiece(
+    { ...recipe, kind: "body", outline: [[0, 30, 22, 40]] },
+    cell,
+  );
+  const rgb = (img: typeof arm, x: number, y: number) => [
+    ...img.data.subarray((y * 64 + x) * 4, (y * 64 + x) * 4 + 3),
+  ];
+  assert.deepEqual(rgb(arm, 20, 35), [40, 20, 10], "back edge: outlined");
+  assert.deepEqual(rgb(arm, 21, 35), [200, 150, 120], "inside: kept");
+  assert.deepEqual(rgb(arm, 20, 45), [200, 150, 120], "outside the rects");
+  assert.equal(alpha(arm, 19, 35), 0, "nothing added around it");
+  assert.deepEqual(
+    rgb(outlineEdge(makeRgba(4, 4), [[0, 0, 4, 4]]), 0, 0),
+    [0, 0, 0],
+  );
 });
 
 test("computeArmMask keeps bare body pixels inside the arm rows only", () => {

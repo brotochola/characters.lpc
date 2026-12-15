@@ -684,7 +684,11 @@ taking the row next to it (eyes moved up, the cheek below fills in);
 group of the source frame: locks of long hair hanging in the air beside a pose are
 dropped (the guns' heads, from the chin);
 `dropUnderHead` drops the body pixels the head covers in the source frame (the
-neck under the chin), for a body drawn in front of its head. On the group kinds
+neck under the chin), for a body drawn in front of its head;
+`outline` (rects) gives the piece's edge inside them (its pixels next to a
+transparent one) the piece's darkest colour: an arm borrowed from a frame where
+it lay over the torso keeps no outline on that side, and drawn over another
+torso it needs one (the long guns' aim from the side). On the group kinds
 (`head`, `headback`, `gear`, `gearback`, `hair`, `face`) `erase` drops
 everything inside its rects: the looks cut a head at the neck row.
 - `frame`: a whole frame of the standard sheet. Nothing is cut: in the export, a
