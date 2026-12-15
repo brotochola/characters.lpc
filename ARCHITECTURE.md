@@ -159,7 +159,12 @@ when `state.extendedRotation` names a baker (the default, nearest, bakes nothing
 rows are redrawn from them.
 The `.lpc` download ([`sources/extended/lpc-file.ts`](sources/extended/lpc-file.ts))
 packs that export with the state JSON, and opening one goes back through
-`importStateFromJSON`, like the clipboard import. "Benchmark" opens the export
+`importStateFromJSON`, like the clipboard import. The command line (`npm run lpc`,
+[`scripts/lpc/lpc-cli.ts`](scripts/lpc/lpc-cli.ts)) drives the same path in headless
+Chromium: opened with `?lpc-cli`, `main.ts` installs
+[`sources/extended/cli-hooks.ts`](sources/extended/cli-hooks.ts), which loads a
+character.json or a hash into the app's state, waits for `App.onupdate`'s render
+(`renderCharacterIdle`) and returns `currentLpcFile`'s bytes. "Benchmark" opens the export
 with the spritesheet in `viewer-bench.html`
 ([`vite/vite-plugin-viewer-bench.ts`](vite/vite-plugin-viewer-bench.ts)).
 A failure there only logs: the standard sheet never depends on it.

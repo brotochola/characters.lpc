@@ -55,6 +55,7 @@
     "diff:app-load-profile": "node scripts/profile/diff-app-load-profile.ts",
     "diff:cls-profile": "node scripts/profile/diff-cls-profile.ts",
     "bench:viewer": "node scripts/profile/viewer-bench.ts",
+    "lpc": "node scripts/lpc/lpc-cli.ts",
     "compute-style-dump": "node scripts/computed-style/dump-computed-styles.ts",
     "compute-style-dump:mobile": "node scripts/computed-style/dump-computed-styles.ts --preset mobile",
     "compute-style-dump:lighthouse-mobile": "node scripts/computed-style/dump-computed-styles.ts --preset lighthouseMobile",

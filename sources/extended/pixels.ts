@@ -344,6 +344,44 @@ function groupPiece(img: Rgba, erase: readonly RectBounds[] = []): Rgba {
     : cloneRgba(img);
 }
 
+/**
+ * The pixels of `img` inside `rects` that touch a transparent pixel (4
+ * neighbours, the image's border counts as transparent) recoloured with the
+ * darkest colour of `img` (lowest sum of red, green and blue): LPC outlines
+ * its art in its darkest shade.
+ */
+export function outlineEdge(img: Rgba, rects: readonly RectBounds[]): Rgba {
+  const out = cloneRgba(img);
+  const { width, height } = img;
+  let dark = -1;
+  let best = Infinity;
+  for (let i = 0; i < width * height; i++) {
+    if (img.data[i * 4 + 3] === 0) continue;
+    const sum = img.data[i * 4] + img.data[i * 4 + 1] + img.data[i * 4 + 2];
+    if (sum < best) {
+      best = sum;
+      dark = i;
+    }
+  }
+  if (dark < 0) return out;
+  const clear = (x: number, y: number): boolean =>
+    x < 0 || y < 0 || x >= width || y >= height || alphaAt(img, x, y) === 0;
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      if (clear(x, y) || !inRects(x, y, rects)) continue;
+      if (
+        clear(x - 1, y) ||
+        clear(x + 1, y) ||
+        clear(x, y - 1) ||
+        clear(x, y + 1)
+      ) {
+        copyPixel(img, dark % width, Math.floor(dark / width), out, x, y);
+      }
+    }
+  }
+  return out;
+}
+
 /** Cut one piece out of a source frame. */
 export function buildPiece(recipe: PieceRecipe, cell: SourceCell): Rgba {
   const { body, head, headBack, gear, gearBack, arm } = cell;
@@ -418,6 +456,7 @@ export function buildPiece(recipe: PieceRecipe, cell: SourceCell): Rgba {
     out = keepWhere(out, (x, y) => y < onBody || alphaAt(body, x, y) > 0);
   }
   out = despeckle(out);
+  if (recipe.outline) out = outlineEdge(out, recipe.outline);
   if (recipe.shift) out = shiftRows(out, recipe.shift.rect, recipe.shift.dy);
   if (!recipe.fill) return out;
   // pieces with legs or torso only close the holes the arms leave (the arm

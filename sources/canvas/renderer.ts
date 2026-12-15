@@ -297,6 +297,18 @@ export function resetRenderCharacterQueueForTests(): void {
 }
 
 /**
+ * Resolves once no render is queued or running: a render queued while waiting
+ * is waited for too. Used by the command line (`sources/extended/cli-hooks.ts`).
+ */
+export async function renderCharacterIdle(): Promise<void> {
+  let queued: Promise<void>;
+  do {
+    queued = renderCharacterSerial;
+    await queued;
+  } while (queued !== renderCharacterSerial);
+}
+
+/**
  * Render character based on selections. Waits for layers metadata (S5), then runs serialized so
  * hash, defaults, and App updates cannot overlap expensive full renders.
  * The `onLayersReady` wait and serialized render queue

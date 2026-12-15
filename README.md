@@ -43,7 +43,9 @@ keeps every item and animation of the generator and adds:
   with the arm out towards the target); with every gun, *aim* standing (breathing)
   and *aim walk* forwards or backwards (the aimed upper body, gun in hand, one rigid
   block over LPC's walk legs, so the head does not bob), and a melee strike: a
-  rifle-butt jab with the long guns, a pistol-whip with the handguns; plus *fall forward* and *fall backward* in the 4 directions, made only
+  rifle-butt jab with the long guns, a pistol-whip with the handguns; a bazooka (a
+  shoulder-fired rocket launcher: carried at low ready, raised to the shoulder, aimed
+  standing or walking, one shot with its backblast, lowered); plus *fall forward* and *fall backward* in the 4 directions, made only
   of frames already in the sheet, rotated, mirrored and composed (no new pixels),
   and the character cut into a dozen pieces (`parts.blown` in the export) for a
   game to blow apart with its own particle system; and three gunshot deaths:
@@ -68,7 +70,10 @@ keeps every item and animation of the generator and adds:
   knock-back in three actions a game chains: *thrown up* by the blast, *flying*
   (looping, the arms and legs flailing) and *landing* face down in *fall
   forward*'s last pose, the game moving the character across the map while every
-  frame gives the point on the ground where its feet stood and where its shadow goes. The shotgun's walk, run
+  frame gives the point on the ground where its feet stood and where its shadow goes; and an
+  *throw* (a grenade, a molotov, a stone; six of LPC's own frames) that draws no object: every frame gives
+  the throwing hand's point and the release frame fires a `release` event, for the game to
+  spawn the object there. The shotgun's walk, run
   and shoot are also baked as extra rows below the standard sheet.
   **Download → Extended JSON** / **ZIP: PNG +
   extended JSON** export a separate PNG where every drawing appears once and a
@@ -111,12 +116,46 @@ keeps every item and animation of the generator and adds:
   Ivan Fonovich; GPL-3.0, like this project). The height map is the relief the
   normals are the slope of, stretched to 0-255; both keep the sprite's alpha.
 
+#### Command line
+
+`npm run lpc` makes `.lpc` files with no click: it starts Vite's dev server, opens
+the app in headless Chromium (Playwright's) and calls the same export as
+**Character file (.lpc)** (`currentLpcFile`), through hooks the app installs only
+when opened with `?lpc-cli`
+([`sources/extended/cli-hooks.ts`](sources/extended/cli-hooks.ts),
+[`scripts/lpc/lpc-cli.ts`](scripts/lpc/lpc-cli.ts)). The export draws the character on
+a canvas, so it cannot run in Node alone.
+
+```bash
+# one character: a character.json, a .lpc (its character.json), or a URL / #hash
+npm run lpc -- export --character saved.lpc --out guard.lpc
+npm run lpc -- export --character "#sex=female&body=Body_Color_olive&..." --out w.lpc
+# random everyday characters: m01, w01, m02... (+ the 4 police presets), and index.json
+npm run lpc -- random --men 22 --women 21 --police --out chars/ [--seed 7]
+# every .lpc of a folder again, with the current code (after new actions, say)
+npm run lpc -- reexport --in chars/ --out chars/
+```
+
+- `reexport` opens each file's `character.json` as **Open .lpc** does and writes the
+  file again under the same name (`--out` may be `--in`; `index.json` is copied).
+  A file exported with the same code comes back byte for byte.
+- `character.json`'s `url` keeps the input's address (`--site <url>` sets another);
+  a hash or a random character gets `https://brotochola.github.io/characters.lpc/`.
+- `random --seed S` makes the same characters every time; a character already made
+  (the same hash, or the same `character.json`) is rolled again.
+- `--jobs N` exports N characters at once, one browser page each (default 2; on 4
+  cores, 47 characters take about 5 min with 1, 3 min with 2, 2.4 min with 4).
+  `--url <address>` uses a generator already running instead of starting Vite,
+  `--chromium <path>` another browser (by default Playwright's, or the newest
+  `chromium-*` under `$PLAYWRIGHT_BROWSERS_PATH` when its own is missing), `--headed`
+  shows it. `npm run lpc -- help` lists them.
+
 #### Preset: Policía de la Ciudad de Buenos Aires
 
 To dress a character as an officer of the Buenos Aires City Police, paste one of
 these fragments after the generator's address (for example
-`http://localhost:5173/` + fragment). The extended shotgun, M16, AK47, pistol and
-revolver actions are added to any male or female character, so these officers get
+`http://localhost:5173/` + fragment). The extended shotgun, M16, AK47, pistol,
+revolver and bazooka actions are added to any male or female character, so these officers get
 them too.
 
 | Uniform | Body | Fragment |

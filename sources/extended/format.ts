@@ -182,6 +182,12 @@ export type PieceRecipe = {
    * pose (meant to lie over an arm or a weapon) are dropped.
    */
   onBody?: number;
+  /**
+   * Inside these rects, the piece's edge (its pixels next to a transparent
+   * one) takes the piece's darkest colour: an arm moved to another torso gets
+   * the outline LPC drew only where that arm met the background.
+   */
+  outline?: RectBounds[];
 };
 
 export type PropPiece = { rect: RectXYWH; pivot: Point };

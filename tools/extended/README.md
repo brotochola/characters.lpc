@@ -12,21 +12,32 @@ So far, for the `male` and `female` body types:
   burst, a casing per shot). The weapon art lives in
   [`spritesheets/extended/`](../../spritesheets/extended/) (`shotgun.png`,
   `m16.png`, `ak47.png`). How the gun is held: LPC poses with the arms as drawn
-  (none turned; from the side one moved), checked against how LPC's own artists
-  hold the crossbow and the bow, and against a PixelLab render of the character
-  with a rifle and an edit of an exported frame (used only as references):
+  (none turned; aiming from the side, one borrowed from another frame and glued
+  at the shoulder), checked against how LPC's own artists hold the crossbow and
+  the bow, and against a PixelLab render of the character with a rifle and an
+  edit of an exported frame (used only as references):
   - walking and running from the side, low ready, the muzzle forward (running too:
     `RUN` holds the gun at the chest turned 20° down, the stock behind), the far
     hand's fist drawn again over the handguard when walking (`gripfist`), so it
     closes on the gun; shooting from the side, at the
     shoulder: the whole gun **in front of the face**, its top just under the eye
     and the stock against the cheek, with the walk's head (`walk_*_0`, the eye
-    open; glued at the neck) on LPC's archer nocking (`shoot_*_4`): the far arm
-    forward under the handguard (that fist drawn again over the gun), the near
-    arm, folded at the chest, moved 8 px forward and 2 up, under the head, its
-    hand drawn again over the pistol grip. LPC never draws the back of the torso
-    behind that arm: the archer's back once the elbow is up (`shoot_*_6`, from
-    under the shoulder to the waist) goes under the body;
+    open; glued at the neck) on LPC's archer after the release (`shoot_*_10`: the
+    shoulders and the torso clean, the far arm straight out at shoulder height,
+    under the handguard, that fist drawn again over the gun). The archer's near
+    arm, on the hip, gives way to LPC's running near arm swung forward
+    (`run_*_7`: the elbow down by the ribs, the forearm up, the fist in front of
+    the chest), as drawn, glued at the shoulder (the top of that arm on the top of
+    the archer's, `Author.near_glue`: 7 px back and 2 up for the male, 8 and 3 for
+    the female), its fist drawn again over the pistol grip. No arm leaves its
+    shoulder, so there is one elbow per arm and nothing to patch behind the
+    shoulder. Two things LPC never drew are added: the back of the torso behind
+    the archer's arm on the hip (the archer's back once the elbow is up,
+    `shoot_*_6`, from under the shoulder to the waist, goes under the body), and
+    the outline of the borrowed arm's back, which LPC drew over its own torso
+    (`outline` on its piece: from its top down to that back, its edge takes its
+    darkest colour). Every frame built on this pose has them (the aims, the shot,
+    the butt strike, the raise's last frame, the bazooka's aim and shot);
   - walking or running towards the viewer, the rifle **across the chest**, level,
     resting in both hands (right hand at the pistol grip, left hand under the
     handguard, muzzle to the shooter's left), from LPC's spellcast pose;
@@ -42,20 +53,27 @@ So far, for the `male` and `female` body types:
   (`pistol.png`, a black 9 mm semi-automatic, and `revolver.png`, a steel .44
   Magnum with a wooden grip). The pistol fires a double tap and ejects a casing to
   the shooter's right with every shot; the revolver fires two heavier shots and
-  ejects nothing; no muzzle flash. A handgun is held in the right hand alone, so
+  ejects nothing; no muzzle flash. A handgun is held in one hand alone, the same
+  one walking, running, raising, aiming, shooting and striking, so
   walking and running the character is LPC's own frames as drawn (`frame`
   pieces): only the fist is cut out of the frame (`<frame>.gunhand`) and drawn
   again over the grip; shooting, the frame is drawn in its layer groups so the
   head can drop the hanging locks of hair (see below).
   - Walking and running: LPC's `walk` and `run` frames with their natural arm
-    swing. The right fist is found in every frame on the arm mask (`hand_info` in
+    swing. The fist is found in every frame on the arm mask (`hand_info` in
     `build_guns.py`: the last pixels of the arm, and the forearm before them) and
-    the gun hangs from it pointing down and forward. From the side (the arm on the
-    camera side; `left` mirrors `right`) it points forward, never straight down:
-    walking it turns with the forearm, 45° to 60° below the horizontal
-    (`WALK_MAX_ANGLE`), and running it turns with the arm's swing, level and
-    pointing where the character runs with the arm stretched forward, 45° down with
-    it back (`RUN_ANGLES`); towards the viewer
+    the gun hangs from it pointing down and forward. From the side it is the far
+    hand (`far_hands`; `left` mirrors `right`), the one the shot holds out at the
+    target, the raise lifts and the whip swings, so the gun never changes hands. It
+    points forward, never straight down: walking it turns with the forearm, 45° to
+    60° below the horizontal (`WALK_MAX_ANGLE`), and running it turns with the
+    arm's swing, level and pointing where the character runs with the arm
+    stretched forward, 45° down with it back (`RUN_ANGLES`). Where LPC hides that
+    hand behind the body (walking, `walk_*_1`, `_2` and some of `_3`, `_7`, `_8`;
+    running, all but `run_*_3` to `_5`) the gun is drawn behind the body, at the
+    near fist mirrored through the middle of the swing and kept `HIDDEN_GRIP` px
+    inside the body's front edge, so only its muzzle peeks out (running, level);
+    towards the viewer
     it hangs straight down from the hand on the viewer's left, seen edge-on (its
     flat side faces the leg, as in a PixelLab reference render), held in front of
     the hand and drawn over it, only the barrel showing below the fist
@@ -104,6 +122,29 @@ So far, for the `male` and `female` body types:
     `<w>_aim_back` (*aim walk backwards*) is the same frames in reverse, for
     retreating. A 4-direction game strafes with `<w>_aim_walk` while the sprite moves
     across;
+  - `<w>_raise` (*Pistol raise to aim*...), 4 frames, `loop: false`: from carrying
+    the gun to aiming it. The first frame is a `<w>_walk` frame, pixel for pixel: the
+    one whose legs are nearest to standing (`RAISE_FROM`: LPC's `walk_*_1`, the first
+    frame of `<w>_walk`, towards and away from the viewer; `walk_*_8`, the last frame
+    of `<w>_walk`, from the side; a handgun from the side `walk_*_4`, frame 3, where
+    the far fist that holds it shows: `RAISE_FROM_HAND_SIDE`). Then two in-betweens on LPC's archer raising the bow
+    arm, as drawn, with the gun in the fist that rises (`shoot_*_2` and `_3` from the
+    side, `_4` and `_5` away from the viewer; towards the viewer `_4` and `_5` for the
+    long guns, `_2` and `_3` for the handguns); the last frame is the aim's first frame,
+    pixel for pixel, so the shot follows without a pop. From the side the gun turns
+    from the carry towards level (long guns 14° then 6° muzzle down, the support fist on
+    the handguard as when aiming, drawn again over it, the stock coming up past the
+    chest; handguns 45° then 20°, the arm coming up straight); towards the viewer the
+    long gun is the aimed view leaning from the shoulder, rising with the hands, and the
+    handgun the muzzle-on view in the fist held out; away from the viewer the gun stays
+    behind the body, rising with the raised hand until it shows over the shoulder. Each
+    frame has its `muzzle` point and the last an event `ready`. 60, 70, 70, 90 ms (290)
+    for the handguns, 70, 80, 80, 100 ms (330) for the long guns (`RAISE_MS`). From
+    the side a handgun stays in the far hand from the walk to the shot;
+  - `<w>_lower` (*lower from aim*): the same frames and times reversed, from the aim's
+    first frame to the `<w>_walk` frame the raise started from (event `lowered` on it),
+    so a game goes on walking from that frame: `<w>_walk` frame 0 facing up or down,
+    frame 7 facing left or right (frame 3 for the handguns);
   - `<w>_butt` (shotgun, M16, AK47, *butt strike*), 6 frames (120, 110, 110, 150, 130,
     130 ms). From the side it is built on the aiming pose (`Author.butt_lunge`, both
     hands on the gun at the chest and face): pulled back a pixel with the gun swinging
@@ -137,6 +178,50 @@ So far, for the `male` and `female` body types:
   keeps its `muzzle` point. A black gun over black clothes (the rifles aimed at the
   viewer, the whip's hanging pistol) has a mid-grey outline (`RIM`) instead of
   the dark one.
+- **Bazooka**, a shoulder-fired rocket launcher (`bazooka.png`: an olive-drab tube
+  with a venturi bell at the rear, two bands, a sight on the shooter's left, a trigger
+  grip and a front grip, the muzzle ring), in the 4 directions, all `bake: false`,
+  made of the rifles' poses (the same pieces, cut the same way) and its own art. See
+  [Bazooka](#bazooka) below.
+  - `bazooka_walk`, `bazooka_run` (8 frames, 100 / 80 ms, `loop: true`): the rifles'
+    low ready, both hands on it. From the side the tube turns 10° muzzle-down around
+    the front grip (the far fist drawn again over it), the rear end behind the hips;
+    towards the viewer across the chest (35°, held by the middle), away from the
+    viewer behind the back over the left shoulder;
+  - `bazooka_aim` (2 frames, 650 ms, breathing like `<w>_aim`), `bazooka_aim_walk`
+    and `bazooka_aim_back` (LPC's walk legs, 100 ms): the rifles' aiming pose with the
+    tube on the shoulder, 2 px lower than a rifle, so the eye shows over it and
+    the sight is just in front of it; the near hand on the trigger grip, the far fist
+    on the front grip. The tube is on the right shoulder: facing right the near one, in
+    front of the head; facing left the far one, so it is drawn over the torso but
+    behind the near arm and the head (the fists drawn again over it, the backblast's
+    flash behind the head with it; the owner, 2026-12-15). Towards the viewer the tube
+    is seen from the muzzle (the bore) on the right shoulder beside the jaw, held with
+    both hands: LPC's thrust (`thrust_down_3`, both arms across the chest, the hands
+    under that shoulder) with its arms drawn again over the tube from 3 rows under its
+    centre down (`thrust_down_3.bz-hands`), so the right fist holds it from below and
+    outside and the left one from below and in front, as a soldier holds an RPG-7 or an
+    AT4 (the owner, 2026-12-15: no hand hanging under it). Away from the viewer it is
+    seen from the rear (the venturi) on the right shoulder; both end-on views keep the
+    side view's dark outline (the owner, 2026-12-14: the rifles' grey `RIM` looked too
+    light on the olive tube);
+  - `bazooka_shoot` (6 frames: 150, 70, 80, 90, 110, 200 ms, `loop: false`): the aim's
+    first frame pixel for pixel, then the shot (event `fire` on the second frame): the
+    backblast's flash out of the rear (big, then smaller and drifting: layer alpha 1,
+    0.9; no smoke, the game draws it with particles from the `backblast` point) and the
+    jolt: the upper body, the arms and the tube a pixel back from the legs, and from the
+    side the whole figure, legs too, 2 and 1 px more on the first two frames (so the
+    torso never comes off the legs), the tube a pixel up on those two; a pixel towards
+    the shooter's back facing or away from the viewer; then still. The rocket is the
+    game's;
+  - `bazooka_raise` / `bazooka_lower` (4 frames: 90, 90, 90, 100 ms, `loop: false`):
+    from the standing carry (the walk's pose on `walk_*_0`'s legs) the tube swings 25°
+    up around the hands, then the aiming pose with the arms and the tube 2 px low,
+    then the aim's first frame exactly (event `ready`); lowering is the same frames
+    backwards (event `lowered` on the carry).
+
+  Every frame has a `muzzle` point (just past the front of the tube) and a
+  `backblast` point (just behind the rear end). No melee strike.
 - **Fall forward / fall backward**, each in the 4 directions the character can
   be facing, ending face down or face up. Made only of drawings the sheet already
   has, moved, rotated and mirrored (never stretched). Every fall starts standing
@@ -491,6 +576,28 @@ So far, for the `male` and `female` body types:
   the hair, so it ends with its own tip and the legs show; it comes back on the hit.
   Frames have at most 12 layers, no more than other actions draw.
 
+- **Throw** (*Throw*), throwing an object (a grenade, a molotov, a stone), no weapon, in
+  the 4 directions ([`throw.json`](../../sources/extended/definitions/throw.json), no
+  baked rows, nothing drawn, nothing cut): six of LPC's own frames, whole, in the order
+  the owner chose (2026-12-14), the same in every direction. **The object is not drawn**:
+  the game spawns it. Every frame gives `points.hand`, where the throwing hand holds the
+  object (cell pixels), and the throw fires `release`: the game spawns the object at that
+  frame's `hand` and gives it its velocity. `loop: false`, 660 ms, the times the owner
+  chose (2026-12-14):
+  1. `jump_*_1` (crouching a little), 120 ms;
+  2. `emote_*_1` (the hands behind the back), 50 ms;
+  3. the 1-handed backslash's first frame (`1h_slash_*_0` in the pieces: a hand back),
+     150 ms;
+  4. its second (`1h_slash_*_1`, the throw), 300 ms, event `release`;
+  5. its last (`1h_slash_*_12`, the arm out), 20 ms;
+  6. `emote_*_1` again, 20 ms, where it ends.
+
+  The throwing hand is the one LPC's backslash swings: from the side the hand furthest back
+  on frame 3 and the one furthest forward on 4 and 5; facing the camera the one on the
+  viewer's left, away from it the one on the viewer's right. On the crouch and the hands
+  behind the back `hand` is the fist on that same side (the waist there when the arm mask
+  finds none). There is no `throw_walk`.
+
 ## What the generator does
 
 For male/female characters:
@@ -592,7 +699,11 @@ taking the row next to it (eyes moved up, the cheek below fills in);
 group of the source frame: locks of long hair hanging in the air beside a pose are
 dropped (the guns' heads, from the chin);
 `dropUnderHead` drops the body pixels the head covers in the source frame (the
-neck under the chin), for a body drawn in front of its head. On the group kinds
+neck under the chin), for a body drawn in front of its head;
+`outline` (rects) gives the piece's edge inside them (its pixels next to a
+transparent one) the piece's darkest colour: an arm borrowed from a frame where
+it lay over the torso keeps no outline on that side, and drawn over another
+torso it needs one (the long guns' aim from the side). On the group kinds
 (`head`, `headback`, `gear`, `gearback`, `hair`, `face`) `erase` drops
 everything inside its rects: the looks cut a head at the neck row.
 - `frame`: a whole frame of the standard sheet. Nothing is cut: in the export, a
@@ -864,7 +975,10 @@ is saved with the character (clipboard JSON and `.lpc`).
 **Download → Character file (.lpc)** puts one character in one file: the
 extended export (atlas PNG + the JSON above) and the editor configuration that
 recreates it. A game loads it, and **Download → Open .lpc** opens it again in the
-generator, editable.
+generator, editable. `npm run lpc` makes them from the command line, through the
+same export: one character (`export`), random ones (`random`), or a whole folder
+again with the current code (`reexport`, after new actions are added); see the main
+README's "Command line".
 
 **A `.lpc` is a ZIP**, renamed: open it with any unzip tool, or read it in a game with
 any ZIP library. DEFLATE, written without dependencies
@@ -1640,6 +1754,20 @@ are named `<frame>.blast-<part>` (`jump_right_3.blast-body`,
 for the rest of that arm); whole frames reuse the recipe another definition gave them
 (`SHARED`).
 
+### Throw
+
+[`throw.json`](../../sources/extended/definitions/throw.json) is written by
+[`build_throw.py`](build_throw.py); it draws and cuts nothing, so it has no props and no
+image:
+
+```bash
+python3 tools/extended/build_throw.py            # --debug prints the hand points
+```
+
+`SEQ` is the frames (animation, frame, ms) and `RELEASE` the one that fires `release`.
+`hand_points` measures `hand` on the arm masks (`build_melee.fist_of`: the pixels of an arm
+farthest from its shoulder). Whole frames reuse the recipe another definition gave them.
+
 ### Weapons
 
 The definitions (`shotgun.json`, `m16.json`, `ak47.json`, `pistol.json`,
@@ -1675,11 +1803,12 @@ torso (`WALK_WAIST`). From the side the shots and aims of every gun take the wal
 and back hair glued at the neck (`Author.walk_head`: `walk_*_0.aim-head`, the hair as
 it hangs walking, a ponytail included). `AIM_SCRIPT` is the breathing,
 `AIM_WALK_MS` the walk timing. From the side the long guns' pose is `Author.side_pose`
-(`SHOOT["right"]`: the frame, the head's frame, where the fists are, how far the near
-arm moves, where its hand is drawn again over the gun, and the frame and rows of the
-back under the torso), cut the same way for the shot and the aim (`split_side`:
-`.aim-far` and `.aim-near`, `.aim-nearhand`, `.aim-back`, the walk's `.aim-head` and
-`.aim-headback`).
+(`SHOOT["right"]`: the frame, the head's frame, where the far fist is, a point of the
+frame's own near arm and of the borrowed one (`near`, glued by `near_glue`), where its
+hand is drawn again over the gun, the frame and rows of the back under the torso, and
+how far into the borrowed arm its back is outlined), cut the same way for the shot and
+the aim (`split_side`: `.aim-far`, `run_*_7.aim-near` and `.aim-nearhand`, `.aim-back`,
+the walk's `.aim-head` and `.aim-headback`).
 Borrowed arms (`Author.borrowed_arm`): the handguns' gun arm away from the viewer
 (`up_gun_arm`, `UP_ARM_INSET`, `UP_GUN`), the rifles' left elbow (`up_elbow`,
 `UP_ELBOW_OUT`) and the whip's arm across the chest; `Author.hair_fill`
@@ -1699,6 +1828,11 @@ end-on (`<w>_buttend`) and the rimmed hanging view (`<w>_edgerim`); they go into
 PNG after the old views, which keep their place (`<w>_aim`, the rifles' view aimed at
 the viewer, is now rimmed: `rimmed`, `RIM`). Whole frames take the recipe another
 definition gave the same name (`OTHER_FRAMES`: `thrust_up_5` has the falls' pivot).
+`Author.raise_to_aim` writes `<w>_raise` and `<w>_lower` from the walk and the aim it
+was given (`RAISE_FROM`, `RAISE_MS`, `RAISE_LABELS`) and `Author.raise_step` each
+in-between (`RAISE`: for the long guns and the handguns, the frame, the fist, how the
+gun is seen and, from the side, its angle); the side views turned for them (`<w>_r14`,
+`_r6`, `<w>_d20`...) are added like the others.
 `STRAFE_ACTIONS` writes `<w>_aim_strafe_right` / `_left` (the walk legs of the
 perpendicular direction under the aimed upper body); it is off: the twist reads at full
 size, but zoomed in the waist does not match (a torso facing the viewer is 4-5 px wider
@@ -1710,6 +1844,32 @@ definitions (the weapons share their poses) must have the same recipe in all of
 them: the build cuts it once. New actions can also be written by hand: any JSON with the same
 shape added to `EXTENDED_DEFINITIONS` in
 [`sources/extended/build.ts`](../../sources/extended/build.ts) shows up in the app.
+
+### Bazooka
+
+[`bazooka.json`](../../sources/extended/definitions/bazooka.json) and `bazooka.png`
+are generated by [`build_bazooka.py`](build_bazooka.py):
+
+```bash
+python3 tools/extended/build_bazooka.py
+```
+
+It imports [`build_guns.py`](build_guns.py) and adds the bazooka to its `WEAPONS`
+(`SPEC`: the side view as pixel rows with its own olive palette, `grip` where the far
+fist holds the front grip, `muzzle` and `rear` the ends of the tube; `front` and `back`
+the end-on views), so `Author.side_pose`, `split_pose`, `aim` and `aim_walk` build the
+aiming pose as for the rifles (piece names and recipes shared with them). `Bazooka`
+overrides `held` (from the side the rifles' pose, the tube moved behind the head
+facing left; towards and away from the viewer: `VERTICAL`, the end-on view at `at`, on
+LPC's thrust towards the viewer with the arms from `hands` rows under the tube's centre
+drawn again over it, `hands_over`, and on the bow pose `shoot_up_6` away from it), the
+carry (`Author.combo` with the poses of
+`WALK_BZ` / `RUN_BZ`, the views turned around `CARRY_GRIPS`: `bazooka_g<a>` around the
+front grip, `bazooka_c<a>` around the middle; `n` for muzzle up), the shot
+(`SHOOT_SCRIPT`: `kick`, `lift`, `blast`; `BLAST_DRIFT`, `BLAST_ALPHA`; the flashes are
+drawn by `puff` from the side and `puff_round` along the tube; past a pixel the `kick`
+moves the legs too) and raising
+(`RAISE_MS`, `RAISE_SWING`, `RAISE_LOW`). `build_guns.py` is not changed.
 
 ### Phone
 
@@ -1785,7 +1945,7 @@ python3 tools/extended/build_police_cap.py
 ## Credits
 
 The weapon art (`spritesheets/extended/shotgun.png`, `m16.png`, `ak47.png`,
-`pistol.png`, `revolver.png`), the phone (`phone.png`), the baton (`melee.png`)
+`pistol.png`, `revolver.png`, `bazooka.png`), the phone (`phone.png`), the baton (`melee.png`)
 and the shopping bag (`carry_panic.png`) are credited in each definition's
 `props.credits` (CC-BY-SA 3.0 / GPL 3.0, brotochola). The app adds it
 to the credits list and downloads whenever the extended actions are rendered.

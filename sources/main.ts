@@ -92,6 +92,12 @@ const applicationModels = createApplicationModels(
 );
 configureStateCatalog(applicationCatalog);
 installCatalogReadinessHooksForVisualTooling(applicationCatalog);
+// The command line (`npm run lpc`) opens the app with ?lpc-cli and exports through these.
+if (new URLSearchParams(location.search).has("lpc-cli")) {
+  void import("./extended/cli-hooks.ts").then(({ installLpcCliHooks }) =>
+    installLpcCliHooks(applicationCatalog, applicationState),
+  );
+}
 // Extended actions (shotgun walk/run/shoot): baked below the standard sheet.
 setExtendedActionsEnabled(true);
 
